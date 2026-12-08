@@ -1,0 +1,13 @@
+{
+  "batch_sizes": [6, 6],
+  "workers": 1,
+  "cpu_threads": 2,
+  "max_fit_seconds": 120,
+  "max_batch_seconds": 600,
+  "stall_rounds": 1,
+  "stall_min_gain_usd": 0.10,
+  "max_features": 4,
+  "seed": 42,
+  "shortlist_pareto": 8,
+  "shortlist_wild_cards": 2
+}

@@ -1,0 +1,12 @@
+{
+  "status": "proposal_pending_T3",
+  "iterations": 1000,
+  "depth": 6,
+  "learning_rate": 0.03,
+  "l2_leaf_reg": 5,
+  "loss_function": "RMSE",
+  "random_strength": 1,
+  "random_seed": 42,
+  "use_best_model": false,
+  "task_type": "CPU"
+}
