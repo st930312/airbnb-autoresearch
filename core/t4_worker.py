@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 
+from core.agent_features import OPERATORS, fit_agent_feature
 from core.baseline import fit_schema, transform
 from core.benchmark import read_csv
 from core.evaluate import convert
@@ -87,11 +88,13 @@ def execute(branch, features):
     train = read_csv(Path("/input/train.csv"))
     valid = read_csv(Path("/input/valid_X.csv"))
     schema = fit_schema(train)
+    fitted = {name: fit_agent_feature(name, train) for name in features if name in OPERATORS}
     matrices = []
-    for rows in (train, valid):
+    for is_train, rows in ((True, train), (False, valid)):
         matrix = transform(rows, schema)
         for vector, row in zip(matrix, rows, strict=True):
-            vector.extend(extra_feature(feature, row) for feature in features)
+            vector.extend(fitted[name](row, is_train) if name in fitted else extra_feature(name, row)
+                          for name in features)
         matrices.append(matrix)
     train_x, valid_x = matrices
     config = json.loads(Path("/project/configs/catboost_fixed.json").read_text())
@@ -114,7 +117,7 @@ def execute(branch, features):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("branch", choices=("B1", "B2"))
-    parser.add_argument("feature", nargs="+", choices=FORMAL_FEATURES)
+    parser.add_argument("feature", nargs="+", choices=(*FORMAL_FEATURES, *OPERATORS))
     args = parser.parse_args()
     if len(set(args.feature)) != len(args.feature):
         parser.error("duplicate features")

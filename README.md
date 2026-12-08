@@ -72,3 +72,17 @@ exploration. The controller tracks hypervolume using a fixed USD reference of
 (100, 400). A gain below 1 USD² counts toward a three-generation stall, with
 an exploratory generation before an early stop. Holdout inputs remain outside
 the candidate worker.
+
+## Agent-proposed feature iterations
+
+```bash
+.venv/bin/python -m core.agent_cycle PREPARED T3_RUNS AGENT_CYCLE_1 --round 1
+.venv/bin/python -m core.agent_cycle PREPARED T3_RUNS AGENT_CYCLE_2 --round 2
+```
+
+Each reviewed operator declares its allowed raw columns in
+`core/agent_features.py`. The operator receives only those columns, fits on
+training data and is transformed with leave-one-out statistics for the training
+rows. Validation features use the frozen train state. Round 2 incorporates
+agent proposals produced after receiving the actual round 1 aggregate results.
+The trusted evaluator stays responsible for labels and scoring.

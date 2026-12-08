@@ -91,7 +91,8 @@ def run(prepared, root, baseline, candidates=None):
     protocol = json.loads((BASE / "configs/protocol.json").read_text())
     archive = Archive(root / "archive.sqlite")
     context = {"data": data, "lock": sha(BASE / "uv.lock"),
-               "worker": sha(BASE / "core/t4_worker.py"), "environment": platform.platform(),
+               "worker": sha(BASE / "core/t4_worker.py"),
+               "agent_features": sha(BASE / "core/agent_features.py"), "environment": platform.platform(),
                "protocol": digest({"protocol": protocol, "cutoffs": cutoffs})}
     start = time.monotonic()
     order = candidates if candidates is not None else [
