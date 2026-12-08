@@ -10,6 +10,12 @@ from core.evaluate import convert
 
 T4_FEATURES = ("rating_confidence", "numeric_bedrooms", "minimum_nights_30")
 FEATURES = T4_FEATURES + ("stay_bands", "review_support", "beds_per_bedroom")
+FORMAL_FEATURES = FEATURES + (
+    "recent_review_share", "host_portfolio_band", "availability_band",
+    "geo_grid_lat", "geo_grid_lon", "beds_per_bath", "reviews_per_available_night",
+    "minimum_nights_log",
+)
+
 
 
 def extra_feature(name, row):
@@ -41,7 +47,36 @@ def extra_feature(name, row):
         if math.isnan(bedrooms) or not beds:
             return math.nan
         return float(beds) / max(bedrooms, 1)
+    if name == "recent_review_share":
+        return numeric(row, "number_of_reviews_ltm") / max(1, numeric(row, "number_of_reviews"))
+    if name == "host_portfolio_band":
+        return band(numeric(row, "calculated_host_listings_count"), (2, 5, 20))
+    if name == "availability_band":
+        return band(numeric(row, "availability_365"), (1, 30, 90, 180, 300))
+    if name == "geo_grid_lat":
+        value = numeric(row, "latitude")
+        return math.floor(value * 200) if math.isfinite(value) else math.nan
+    if name == "geo_grid_lon":
+        value = numeric(row, "longitude")
+        return math.floor(value * 200) if math.isfinite(value) else math.nan
+    if name == "beds_per_bath":
+        return numeric(row, "beds") / max(1, numeric(row, "baths"))
+    if name == "reviews_per_available_night":
+        return numeric(row, "number_of_reviews_ltm") / max(1, numeric(row, "availability_365"))
+    if name == "minimum_nights_log":
+        return math.log1p(numeric(row, "minimum_nights"))
     raise ValueError("unknown feature")
+
+
+def numeric(row, key):
+    try:
+        return float(row[key])
+    except (TypeError, ValueError):
+        return math.nan
+
+
+def band(value, thresholds):
+    return float(sum(value >= cutoff for cutoff in thresholds)) if math.isfinite(value) else math.nan
 
 
 def execute(branch, features):
@@ -79,7 +114,7 @@ def execute(branch, features):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("branch", choices=("B1", "B2"))
-    parser.add_argument("feature", nargs="+", choices=FEATURES)
+    parser.add_argument("feature", nargs="+", choices=FORMAL_FEATURES)
     args = parser.parse_args()
     if len(set(args.feature)) != len(args.feature):
         parser.error("duplicate features")

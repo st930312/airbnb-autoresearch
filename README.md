@@ -49,3 +49,26 @@ USD 0.10. It ranks non-dominated fronts with crowding distance, then fills up
 to two within-branch diversity wild cards. The shortlist is a validation-stage
 selection for subsequent ablation and tuning. Candidate training uses the same
 isolated worker and trusted evaluator as T4.
+
+## Formal Beam search
+
+```bash
+.venv/bin/python -m core.formal_search PREPARED T3_RUNS FORMAL_RUN \
+  --previous T4_RUNS --previous PILOT_R1 --previous PILOT_R2 \
+  --previous T5_RUNS/generation-1
+```
+
+The controller runs 8–12 generations of 20 candidates (10 per branch).
+Four isolated workers each train with the locked two-thread configuration.
+Every generation keeps its proposed candidates, source fingerprints and
+checkpoints. Restart with the same inputs and output directory to reuse
+completed worker summaries. A partial worker batch is preserved under an
+interrupted-directory suffix before retry.
+
+The archive retains both objectives. The beam keeps overall and high-price
+anchors per branch, with remaining positions filled by Pareto front rank and
+crowding distance. Candidates use add/drop/swap, same-branch crossover, and
+exploration. The controller tracks hypervolume using a fixed USD reference of
+(100, 400). A gain below 1 USD² counts toward a three-generation stall, with
+an exploratory generation before an early stop. Holdout inputs remain outside
+the candidate worker.
