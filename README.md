@@ -1,0 +1,51 @@
+# Airbnb AutoResearch T0–T2
+
+Python 3.12，Linux。Core 僅使用標準函式庫。從此目錄執行：
+
+```bash
+uv run --offline --locked python -m unittest discover -s tests -v
+uv run --offline --locked python -m core.smoke /tmp/airbnb-synthetic-run
+```
+
+合成執行會寫 metrics、SQLite checkpoint、指紋 manifest，並以還原副本驗證成功結果可從快取重用。輸出目錄必須是新目錄。
+
+資料保管者可在獨立可信環境執行 `python -m core.data RAW.csv SPLIT.csv PRIVATE_OUTPUT`。它驗證既有切割，輸出 train、valid_X、valid_y、test_X、test_y 和 SHA-256 manifest。只將 train/valid_X 授權給候選工作環境。valid_y 由 evaluator 保管，test 另行封存。核心函式介面與本機檔案分目錄本身無法限制同一身分的 Drive 權限。詳見 reports/status.md。
+
+## T3 Benchmark
+
+從持有 `train.csv`、`valid_X.csv`、`valid_y.csv` 與原始拆分 manifest 的可信環境執行。Benchmark 不載入 test 檔。命令需要一個全新的輸出目錄。
+
+```bash
+uv sync --locked --extra benchmark
+export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+timeout -k 5 600 .venv/bin/python -m core.benchmark PRIVATE_OUTPUT B0 RUNS/B0
+timeout -k 5 600 .venv/bin/python -m core.benchmark PRIVATE_OUTPUT B1 RUNS/B1-run1
+timeout -k 5 600 .venv/bin/python -m core.benchmark PRIVATE_OUTPUT B2 RUNS/B2-run1
+```
+
+重現性檢查分別用新目錄各重跑 B1 和 B2 一次。使用單 worker，外層排程限制總時間 45 分鐘。輸出包括指標、版本、input/schema/config/prediction fingerprints、量測及 CatBoost 模型。個別驗證列的標籤與預測不寫入檔案。
+
+## G1/T4 固定單因子批次
+
+Linux 執行環境需具備 `unshare`、`bwrap`、`prlimit` 與可用的 user/network namespaces。沿用 T3 鎖定的依賴。從可信評估環境先執行隔離探針，再使用新的輸出目錄執行預先登記的六次候選訓練：
+
+```bash
+uv sync --locked --extra benchmark
+.venv/bin/python -m core.t4 PRIVATE_OUTPUT
+.venv/bin/python -m core.t4 PRIVATE_OUTPUT --baseline T3_RUNS --output T4_RUNS
+```
+
+每次派發前保留單 worker 與固定原料，候選 worker 只收到唯讀 train、valid_X、程式與依賴；可信父程序持有評估標籤。候選程式使用封閉的三個已定義方法，輸出模型與對齊的預測。評估及紀錄由父程序執行。此入口限可信、固定程式的 T4 批次，不啟動任意候選程式、自主搜尋代理或 test 評估。
+
+## T5 bounded feature search
+
+```bash
+.venv/bin/python -m core.t5 PREPARED T3_RUNS T5_RUNS --previous T4_RUNS --previous PILOT_R1 --previous PILOT_R2
+```
+
+The fixed search archives both MAEs, evaluates at most two generations of six
+fits, and stops if a generation improves neither global best MAE by at least
+USD 0.10. It ranks non-dominated fronts with crowding distance, then fills up
+to two within-branch diversity wild cards. The shortlist is a validation-stage
+selection for subsequent ablation and tuning. Candidate training uses the same
+isolated worker and trusted evaluator as T4.
