@@ -1,0 +1,53 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_stay_local_percentile_v1"
+    ],
+    "evidence": "Gen1 raw stay overall81.555/high169.511/RMSE190.55; high improvement only .08",
+    "hypothesis": "Replace deviation by tied rank to reduce extreme gaps."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_stay_local_dispersion_v1"
+    ],
+    "evidence": "Gen1 stay context improved both objectives; tail gain small",
+    "hypothesis": "Add robust local stay variability alongside center."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "formal_log_overall",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_bathroom_surplus_v1"
+    ],
+    "evidence": "Gen1 studio rarity and nearby entire share did not improve Log1p",
+    "hypothesis": "Try bathroom capacity relative to borough and room layout."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "formal_log_overall",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_local_30_share_v1"
+    ],
+    "evidence": "Nearby entire-home share did not work; Raw local minimum stay showed signal",
+    "hypothesis": "Use shrunken local same-room share subject to 30-night restriction."
+  }
+]

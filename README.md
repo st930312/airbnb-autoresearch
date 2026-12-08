@@ -86,3 +86,18 @@ training data and is transformed with leave-one-out statistics for the training
 rows. Validation features use the frozen train state. Round 2 incorporates
 agent proposals produced after receiving the actual round 1 aggregate results.
 The trusted evaluator stays responsible for labels and scoring.
+
+### Adaptive agent trial manifests
+
+The manifests in `configs/agent_generations/` record the proposed feature
+sets, parents, prior observations and hypotheses for eight generations.
+Replay an individual generation with:
+
+```bash
+.venv/bin/python -m core.agent_generation PREPARED T3_RUNS NEW_OUTPUT configs/agent_generations/01.json
+```
+
+The controller executes the reviewed manifest and records the original
+proposal and the trusted evaluator's output. The next manifest was drafted
+after the proposing agents received the measured prior results. Four
+candidates per generation were used for this tranche.

@@ -1,0 +1,52 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "formal_raw_high",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_bathroom_surplus_v1"
+    ],
+    "evidence": "Raw high MAE 169.59; absolute scarcity failed.",
+    "hypothesis": "Bathrooms above same-room and bedroom-size median may mark premium properties."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "formal_raw_high",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1"
+    ],
+    "evidence": "Raw location plus stay controls did well; availability is not occupancy.",
+    "hypothesis": "Local same-room stay expectation contextualizes restrictions."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "formal_log_overall",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_nearby_entire_share_v1"
+    ],
+    "evidence": "Bed percentile and contextual review median failed in prior cycles.",
+    "hypothesis": "Nearby inventory mix can capture spatial interactions."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "formal_log_overall",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_studio_rarity_v1"
+    ],
+    "evidence": "Train has 1,270 Studio labels; only 10 baths unspecified.",
+    "hypothesis": "Regional rarity distinguishes Studio semantics from bedroom count."
+  }
+]

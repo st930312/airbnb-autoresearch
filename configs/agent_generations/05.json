@@ -1,0 +1,56 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_weighted_rating_deviation_v1"
+    ],
+    "evidence": "Gen4 local bedroom and availability both degraded Raw.",
+    "hypothesis": "Explore room-type-relative quality weighted by observed review support."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_bed_layout_deviation_v1"
+    ],
+    "evidence": "Gen4 absolute room-count surplus failed; studios are meaningful.",
+    "hypothesis": "Test relative beds/bedroom layout against room-type norm."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen3_log_borough_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_review_recency_residual_v1"
+    ],
+    "evidence": "Gen4 finer spatial scale and availability both degraded Log1p.",
+    "hypothesis": "Evaluate a shrunken lifetime review recency feature."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen3_log_borough_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_unrated_recent_activity_v1"
+    ],
+    "evidence": "Gen4 additional geographic/availability features failed. Missing ratings have distinct placeholders.",
+    "hypothesis": "Check if recent reviews carry information in explicitly unrated listings."
+  }
+]

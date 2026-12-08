@@ -9,6 +9,8 @@ from core.baseline import fit_schema, transform
 from core.benchmark import read_csv
 from core.evaluate import convert
 
+PROJECTIONS = {"drop_raw_minimum_nights": "minimum_nights"}
+
 T4_FEATURES = ("rating_confidence", "numeric_bedrooms", "minimum_nights_30")
 FEATURES = T4_FEATURES + ("stay_bands", "review_support", "beds_per_bedroom")
 FORMAL_FEATURES = FEATURES + (
@@ -88,10 +90,14 @@ def execute(branch, features):
     train = read_csv(Path("/input/train.csv"))
     valid = read_csv(Path("/input/valid_X.csv"))
     schema = fit_schema(train)
+    drop = {PROJECTIONS[name] for name in features if name in PROJECTIONS}
+    features = [name for name in features if name not in PROJECTIONS]
+    retained = tuple(name for name in schema.fields if name not in drop)
+    selected = [i for i, name in enumerate(schema.fields) if name not in drop]
     fitted = {name: fit_agent_feature(name, train) for name in features if name in OPERATORS}
     matrices = []
     for is_train, rows in ((True, train), (False, valid)):
-        matrix = transform(rows, schema)
+        matrix = [[row[i] for i in selected] for row in transform(rows, schema)]
         for vector, row in zip(matrix, rows, strict=True):
             vector.extend(fitted[name](row, is_train) if name in fitted else extra_feature(name, row)
                           for name in features)
@@ -104,12 +110,12 @@ def execute(branch, features):
     y = convert((float(row["price"]) for row in train), target)
     model = CatBoostRegressor(**config)
     started = time.monotonic()
-    model.fit(train_x, y, cat_features=[schema.fields.index(key) for key in schema.categorical])
+    model.fit(train_x, y, cat_features=[retained.index(key) for key in schema.categorical if key in retained])
     fit_seconds = time.monotonic() - started
     preds = model.predict(valid_x, thread_count=2)
     model.save_model("/output/model.cbm")
     output = {"target": target, "config": config, "effective_config": model.get_all_params(),
-              "catboost": __version__, "fit_seconds": fit_seconds, "schema": schema.fields + tuple(features),
+              "catboost": __version__, "fit_seconds": fit_seconds, "schema": retained + tuple(features),
               "predictions": [(row["id"], float(value)) for row, value in zip(valid, preds, strict=True)]}
     print(json.dumps(output, allow_nan=False))
 
@@ -117,7 +123,7 @@ def execute(branch, features):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("branch", choices=("B1", "B2"))
-    parser.add_argument("feature", nargs="+", choices=(*FORMAL_FEATURES, *OPERATORS))
+    parser.add_argument("feature", nargs="+", choices=(*FORMAL_FEATURES, *OPERATORS, *PROJECTIONS))
     args = parser.parse_args()
     if len(set(args.feature)) != len(args.feature):
         parser.error("duplicate features")

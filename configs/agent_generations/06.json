@@ -1,0 +1,52 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "agent_nearby_stay_deviation_v1"
+    ],
+    "evidence": "Gen4\u20135 market and layout additions failed; nearby stay feature is the best Raw change.",
+    "hypothesis": "Remove engineered stay bands to test redundant policy encodings."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1"
+    ],
+    "evidence": "Gen4\u20135 additions did not improve parent.",
+    "hypothesis": "Remove log stay and preserve threshold encodings plus local deviation."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen3_log_borough_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "Gen5 review signals failed against borough share parent.",
+    "hypothesis": "Drop raw minimum nights from model inputs while retaining it for the contextual operator."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen3_log_borough_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_extra_beds_v1"
+    ],
+    "evidence": "Extra review features did not improve the borough-share parent.",
+    "hypothesis": "Test positive sleeping capacity beyond bedroom count, including studios."
+  }
+]

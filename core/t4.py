@@ -92,7 +92,8 @@ def run(prepared, root, baseline, candidates=None):
     archive = Archive(root / "archive.sqlite")
     context = {"data": data, "lock": sha(BASE / "uv.lock"),
                "worker": sha(BASE / "core/t4_worker.py"),
-               "agent_features": sha(BASE / "core/agent_features.py"), "environment": platform.platform(),
+               "agent_features": sha(BASE / "core/agent_features.py"),
+               "agent_context": sha(BASE / "core/agent_context.py"), "environment": platform.platform(),
                "protocol": digest({"protocol": protocol, "cutoffs": cutoffs})}
     start = time.monotonic()
     order = candidates if candidates is not None else [

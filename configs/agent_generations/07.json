@@ -1,0 +1,54 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_stay_tight_1km_v1"
+    ],
+    "evidence": "Gen6 dropping either absolute encoding worsened Raw.",
+    "hypothesis": "Keep stay encodings and test more local 1km,20-peer median."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_stay_weighted_v1"
+    ],
+    "evidence": "Gen6 ablations failed; absolute encodings retained.",
+    "hypothesis": "Use distance-weighted peer median to preserve coverage while emphasizing nearer peers."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen6_log_extra_beds",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_contextual_extra_beds_v1"
+    ],
+    "evidence": "Gen6 positive extra beds traded +0.017 overall for -0.485 high.",
+    "hypothesis": "Compare extra beds against same-borough room+bedroom count."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen6_log_extra_beds",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_extra_beds_per_bath_v1"
+    ],
+    "evidence": "Gen6 extra beds helped high-price MAE; removing raw stay hurt.",
+    "hypothesis": "Account for bathroom capacity when estimating excess sleeping capacity."
+  }
+]

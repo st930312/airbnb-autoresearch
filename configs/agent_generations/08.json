@@ -1,0 +1,56 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_extra_beds_v1"
+    ],
+    "evidence": "Gen7 radius and weighting failed; Log1p raw extra beds improved high MAE.",
+    "hypothesis": "Transfer Gen6 capacity operator without changing Raw stay context."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "formal_raw_balanced",
+    "features": [
+      "beds_per_bath",
+      "geo_grid_lat",
+      "geo_grid_lon",
+      "numeric_bedrooms",
+      "agent_nearby_stay_deviation_v1"
+    ],
+    "evidence": "Gen1's stay signal held through Gen7; fixed archive balanced Raw scored 79.75/172.25.",
+    "hypothesis": "Test whether effective stay deviation transfers to a different size/geography parent."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen6_log_extra_beds",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_local_30_share_v1",
+      "agent_extra_beds_v1"
+    ],
+    "evidence": "Gen7 modified extra-bed encodings worsened; Gen2 uncentered local share was useful.",
+    "hypothesis": "Preserve raw excess capacity; test whether borough centering is still needed."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen6_log_extra_beds",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_has_extra_bed_v1"
+    ],
+    "evidence": "Gen7 ratio and group residual were weaker than raw extra beds.",
+    "hypothesis": "Isolate presence of flexible sleeping capacity from its magnitude."
+  }
+]

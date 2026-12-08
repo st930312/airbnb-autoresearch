@@ -1,0 +1,54 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_local_30_share_v1"
+    ],
+    "evidence": "Gen2 Log1p local share high MAE 177.516 vs 178.318 and RMSE 147.185 vs 147.896",
+    "hypothesis": "Test crossover of the successful Log1p operator into Raw Gen1."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_local_stay_premium_v1"
+    ],
+    "evidence": "Gen2 replacing deviation by percentile or adding dispersion harmed high MAE vs Gen1",
+    "hypothesis": "Compare local peer stay median to borough/room-type median."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen2_log_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_short_stay_peer_exposure_v1"
+    ],
+    "evidence": "Local 30-night share improved high MAE, overall +0.078",
+    "hypothesis": "Gate the existing signal to listings that accept short stays."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen2_log_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1"
+    ],
+    "evidence": "Local share high improved while bedroom and bathroom features did not",
+    "hypothesis": "Remove borough-wide room-type variation to isolate local concentration."
+  }
+]

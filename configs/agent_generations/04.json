@@ -1,0 +1,56 @@
+[
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_comparable_availability_rank_v1"
+    ],
+    "evidence": "Gen3 transferred stay features failed; train availability has many ties at 0 and 365.",
+    "hypothesis": "Use midpoint rank within market peers without calling availability occupancy."
+  },
+  {
+    "branch": "B1",
+    "agent": "high",
+    "parent": "gen1_raw_stay",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_local_bedroom_surplus_v1"
+    ],
+    "evidence": "Additional stay features harmed Raw; numeric bedroom had earlier useful signal.",
+    "hypothesis": "Capture unusually large listings relative to local room-type peers."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen3_log_borough_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_comparable_availability_v1"
+    ],
+    "evidence": "Borough-centered stay share improved both MAEs; short-stay gating failed.",
+    "hypothesis": "Add availability deviation against comparable policy/layout labels."
+  },
+  {
+    "branch": "B2",
+    "agent": "overall",
+    "parent": "gen3_log_borough_share",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_immediate_stay_gradient_v1"
+    ],
+    "evidence": "Borough-centered share improved both MAEs; region scale matters.",
+    "hypothesis": "Test 15- versus 40-neighbor difference beyond borough centering."
+  }
+]
