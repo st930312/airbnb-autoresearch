@@ -1,7 +1,6 @@
 """Trusted G1 preflight and one bounded T4 batch."""
 import argparse
 import json
-import os
 import platform
 import subprocess
 import sys
@@ -115,7 +114,7 @@ def run(prepared, root, baseline, candidates=None):
         try:
             worker = sandbox(prepared, destination)
             result = subprocess.run(
-                ["prlimit", "--as=1610612736" if os.environ.get("AIRBNB_FORMAL_SEARCH") == "1" else "--as=4294967296", "--fsize=67108864", "--", *worker,
+                ["prlimit", "--as=4294967296", "--fsize=67108864", "--", *worker,
                  "-m", "core.t4_worker", branch, *features],
                 check=True, text=True, capture_output=True, timeout=min(120, remaining), close_fds=True)
             produced = json.loads(result.stdout)

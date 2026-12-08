@@ -132,8 +132,6 @@ def load_seed(baseline, previous):
 
 
 def train_batch(prepared, directory, baseline, candidates):
-    import os
-    os.environ["AIRBNB_FORMAL_SEARCH"] = "1"
     run(prepared, directory, baseline, candidates)
 
 
