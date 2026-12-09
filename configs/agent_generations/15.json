@@ -1,0 +1,206 @@
+[
+  {
+    "agent": "overall+search_advice",
+    "branch": "B2",
+    "parent": "G14-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "G14 omission reduced high MAE without property and age.",
+    "hypothesis": "Test removing raw nights in full crossover model."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G14-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_long_stay_age_v1"
+    ],
+    "evidence": "G14 age helps overall but has mixed high effect.",
+    "hypothesis": "Interaction of long stay and centered review age."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G14-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_merged_stay_tier_v1"
+    ],
+    "evidence": "G14 stay tier carries useful signal.",
+    "hypothesis": "Merge exact 30 with 31+ to test whether separation matters."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G14-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "G14 property and tier improved high MAE.",
+    "hypothesis": "Remove raw nights with property and no age."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G14-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights",
+      "agent_within_tier_stay_v1"
+    ],
+    "evidence": "G14 drop raw nights improved high MAE.",
+    "hypothesis": "Restore relative within-tier variation only."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G14-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1"
+    ],
+    "evidence": "G14 review-age and property combination has useful signal.",
+    "hypothesis": "Isolate recent activity among established listings."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G14-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1"
+    ],
+    "evidence": "Property feature useful in G14; same-room density useful before that.",
+    "hypothesis": "Check the spatial concentration of same-property peers."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G14-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights",
+      "agent_review_age_cap_v1"
+    ],
+    "evidence": "G14 removing raw nights helped the high segment.",
+    "hypothesis": "Test age transfer without property."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G14-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_calendar_incompatible_v1"
+    ],
+    "evidence": "Raw test failed but local policy helps Log1p.",
+    "hypothesis": "Test direct calendar inability to accommodate own minimum stay."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_thin_review_calendar_v1"
+    ],
+    "evidence": "Raw tail still best; simpler review dates did not improve.",
+    "hypothesis": "Explore relatively open calendar in low-history inventory."
+  },
+  {
+    "agent": "root",
+    "branch": "B2",
+    "parent": "G14-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights",
+      "agent_calendar_peer_rank_v1"
+    ],
+    "evidence": "Calendar ranking improved G12 tail; omission improved G14 tail.",
+    "hypothesis": "Check complementarity among tail variants."
+  },
+  {
+    "agent": "root",
+    "branch": "B2",
+    "parent": "G14-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_reviews_capacity_v1"
+    ],
+    "evidence": "G12 capacity-relative review count was near its parent.",
+    "hypothesis": "Check on property-tier parent to test independent demand contribution."
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_boundary_distance_v1"
+    ],
+    "evidence": "Density plus beds improved both MAEs; room density alone is useful.",
+    "hypothesis": "Use distance to a different neighborhood within borough to test boundary premium."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_half_bath_v1"
+    ],
+    "evidence": "Bathroom share tests were inconclusive.",
+    "hypothesis": "Half-bath isolates a specific layout state."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_short_stay_v1"
+    ],
+    "evidence": "Removing minimum-stay context worsened G11.",
+    "hypothesis": "Test one-to-two night threshold."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_portfolio_beds_v1"
+    ],
+    "evidence": "Extra beds provided measurable gain.",
+    "hypothesis": "Test extra beds specifically in portfolios."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_relative_longitude_v1"
+    ],
+    "evidence": "Raw relies on coarse latitude and nearby stay.",
+    "hypothesis": "Add local east-west position relative to neighborhood."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_title_words_v1"
+    ],
+    "evidence": "Exact title amenity matches were absent; format varies.",
+    "hypothesis": "Use length only to test structured title differences."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_rating_ceiling_v1"
+    ],
+    "evidence": "Rating confidence may flatten well-supported perfect scores.",
+    "hypothesis": "Isolate a perfect rating with ten or more reviews."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_reviews_capacity_v1"
+    ],
+    "evidence": "Local capacity supply did not improve MAE.",
+    "hypothesis": "Compare demand proxy against capacity peers."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_calendar_incompatible_v1"
+    ],
+    "evidence": "Existing calendar endpoint interaction failed.",
+    "hypothesis": "Compare annual availability with the listing's own policy constraint."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_title_numeric_v1"
+    ],
+    "evidence": "Title types mattered but sparse keywords did not.",
+    "hypothesis": "Count numeric tokens as a layout/detail proxy."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_review_recency_state_v1"
+    ],
+    "evidence": "Raw review momentum nearly preserved tail MAE.",
+    "hypothesis": "Distinguish recent, historic and unrated activity states."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_calendar_peer_rank_v1"
+    ],
+    "evidence": "Individual availability transformations were mixed.",
+    "hypothesis": "Test transfer of peer ranks to strongest log branch."
+  }
+]

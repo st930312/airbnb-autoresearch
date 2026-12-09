@@ -1,0 +1,178 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_review_age_cap_v1"
+    ],
+    "evidence": "G12 review counts adjusted for capacity did not beat parent.",
+    "hypothesis": "Represent bounded inactivity using latest training review as anchor."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_license_state_v1"
+    ],
+    "evidence": "G12 generic interactions mostly worsened; licensure is unexplored.",
+    "hypothesis": "Use only coarse license semantics."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1"
+    ],
+    "evidence": "G12 two-night flag helped overall but hurt high MAE.",
+    "hypothesis": "Test broader categorical tiers with exact 30-night state."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G11-05",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1"
+    ],
+    "evidence": "Shared bath flag rejected for zero training matches.",
+    "hypothesis": "Transfer review age to property-type parent."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_review_age_cap_v1"
+    ],
+    "evidence": "Raw recency-count states hurt high MAE strongly.",
+    "hypothesis": "Test date recency instead of count categories."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_license_format_v1"
+    ],
+    "evidence": "Raw shortfall, title and calendar probes worsened.",
+    "hypothesis": "Test semantic license-format state without revealing license contents."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_midrange_calendar_v1"
+    ],
+    "evidence": "Calendar peer rank helped high MAE with slight overall cost.",
+    "hypothesis": "Separate midrange calendars from both endpoints."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_private_portfolio_v1"
+    ],
+    "evidence": "Entire-home portfolio did not help Raw.",
+    "hypothesis": "Test the private-room interaction separately."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_review_age_v1"
+    ],
+    "evidence": "Distinct review date is available for all train rows.",
+    "hypothesis": "Allow full log age to distinguish long inactivity."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_license_state_v1"
+    ],
+    "evidence": "Raw does not benefit from recent capacity or review state.",
+    "hypothesis": "Test coarse license semantics in Raw."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_cell_room_share_v1"
+    ],
+    "evidence": "Overall density helped; G12 boundary measure did not.",
+    "hypothesis": "Test smoothed small-grid room composition."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_room_bath_v1"
+    ],
+    "evidence": "Bathroom shortfall worsened Raw MAE.",
+    "hypothesis": "Test a categorical layout interaction instead of penalty score."
+  }
+]

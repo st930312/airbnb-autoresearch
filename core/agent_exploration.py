@@ -268,3 +268,37 @@ EXPLORATION_OPERATORS.update({
     "agent_bath_shortfall_v1": (("beds","baths"), capacity_layout, ("shortfall",)),
     "agent_property_from_title_v1": (("name","room_type"), property_from_title, ()),
 })
+
+from core.agent_continuation import OPERATORS as CONTINUATION_OPERATORS
+EXPLORATION_OPERATORS.update(CONTINUATION_OPERATORS)
+EXPLORATION_CATEGORICAL.add("agent_review_recency_state_v1")
+EXPLORATION_CATEGORICAL.update({
+    "agent_license_state_v1", "agent_license_format_v1", "agent_stay_tier_v1", "agent_room_bath_v1",
+})
+
+
+def property_dispersion(rows):
+    classify = room_property_type(rows)
+
+    def project(row):
+        return {**row, "room_type": classify(row, False)}
+
+    prop = density([project(row) for row in rows],10)
+    peers = density(rows,10)
+    support = defaultdict(int)
+    from core.agent_features import point
+    from math import expm1
+    for row in rows:
+        support[classify(row,False)] += int(point(row) is not None)
+
+    def transform(row, training):
+        if support[classify(row,False)] > 10:
+            value = prop(project(row),training)
+        else:
+            value = peers(row,training)
+        return log1p(10*expm1(value))
+    return transform
+
+EXPLORATION_CATEGORICAL.add("agent_merged_stay_tier_v1")
+EXPLORATION_OPERATORS["agent_property_dispersion_v1"] = ((*GEO,"name"),property_dispersion,())
+EXPLORATION_CATEGORICAL.add("agent_extra_beds_room_v1")

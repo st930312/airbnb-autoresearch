@@ -1,0 +1,195 @@
+[
+  {
+    "agent": "overall+high+search_advice",
+    "branch": "B2",
+    "parent": "G13-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1"
+    ],
+    "evidence": "G13 property and age improved overall; tier improved high MAE.",
+    "hypothesis": "Cross the two strongest G13 lines exactly once."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G13-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_review_age_active_v1"
+    ],
+    "evidence": "Clipped age helped when combined with property.",
+    "hypothesis": "Isolate age effect for listings with five annual reviews."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G13-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "G13 stay tier lowered high MAE; prior removal of raw stay hurt without this tier.",
+    "hypothesis": "Ablate raw minimum nights while preserving categorical tier and fitted local stay context."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G13-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1"
+    ],
+    "evidence": "Property plus age helped G13-04.",
+    "hypothesis": "Add property alone with stay tier to isolate age in the joint pipeline."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G13-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_recent_full_calendar_v1"
+    ],
+    "evidence": "Age helped G13 and calendar ranking helped G12.",
+    "hypothesis": "Test recent review and entirely open calendar interaction."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "agent_nearby_stay_deviation_v1",
+      "agent_stay_tier_v1"
+    ],
+    "evidence": "Removing absolute stay bands previously hurt Raw.",
+    "hypothesis": "Replace prior bands by G13 tier cutoffs."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G13-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_review_age_cap_v1"
+    ],
+    "evidence": "Age and stay tier have distinct marginal signals.",
+    "hypothesis": "Test crossover without the property category."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_signed_capacity_profile_v1"
+    ],
+    "evidence": "Raw bathroom shortfall was tested and rejected.",
+    "hypothesis": "Explore signed capacity conditional on bathroom count."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G13-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_neighborhood_room_surprisal_v1"
+    ],
+    "evidence": "A small-cell room share did not improve Log1p.",
+    "hypothesis": "Try neighborhood-level rarity with population shrinkage."
+  },
+  {
+    "agent": "root",
+    "branch": "B2",
+    "parent": "G13-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_calendar_peer_rank_v1"
+    ],
+    "evidence": "G12-12 had best high MAE in G12 with similar overall error.",
+    "hypothesis": "Test complementary calendar percentile on overall leader."
+  },
+  {
+    "agent": "root",
+    "branch": "B2",
+    "parent": "G13-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_calendar_peer_rank_v1"
+    ],
+    "evidence": "G12-12 and G13-03 improve the high segment independently.",
+    "hypothesis": "Try calendar percentile on high-price Log1p parent."
+  },
+  {
+    "agent": "root",
+    "branch": "B2",
+    "parent": "G13-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_relative_longitude_v1"
+    ],
+    "evidence": "Raw transfer did not work, but Log1p density worked.",
+    "hypothesis": "Test local east\u2013west residual in the stronger Log1p line."
+  }
+]

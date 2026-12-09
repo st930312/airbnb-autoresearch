@@ -95,6 +95,7 @@ def run(prepared, root, baseline, candidates=None):
                "agent_features": sha(BASE / "core/agent_features.py"),
                "agent_context": sha(BASE / "core/agent_context.py"), "environment": platform.platform(),
                "agent_exploration": sha(BASE / "core/agent_exploration.py"),
+               "agent_continuation": sha(BASE / "core/agent_continuation.py"),
                "protocol": digest({"protocol": protocol, "cutoffs": cutoffs})}
     start = time.monotonic()
     order = candidates if candidates is not None else [

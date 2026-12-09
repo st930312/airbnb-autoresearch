@@ -1,0 +1,205 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G15-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "G15 full no raw nights improved high; G11 earlier stay removal hurt.",
+    "hypothesis": "Assess whether tier can substitute for the fitted stay context."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G15-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "Extra beds helped before G14 added property and age.",
+    "hypothesis": "Isolate whether extra sleeping capacity is still useful."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G14-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_date_v1"
+    ],
+    "evidence": "G15-06 established-and-recent improved both objectives.",
+    "hypothesis": "Isolate recent date without the history threshold."
+  },
+  {
+    "agent": "high+search_advice",
+    "branch": "B2",
+    "parent": "G15-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "G09 density was useful but G15 has rich additional context.",
+    "hypothesis": "Test whether density remains necessary after dropping raw stay."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_whole_week_v1"
+    ],
+    "evidence": "Raw replacement tiers and other changes worsened.",
+    "hypothesis": "Test explicit minimum stays in whole-week increments."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G14-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_extra_beds_room_v1"
+    ],
+    "evidence": "G15 supports the combined structure; availability context was mixed.",
+    "hypothesis": "Make extra capacity categorical within room type."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G14-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "drop_raw_minimum_nights",
+      "agent_review_intensity_v1"
+    ],
+    "evidence": "Review age and count signals were mixed; G15 high model has most relevance.",
+    "hypothesis": "Test portfolio-normalized recent review volume."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_bath_constrained_v1"
+    ],
+    "evidence": "Continuous bathroom shortfall worsened Raw.",
+    "hypothesis": "Test a focused high-capacity and low-bath group."
+  },
+  {
+    "agent": "audit",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_recent_established_v1"
+    ],
+    "evidence": "G15-06 overall MAE 57.366 and G15-07 high MAE 172.836.",
+    "hypothesis": "Try crossing strong recency and property dispersion signals."
+  },
+  {
+    "agent": "audit",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_reviews_capacity_v1"
+    ],
+    "evidence": "G15-12 RMSE 143.960 and G15-07 high MAE 172.836.",
+    "hypothesis": "Test complementarity of error-tail and high-price gains."
+  },
+  {
+    "agent": "audit",
+    "branch": "B2",
+    "parent": "G15-06",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1"
+    ],
+    "evidence": "G15-06 is overall winner and G15-12 best RMSE.",
+    "hypothesis": "Evaluate same review feature on another parent."
+  },
+  {
+    "agent": "root",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1"
+    ],
+    "evidence": "G15 property density greatly improved high segment.",
+    "hypothesis": "Check whether global same-room density remains useful with property-specific density."
+  }
+]
