@@ -83,7 +83,7 @@ def band(value, thresholds):
     return float(sum(value >= cutoff for cutoff in thresholds)) if math.isfinite(value) else math.nan
 
 
-def execute(branch, features):
+def execute(branch, features, overrides=None):
     import time
 
     from catboost import CatBoostRegressor, __version__
@@ -107,6 +107,12 @@ def execute(branch, features):
     config = json.loads(Path("/project/configs/catboost_fixed.json").read_text())
     config.pop("status")
     config.update(thread_count=2, verbose=False, allow_writing_files=False)
+    if overrides is not None:
+        allowed = {"iterations", "depth", "learning_rate", "l2_leaf_reg", "random_strength",
+                   "subsample"}
+        if set(overrides) - allowed:
+            raise ValueError("unsupported tuning override")
+        config.update(overrides)
     target = "log1p" if branch == "B2" else "raw"
     y = convert((float(row["price"]) for row in train), target)
     model = CatBoostRegressor(**config)
@@ -126,7 +132,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("branch", choices=("B1", "B2"))
     parser.add_argument("feature", nargs="+", choices=(*FORMAL_FEATURES, *OPERATORS, *PROJECTIONS))
+    parser.add_argument("--model-overrides", type=json.loads)
     args = parser.parse_args()
     if len(set(args.feature)) != len(args.feature):
         parser.error("duplicate features")
-    execute(args.branch, args.feature)
+    execute(args.branch, args.feature, args.model_overrides)

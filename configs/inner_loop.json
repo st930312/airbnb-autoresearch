@@ -1,0 +1,686 @@
+{
+  "paired": [
+    {
+      "id": "G19-02",
+      "branch": "B2",
+      "features": [
+        "numeric_bedrooms",
+        "rating_confidence",
+        "agent_borough_stay_share_residual_v1",
+        "agent_density_20_v1",
+        "agent_extra_beds_v1",
+        "agent_property_from_title_v1",
+        "agent_review_age_cap_v1",
+        "agent_stay_tier_v1",
+        "agent_recent_established_v1",
+        "agent_reviews_capacity_v1",
+        "agent_cell_license_mix_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 57.13793277974655,
+          "rmse": 144.02345859544084,
+          "r2": 0.4576118803065239,
+          "bias": -20.032534937048307
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 25.224952291944767,
+            "rmse": 36.16572641876283,
+            "r2": -0.9205991853736293,
+            "bias": 17.32484445839649
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 46.968597065764925,
+            "rmse": 61.92557302020255,
+            "r2": -0.5569171382116662,
+            "bias": -13.790784103070042
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 173.6230807799703,
+            "rmse": 218.44172771777585,
+            "r2": -0.6832807465040429,
+            "bias": -145.18591626637607
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1120.5170635365955,
+            "rmse": 1277.373095073444,
+            "r2": -2.516968175066858,
+            "bias": -1120.5170635365955
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "31e20ae18ebc27b23771b16fd9f1c4a67a20590c3e7d85863435b3220a90b5fc"
+    },
+    {
+      "id": "G20-06",
+      "branch": "B2",
+      "features": [
+        "numeric_bedrooms",
+        "rating_confidence",
+        "agent_borough_stay_share_residual_v1",
+        "agent_density_20_v1",
+        "agent_extra_beds_v1",
+        "agent_property_from_title_v1",
+        "agent_review_age_cap_v1",
+        "agent_stay_tier_v1",
+        "agent_recent_established_v1",
+        "agent_reviews_capacity_v1",
+        "agent_cell_license_mix_v1",
+        "drop_raw_minimum_nights"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 56.89732523021799,
+          "rmse": 143.5482842674322,
+          "r2": 0.46118496141897314,
+          "bias": -20.051508291110473
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 25.24373351796707,
+            "rmse": 36.503335503948904,
+            "r2": -0.9566243549719358,
+            "bias": 17.308600930407742
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 46.82315893231714,
+            "rmse": 61.58229764827283,
+            "r2": -0.5397038947230341,
+            "bias": -13.841710894396654
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 172.20063519213258,
+            "rmse": 218.10295528382935,
+            "r2": -0.6780637311166839,
+            "bias": -145.73980907422887
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1113.5418990144954,
+            "rmse": 1272.0337913323085,
+            "r2": -2.487628405972285,
+            "bias": -1113.5418990144954
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "9d4e691937d5839eb89c6cd2666c467e73b43896cb51aee3750064bb597b13ba"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "G01-02",
+      "branch": "B1",
+      "features": [
+        "geo_grid_lat",
+        "minimum_nights_log",
+        "stay_bands",
+        "agent_nearby_stay_deviation_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 81.55490269569611,
+          "rmse": 190.54961995409062,
+          "r2": 0.05057673342729996,
+          "bias": 6.482314496007545
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 56.54437822252871,
+            "rmse": 151.16963068749976,
+            "r2": -32.556098388761384,
+            "bias": 42.84311204641308
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 69.36439468663802,
+            "rmse": 119.82633487229975,
+            "r2": -4.829482231276062,
+            "bias": 14.046845111224002
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 169.5112157586354,
+            "rmse": 218.20009014196106,
+            "r2": -0.6795587569767823,
+            "bias": -114.15526120749902
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1146.282358026389,
+            "rmse": 1305.9934044816582,
+            "r2": -2.676333288935677,
+            "bias": -1146.282358026389
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "a683aa7309644ec231e452ad0df5ac8f946cd79ecf9d4be6f32e3e4f88adfc67"
+    },
+    {
+      "id": "G20-06",
+      "branch": "B2",
+      "features": [
+        "numeric_bedrooms",
+        "rating_confidence",
+        "agent_borough_stay_share_residual_v1",
+        "agent_density_20_v1",
+        "agent_extra_beds_v1",
+        "agent_property_from_title_v1",
+        "agent_review_age_cap_v1",
+        "agent_stay_tier_v1",
+        "agent_recent_established_v1",
+        "agent_reviews_capacity_v1",
+        "agent_cell_license_mix_v1",
+        "drop_raw_minimum_nights"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 56.89732523021799,
+          "rmse": 143.5482842674322,
+          "r2": 0.46118496141897314,
+          "bias": -20.051508291110473
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 25.24373351796707,
+            "rmse": 36.503335503948904,
+            "r2": -0.9566243549719358,
+            "bias": 17.308600930407742
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 46.82315893231714,
+            "rmse": 61.58229764827283,
+            "r2": -0.5397038947230341,
+            "bias": -13.841710894396654
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 172.20063519213258,
+            "rmse": 218.10295528382935,
+            "r2": -0.6780637311166839,
+            "bias": -145.73980907422887
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1113.5418990144954,
+            "rmse": 1272.0337913323085,
+            "r2": -2.487628405972285,
+            "bias": -1113.5418990144954
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "9d4e691937d5839eb89c6cd2666c467e73b43896cb51aee3750064bb597b13ba"
+    },
+    {
+      "id": "G02-02",
+      "branch": "B1",
+      "features": [
+        "geo_grid_lat",
+        "minimum_nights_log",
+        "stay_bands",
+        "agent_nearby_stay_deviation_v1",
+        "agent_stay_local_dispersion_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 81.35347740857965,
+          "rmse": 198.1472236112816,
+          "r2": -0.026643541671838245,
+          "bias": 7.102660270567986
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 56.074216616615864,
+            "rmse": 109.16405911168646,
+            "r2": -16.498535656215747,
+            "bias": 44.20443507570587
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 68.84515946625008,
+            "rmse": 186.1771417756418,
+            "r2": -13.07272330263373,
+            "bias": 14.316561656716523
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 171.92367180768474,
+            "rmse": 222.51336865796273,
+            "r2": -0.7466165360981538,
+            "bias": -115.72784027382669
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1148.5213946059607,
+            "rmse": 1306.947405460447,
+            "r2": -2.681706220409245,
+            "bias": -1148.5213946059607
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "83e84f915a5d2aa92b5688e3f2d00c7c4ef976b53bb1e43056f28c724b42a6ca"
+    },
+    {
+      "id": "G10-08",
+      "branch": "B1",
+      "features": [
+        "geo_grid_lat",
+        "minimum_nights_log",
+        "stay_bands",
+        "agent_nearby_stay_deviation_v1",
+        "agent_review_momentum_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 84.54029301037576,
+          "rmse": 226.21745409514756,
+          "r2": -0.3381226358558451,
+          "bias": 10.062504052834678
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 59.70000802761296,
+            "rmse": 191.72973782142378,
+            "r2": -52.97856213189993,
+            "bias": 45.163223734212515
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 73.17610871814529,
+            "rmse": 189.8965347370181,
+            "r2": -13.640621424020425,
+            "bias": 18.82456445377193
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 169.83545984344653,
+            "rmse": 221.01079849298236,
+            "r2": -0.7231073604625502,
+            "bias": -110.2843141588138
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1129.3428634394331,
+            "rmse": 1265.7228692400222,
+            "r2": -2.4531080150977513,
+            "bias": -1129.3428634394331
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "a6b1cedfa12e0f7aadc098c4f7d202db7a7b6850d4dd5dba0c10bdb8b50adf08"
+    },
+    {
+      "id": "G20-03",
+      "branch": "B2",
+      "features": [
+        "numeric_bedrooms",
+        "rating_confidence",
+        "agent_borough_stay_share_residual_v1",
+        "agent_density_20_v1",
+        "agent_extra_beds_v1",
+        "agent_property_from_title_v1",
+        "agent_review_age_cap_v1",
+        "agent_stay_tier_v1",
+        "agent_reviews_capacity_v1",
+        "agent_cell_license_mix_v1",
+        "agent_recent_date_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 56.94299710806577,
+          "rmse": 143.6902613029469,
+          "r2": 0.46011859976557956,
+          "bias": -20.224108692460046
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 25.108023583282677,
+            "rmse": 36.15027873231933,
+            "r2": -0.9189588213811881,
+            "bias": 17.245656109135478
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 46.80809603243628,
+            "rmse": 61.68129322388462,
+            "r2": -0.5446581232061671,
+            "bias": -14.288604504424065
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 172.9600070250315,
+            "rmse": 219.02986035800453,
+            "r2": -0.6923570808477242,
+            "bias": -144.78190199101593
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1119.2207835840761,
+            "rmse": 1272.5474727338756,
+            "r2": -2.4904457707213425,
+            "bias": -1119.2207835840761
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "7406f85b842042ea84363920dcef55afc2ee82ec510a04ff51c155f1013238c2"
+    },
+    {
+      "id": "G16-08",
+      "branch": "B1",
+      "features": [
+        "geo_grid_lat",
+        "minimum_nights_log",
+        "stay_bands",
+        "agent_nearby_stay_deviation_v1",
+        "agent_bath_constrained_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 80.93398887731394,
+          "rmse": 188.68361169891634,
+          "r2": 0.06908064925209789,
+          "bias": 5.6706722532930485
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 56.02586462540973,
+            "rmse": 129.40756895460703,
+            "r2": -23.590180251970025,
+            "bias": 41.32012403067519
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 68.17247924750394,
+            "rmse": 143.78554427153597,
+            "r2": -7.393747153818984,
+            "bias": 13.847919883347144
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 172.40897918736152,
+            "rmse": 223.24108600900865,
+            "r2": -0.7580596381814055,
+            "bias": -115.51627365506809
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1129.053607101321,
+            "rmse": 1286.9883525410778,
+            "r2": -2.570114478940366,
+            "bias": -1129.053607101321
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "6749220877eb52057c40ca0230201a54c0fda88a2221e6357b06511ed85a6114"
+    },
+    {
+      "id": "G19-09",
+      "branch": "B2",
+      "features": [
+        "numeric_bedrooms",
+        "rating_confidence",
+        "agent_borough_stay_share_residual_v1",
+        "agent_density_20_v1",
+        "agent_extra_beds_v1",
+        "agent_property_from_title_v1",
+        "agent_review_age_cap_v1",
+        "agent_stay_tier_v1",
+        "agent_recent_date_v1",
+        "agent_cell_license_mix_v1",
+        "agent_license_interaction_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 56.979237608751006,
+          "rmse": 143.44510900484624,
+          "r2": 0.46195922918364474,
+          "bias": -19.649548125007918
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 25.32849950233162,
+            "rmse": 36.65325561706136,
+            "r2": -0.9727291690919804,
+            "bias": 17.549778626043665
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 46.967584565620356,
+            "rmse": 61.76148347956079,
+            "r2": -0.548677074210318,
+            "bias": -13.792579841001936
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 172.51553972976782,
+            "rmse": 218.06480410293895,
+            "r2": -0.677476719229759,
+            "bias": -143.39964242542578
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1108.0892430082533,
+            "rmse": 1270.1105276184285,
+            "r2": -2.4770900722044353,
+            "bias": -1108.0892430082533
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "6c6669e9d1a28fa5157c8ae56b2a7539545983ce3657197fa939fb6d6a0e0173"
+    },
+    {
+      "id": "G19-08",
+      "branch": "B1",
+      "features": [
+        "geo_grid_lat",
+        "minimum_nights_log",
+        "stay_bands",
+        "agent_nearby_stay_deviation_v1",
+        "agent_cell_license_mix_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 84.78701396737308,
+          "rmse": 270.7033433501108,
+          "r2": -0.9161563190156312,
+          "bias": 7.020336145430135
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 55.110301752148516,
+            "rmse": 126.57237179474957,
+            "r2": -22.524488623225626,
+            "bias": 38.764849937373285
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 79.15908432277006,
+            "rmse": 339.5459032243139,
+            "r2": -45.808251774142676,
+            "bias": 21.475787603854837
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 170.16741769621163,
+            "rmse": 220.42756061317425,
+            "r2": -0.714024949655113,
+            "bias": -119.56146456222018
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1138.841531307785,
+            "rmse": 1287.6559682633028,
+            "r2": -2.5738193807818037,
+            "bias": -1138.841531307785
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "7946ba4d56a137d26441f43ac94344be88c14fff611dc1833617d668dee3c1ba"
+    },
+    {
+      "id": "G10-04",
+      "branch": "B1",
+      "features": [
+        "beds_per_bath",
+        "geo_grid_lat",
+        "geo_grid_lon",
+        "numeric_bedrooms",
+        "agent_density_20_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 87.97426633205501,
+          "rmse": 227.55667153632388,
+          "r2": -0.3540130245939419,
+          "bias": 9.47098076168159
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 59.13185059517489,
+            "rmse": 148.50523711837673,
+            "r2": -31.383657235118456,
+            "bias": 42.39822357519559
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 80.28896754911827,
+            "rmse": 231.1500955371781,
+            "r2": -20.69269878649425,
+            "bias": 21.504914325400186
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 178.55561096973443,
+            "rmse": 233.98091126194328,
+            "r2": -0.9312842838935136,
+            "bias": -113.03043153296387
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1134.7813035605452,
+            "rmse": 1282.1207265659975,
+            "r2": -2.543159893718149,
+            "bias": -1134.7813035605452
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "e5f659bf498ad20d5a93c0940daf4da8c3f0b1b5c826f9ee31d1b2c6164aa0f1"
+    },
+    {
+      "id": "G10-09",
+      "branch": "B2",
+      "features": [
+        "numeric_bedrooms",
+        "rating_confidence",
+        "agent_borough_stay_share_residual_v1",
+        "agent_host_calendar_v1",
+        "agent_room_property_type_v1"
+      ],
+      "baseline": {
+        "protocol_hash": "278e3433a9b79f195e788c2732b0d89589c38a4f89cfef2b6b8c2cf63d3882d7",
+        "threshold_hash": "21d25fbeaa2b6664489add737d7d9949addb7b5bfc16ea225a19d16805a4bf14",
+        "overall": {
+          "n": 3111,
+          "mae": 58.10554911690386,
+          "rmse": 146.1673814515422,
+          "r2": 0.4413437909035278,
+          "bias": -20.040414547632626
+        },
+        "groups": {
+          "below_p50": {
+            "n": 1544,
+            "mae": 25.440709452055618,
+            "rmse": 36.2348011992758,
+            "r2": -0.9279426938361264,
+            "bias": 17.340192760747406
+          },
+          "p50_p90": {
+            "n": 1254,
+            "mae": 47.94672119839056,
+            "rmse": 62.985495782563554,
+            "r2": -0.6106698742238013,
+            "bias": -13.488361665121099
+          },
+          "p90_p99": {
+            "n": 286,
+            "mae": 175.88400472178066,
+            "rmse": 220.57446555697044,
+            "r2": -0.7163103503046262,
+            "bias": -143.86953698151834
+          },
+          "p99_plus": {
+            "n": 27,
+            "mae": 1150.2923768704813,
+            "rmse": 1298.8511063921128,
+            "r2": -2.6362325213556206,
+            "bias": -1150.2923768704813
+          }
+        },
+        "search_eligible": true
+      },
+      "prediction_hash": "c70ade22ada923ac9c350138e948a091687fc3e0c1ddc75b34caab0aed5f3f54"
+    }
+  ],
+  "trials_per_candidate": 8
+}

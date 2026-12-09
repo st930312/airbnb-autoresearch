@@ -101,3 +101,21 @@ The controller executes the reviewed manifest and records the original
 proposal and the trusted evaluator's output. The next manifest was drafted
 after the proposing agents received the measured prior results. Four
 candidates per generation were used for this tranche.
+
+## Paired stay ablation and Inner Loop
+
+Install the locked numerical and tuning dependencies with
+`uv sync --locked --extra benchmark --extra tuning`. Run:
+
+```bash
+.venv/bin/python -m core.inner_loop paired PREPARED T3_RUNS configs/inner_loop.json PAIRED_OUTPUT
+.venv/bin/python -m core.inner_loop tune PREPARED T3_RUNS configs/inner_loop.json TUNING_OUTPUT
+```
+
+The paired rerun uses the original CatBoost configuration and reports
+paired listing-level error summaries without exporting labels or predictions.
+The tuning run gives all ten frozen candidates eight new CatBoost fits each
+with multi-objective TPE and four startup draws. It minimizes overall MAE and
+P90–P99 MAE, both in USD. SQLite studies and model artifacts remain in the
+run directory; the source, inputs, and manifest are fingerprinted. The
+worker has no test or validation-label mount.
