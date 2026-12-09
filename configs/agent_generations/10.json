@@ -1,0 +1,127 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G09-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Check complementarity of useful density and extra beds."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G09-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_density_contrast_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Distinguish same-room-type scarcity from overall supply."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G09-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_nearby_portfolio_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Test portfolio composition after individual host log failed."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "formal_raw_balanced",
+    "features": [
+      "beds_per_bath",
+      "geo_grid_lat",
+      "geo_grid_lon",
+      "numeric_bedrooms",
+      "agent_density_20_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Transfer improved density into a different Raw parent."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_portfolio_home_log_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Replace unsuccessful hard portfolio threshold with a graded exposure."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G09-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_reviewed_open_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Test whether small calendar gain survives density adjustment."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G09-12",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_peer_host_calendar_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Replace host-calendar interaction with a peer-centered one."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_review_momentum_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Explore a different demand hypothesis using recent and long-run review pace."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G09-12",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_host_calendar_v1",
+      "agent_room_property_type_v1"
+    ],
+    "evidence": "G09 scores and title-support diagnostics returned to each proposing agent.",
+    "hypothesis": "Use objectively supported title prefixes after sparse keywords yielded no signal."
+  }
+]

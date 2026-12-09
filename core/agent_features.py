@@ -155,9 +155,11 @@ def relative_review_activity(rows, minimum):
 
 
 from core.agent_context import CONTEXT_OPERATORS
+from core.agent_exploration import EXPLORATION_OPERATORS
 
 OPERATORS = {
     **CONTEXT_OPERATORS,
+    **EXPLORATION_OPERATORS,
     "agent_relative_recent_reviews_v1": ((*BED_INPUTS[:3], "number_of_reviews_ltm"), relative_review_activity, (30,)),
     "agent_local_room_mix_750_v1": (SCARCITY_INPUTS, room_mix, (750, 20)),
     "agent_local_room_scarcity_750_v1": (SCARCITY_INPUTS, scarcity, (750,)),

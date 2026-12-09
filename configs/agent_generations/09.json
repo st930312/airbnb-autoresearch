@@ -1,0 +1,161 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_title_transit_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of title_transit against the specified parent."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_host_log2_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of host_log2 against the specified parent."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of density_20 against the specified parent."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_calendar_ends_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of calendar_ends against the specified parent."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_title_view_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of title_view against the specified parent."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_portfolio_home_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of portfolio_home against the specified parent."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_reviewed_open_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of reviewed_open against the specified parent."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G06-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_extra_beds_v1",
+      "agent_fractional_bath_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of fractional_bath against the specified parent."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_title_outdoor_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of title_outdoor against the specified parent."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_title_hotel_room_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of title_hotel_room against the specified parent."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_neighborhood_center_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of neighborhood_center against the specified parent."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G03-04",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_host_calendar_v1"
+    ],
+    "evidence": "G01\u2013G08 had limited exploration outside stay, capacity and reviews; parent selected by proposing agent.",
+    "hypothesis": "Test the incremental signal of host_calendar against the specified parent."
+  }
+]

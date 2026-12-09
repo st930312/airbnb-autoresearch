@@ -1,0 +1,217 @@
+"""Operators from the higher-autonomy proposal round."""
+from collections import defaultdict
+from math import asin, floor, log1p, log2, nan, sqrt
+import re
+from statistics import median
+
+GEO = ("latitude", "longitude", "room_type")
+
+
+def title_flag(rows, pattern):
+    expression = re.compile(pattern, re.IGNORECASE)
+    return lambda row, _: float(bool(expression.search(" ".join(row["name"].split()))))
+
+
+def numeric_feature(rows, operation):
+    from core.agent_features import number
+
+    def get(row, field, default=0):
+        value = number(row[field])
+        return default if value is None else value
+
+    def transform(row, _):
+        if operation == "portfolio_home":
+            return float(get(row, "calculated_host_listings_count") >= 10 and row["room_type"] == "Entire home/apt")
+        if operation == "calendar_ends":
+            return float(get(row, "availability_365", -1) in (0, 365))
+        if operation == "reviewed_open":
+            return float(get(row, "availability_365") == 365 and get(row, "number_of_reviews") >= 5)
+        if operation == "fractional_bath":
+            baths = get(row, "baths")
+            return baths - floor(baths)
+        if operation == "host_calendar":
+            size, days = get(row, "calculated_host_listings_count"), get(row, "availability_365", -1)
+            return log1p(size) * days/365 if size > 0 and 0 <= days <= 365 else nan
+        raise ValueError(operation)
+
+    return transform
+
+
+def host_size(rows):
+    from core.agent_features import number
+
+    def measure(row):
+        value = number(row["calculated_host_listings_count"])
+        return log2(value) if value is not None and value >= 1 else None
+
+    values = [x for row in rows if (x := measure(row)) is not None]
+    fallback = median(values) if values else 0
+    return lambda row, _: fallback if (value := measure(row)) is None else value
+
+
+def density(rows, neighbors):
+    from core.agent_features import point
+    from scipy.spatial import cKDTree
+
+    groups = defaultdict(list)
+    for row in rows:
+        if (xyz := point(row)) is not None and row["room_type"]:
+            groups[row["room_type"]].append(xyz)
+
+    def distance(chord):
+        return log1p(2 * 6371 * asin(min(1, chord/2)))
+
+    trees = {room: cKDTree(points) for room, points in groups.items() if len(points) > neighbors}
+    values = {room: [distance(d) for d in tree.query(groups[room], k=[neighbors+1])[0][:,0]]
+              for room, tree in trees.items()}
+    fallback = median([d for data in values.values() for d in data]) if values else 0
+    medians = {room: median(data) for room, data in values.items()}
+
+    def transform(row, is_train):
+        room, xyz = row["room_type"], point(row)
+        if xyz is None or room not in trees:
+            return medians.get(room, fallback)
+        return distance(trees[room].query(xyz, k=[neighbors+int(is_train)])[0][0])
+
+    return transform
+
+
+def neighborhood_centrality(rows):
+    from core.agent_features import number, point
+
+    fields = ("latitude", "longitude")
+    bins = defaultdict(lambda: [[], []])
+    for row in rows:
+        if point(row) is not None:
+            for field, values in zip(fields, bins[row["neighbourhood"]], strict=True):
+                values.append(number(row[field]))
+    centers = {group: point(dict(zip(fields, (median(v) for v in samples), strict=True)))
+               for group, samples in bins.items()}
+
+    def transform(row, _):
+        center, xyz = centers.get(row["neighbourhood"]), point(row)
+        if center is None or xyz is None:
+            return nan
+        chord = sqrt(sum((a-b)**2 for a,b in zip(center, xyz, strict=True)))
+        return 2*6371*asin(min(1, chord/2))
+
+    return transform
+
+
+EXPLORATION_OPERATORS = {
+    "agent_title_transit_v1": (("name",), title_flag,
+        (r"\b(?:subway|metro)\b|\b\d{1,2}\s*[- ]?\s*(?:min(?:ute)?s?)\s+(?:(?:walk|walking)\s+)?to\s+(?:the\s+)?(?:train|station)\b",)),
+    "agent_title_view_v1": (("name",), title_flag, (r"\b(?:skyline|city|river|water|ocean|park) views?\b",)),
+    "agent_title_outdoor_v1": (("name",), title_flag, (r"\b(?:balcon(?:y|ies)|terrace|patio|rooftop|garden)\b",)),
+    "agent_host_log2_v1": (("calculated_host_listings_count",), host_size, ()),
+    "agent_density_20_v1": (GEO, density, (20,)),
+    "agent_neighborhood_center_v1": ((*GEO, "neighbourhood"), neighborhood_centrality, ()),
+}
+for name, columns in {
+    "portfolio_home": ("calculated_host_listings_count", "room_type"),
+    "calendar_ends": ("availability_365",),
+    "reviewed_open": ("availability_365", "number_of_reviews"),
+    "fractional_bath": ("baths",),
+    "host_calendar": ("calculated_host_listings_count", "availability_365"),
+}.items():
+    EXPLORATION_OPERATORS[f"agent_{name}_v1"] = (columns, numeric_feature, (name,))
+
+def hotel_title_room(rows):
+    expression = re.compile(r"\b(?:boutique hotel|aparthotel|hotel suite|hotel room)\b", re.I)
+    return lambda row, _: float(row["room_type"] != "Hotel room" and bool(expression.search(row["name"])))
+
+EXPLORATION_OPERATORS["agent_title_hotel_room_v1"] = (("name", "room_type"), hotel_title_room, ())
+
+
+def density_contrast(rows):
+    same = density(rows, 20)
+    project = lambda row: {**row, "room_type": "all"}
+    cross = density([project(row) for row in rows], 20)
+
+    def transform(row, is_train):
+        from core.agent_features import point
+        from math import expm1, log
+        if point(row) is None:
+            return 0.0
+        return log((expm1(same(row, is_train)) + .1)/(expm1(cross(project(row), is_train)) + .1))
+
+    return transform
+
+
+def nearby_host_portfolio(rows):
+    from core.agent_context import local_stay_share
+
+    def project(row):
+        return {**row, "minimum_nights": row["calculated_host_listings_count"]}
+
+    fitted = local_stay_share([project(row) for row in rows], 2, 40, 20)
+    return lambda row, is_train: fitted(project(row), is_train)
+
+
+def portfolio_home_log(rows):
+    from core.agent_features import number
+
+    def transform(row, _):
+        size = number(row["calculated_host_listings_count"])
+        return log1p(size) if size is not None and size > 0 and row["room_type"] == "Entire home/apt" else 0.0
+
+    return transform
+
+
+def peer_host_availability(rows):
+    from core.agent_context import group_deviation
+    from core.agent_features import number
+
+    def project(row):
+        size = number(row["calculated_host_listings_count"])
+        availability = number(row["availability_365"])
+        if size is None or size < 1 or availability is None or not 0 <= availability <= 365:
+            return None
+        return {**row, "portfolio_band": str(sum(size >= k for k in (2,5,20)))}
+
+    fitted = group_deviation([item for row in rows if (item := project(row))],
+                             "availability_365", (("portfolio_band",),), 1)
+
+    def transform(row, is_train):
+        item = project(row)
+        return log1p(float(row["calculated_host_listings_count"])) * fitted(item, is_train)/365 if item else nan
+
+    return transform
+
+
+def review_momentum(rows):
+    from core.agent_features import number
+    from math import asinh
+
+    def transform(row, _):
+        recent = number(row["number_of_reviews_ltm"])
+        month = number(row["reviews_per_month"])
+        if recent is None or month is None or min(recent, month) < 0:
+            return nan
+        usual = 12 * month
+        return asinh((recent - usual)/sqrt(1 + recent + usual))
+
+    return transform
+
+
+def room_property_type(rows):
+    kinds = {"rental unit", "home", "condo", "townhouse", "loft", "hotel",
+             "guest suite", "serviced apartment", "boutique hotel", "guesthouse"}
+
+    def transform(row, _):
+        prefix = " ".join(row["name"].casefold().split()).partition(" in ")[0]
+        room = " ".join(row["room_type"].casefold().split()) or "missing"
+        return f"{room}|{prefix if prefix in kinds else 'other'}"
+
+    return transform
+
+
+EXPLORATION_CATEGORICAL = {"agent_room_property_type_v1"}
+EXPLORATION_OPERATORS.update({
+    "agent_density_contrast_v1": (GEO, density_contrast, ()),
+    "agent_nearby_portfolio_v1": ((*GEO, "calculated_host_listings_count"), nearby_host_portfolio, ()),
+    "agent_portfolio_home_log_v1": (("calculated_host_listings_count", "room_type"), portfolio_home_log, ()),
+    "agent_peer_host_calendar_v1": (("calculated_host_listings_count", "availability_365"), peer_host_availability, ()),
+    "agent_review_momentum_v1": (("number_of_reviews_ltm", "reviews_per_month"), review_momentum, ()),
+    "agent_room_property_type_v1": (("name", "room_type"), room_property_type, ()),
+})

@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 
+from core.agent_exploration import EXPLORATION_CATEGORICAL
 from core.agent_features import OPERATORS, fit_agent_feature
 from core.baseline import fit_schema, transform
 from core.benchmark import read_csv
@@ -110,7 +111,8 @@ def execute(branch, features):
     y = convert((float(row["price"]) for row in train), target)
     model = CatBoostRegressor(**config)
     started = time.monotonic()
-    model.fit(train_x, y, cat_features=[retained.index(key) for key in schema.categorical if key in retained])
+    special = [len(retained)+i for i, name in enumerate(features) if name in EXPLORATION_CATEGORICAL]
+    model.fit(train_x, y, cat_features=[retained.index(key) for key in schema.categorical if key in retained] + special)
     fit_seconds = time.monotonic() - started
     preds = model.predict(valid_x, thread_count=2)
     model.save_model("/output/model.cbm")
