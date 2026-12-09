@@ -212,7 +212,7 @@ def main(prepared,work,stage):
     elif stage=='E3':
         plan=e3(hist,anchor)
     else:
-        plan=next_generation(hist,int(stage[2:]),anchor)
+        plan=next_generation(hist,int(stage[1:]),anchor)
     save(out,plan)
 
 

@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from core.benchmark import read_csv
+from core.exploration_worker import groups
 from core.data import sha
 from core.evaluate import digest, evaluate, thresholds
 from core.storage import Archive
@@ -106,12 +107,17 @@ def main(prepared,root,plan):
     if context_path.exists() and read(context_path)!=context:
         prior=read(context_path)
         frozen=('core/evaluate.py','configs/protocol.json','configs/catboost_fixed.json','uv.lock')
-        if (len([e for e in history if e['status']=='completed'])!=15
-                or any(e['phase']!='diagnostic' for e in history)
-                or prior['inputs']!=context['inputs']
-                or any(prior['code'][k]!=context['code'][k] for k in frozen)):
-            raise ValueError('execution context changed outside the diagnostic boundary')
-        (root/'diagnostic-context.json').write_text(context_path.read_text())
+        unchanged=(prior['inputs']==context['inputs']
+                   and all(prior['code'][k]==context['code'][k] for k in frozen))
+        diagnostics_only=(len([e for e in history if e['status']=='completed'])==15
+                          and all(e['phase']=='diagnostic' for e in history))
+        runner_only=all(prior['code'][k]==context['code'][k]
+                        for k in prior['code'] if k!='core/exploration_run.py')
+        if not unchanged or not (diagnostics_only or runner_only):
+            raise ValueError('execution context changed outside a versioned boundary')
+        context_copy=root/('diagnostic-context.json' if diagnostics_only else 'pre-aux-audit-context.json')
+        if not context_copy.exists():
+            context_copy.write_text(context_path.read_text())
     context_path.write_text(json.dumps(context,indent=2)+'\n')
     start_marker = root/'start.json'
     if not start_marker.exists():
@@ -120,8 +126,17 @@ def main(prepared,root,plan):
     attempts = [r for r in history if r['status']=='running']
     phase_count = Counter(r['phase'] for r in attempts)
     spent_cpu = sum(r.get('cpu',0) for r in history)
-    aux = sum(r.get('aux',0) for r in attempts)
-    previously = {r['id'] for r in history if r['status'] in ('running','cache_hit')}
+    train_keys={groups(row) for row in train}
+    valid_keys={groups(row) for row in read_csv(prepared/'valid_X.csv')}
+    # Five fold fits, one full reference fit, and one additional fit for
+    # every overlapping fingerprint excluded separately during inference.
+    aux_cost=6+len(train_keys&valid_keys)
+    aux=sum(aux_cost for r in attempts if r['spec']['family']=='auxiliary')
+    if aux>360:
+        raise ValueError('historical auxiliary reservation exceeds approved budget')
+    (root/'aux-budget.json').write_text(json.dumps({'cost_per_aux_candidate':aux_cost,
+                                                   'limit':360})+'\n')
+    previously = {r['id'] for r in history if r['status'] in ('running','cache_hit','budget_skip')}
     found = {r['key']:r['id'] for r in history if r['status']=='completed'}
     for spec in read(plan):
         id_,phase=spec['id'],spec['phase']
@@ -136,9 +151,15 @@ def main(prepared,root,plan):
             continue
         seconds = min(180,WALL-(time.time()-clock),(CPU-spent_cpu)/2)
         disk = sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
-        aux_units = 6 if spec['family']=='auxiliary' else 0
+        aux_units = aux_cost if spec['family']=='auxiliary' else 0
+        if aux+aux_units>360:
+            entry={'id':id_,'phase':phase,'status':'budget_skip','reason':'auxiliary fit cap',
+                   'key':key,'spec':spec}
+            append(report,entry)
+            archive.emit(id_,'budget_skip',entry)
+            continue
         if (phase_count[phase]>=PHASES[phase] or sum(phase_count.values())>=120
-                or seconds<1 or disk>4*GIB-64*1024**2 or aux+aux_units>360):
+                or seconds<1 or disk>4*GIB-64*1024**2):
             raise SystemExit('approved budget exhausted')
         phase_count[phase]+=1
         aux+=aux_units
