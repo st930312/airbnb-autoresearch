@@ -26,6 +26,14 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def genome_key(spec):
+    return digest({
+        'family':spec['family'], 'mode':spec['mode'], 'variant':spec.get('variant'),
+        'fold':spec.get('fold'), 'operations':spec.get('operations', []),
+        'use_features':spec.get('use_features', True),
+    })
+
+
 def append(path, value):
     with path.open('a') as stream:
         stream.write(json.dumps(value,allow_nan=False)+'\n')
@@ -116,8 +124,9 @@ def main(prepared,root,plan):
         if not unchanged or not (diagnostics_only or runner_only):
             raise ValueError('execution context changed outside a versioned boundary')
         context_copy=root/('diagnostic-context.json' if diagnostics_only else 'pre-aux-audit-context.json')
-        if not context_copy.exists():
-            context_copy.write_text(context_path.read_text())
+        if context_copy.exists():
+            context_copy=root/f'prior-context-{digest(prior)[:10]}.json'
+        context_copy.write_text(context_path.read_text())
     context_path.write_text(json.dumps(context,indent=2)+'\n')
     start_marker = root/'start.json'
     if not start_marker.exists():
@@ -137,13 +146,12 @@ def main(prepared,root,plan):
     (root/'aux-budget.json').write_text(json.dumps({'cost_per_aux_candidate':aux_cost,
                                                    'limit':360})+'\n')
     previously = {r['id'] for r in history if r['status'] in ('running','cache_hit','budget_skip')}
-    found = {r['key']:r['id'] for r in history if r['status']=='completed'}
+    found = {genome_key(r['spec']):r['id'] for r in history if r['status']=='completed'}
     for spec in read(plan):
         id_,phase=spec['id'],spec['phase']
         if id_ in previously:
             continue
-        key = digest({k:v for k,v in spec.items() if k in
-                      ('family','variant','mode','fold','operations','use_features')})
+        key = genome_key(spec)
         if key in found and not spec.get('repeat'):
             entry = {'id':id_,'phase':phase,'status':'cache_hit','source':found[key],'key':key,'spec':spec}
             append(report,entry)

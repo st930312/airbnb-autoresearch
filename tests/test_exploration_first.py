@@ -2,6 +2,7 @@ import unittest
 
 import numpy as np
 
+from core.exploration_run import genome_key
 from core.exploration_worker import derive, feature_state, inverse, partition
 
 
@@ -35,6 +36,11 @@ class ExplorationFirstTest(unittest.TestCase):
             a=feature_state(rows,np.full(20,100.),[duplicate],family,0)
             b=feature_state(rows,np.array([10_000.]+[100.]*19),[duplicate],family,0)
             np.testing.assert_allclose(a[0],b[0])
+
+    def test_cache_identity_normalizes_default_inputs(self):
+        spec = {'family':'target','mode':'relative_usd','variant':3}
+        self.assertEqual(genome_key(spec), genome_key({**spec,'operations':[],'use_features':True}))
+        self.assertNotEqual(genome_key(spec), genome_key({**spec,'use_features':False}))
 
     def test_inverse_with_listing_specific_reference(self):
         true=np.array([100.,250.,0.])
