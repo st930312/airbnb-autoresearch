@@ -215,3 +215,56 @@ EXPLORATION_OPERATORS.update({
     "agent_review_momentum_v1": (("number_of_reviews_ltm", "reviews_per_month"), review_momentum, ()),
     "agent_room_property_type_v1": (("name", "room_type"), room_property_type, ()),
 })
+
+
+def comparable_capacity(rows, radius):
+    from core.agent_features import number, point
+    from math import sin
+    from scipy.spatial import cKDTree
+
+    def group(row):
+        bedrooms = 0 if row["bedrooms"].strip() == "Studio" else number(row["bedrooms"])
+        return (row["room_type"], bedrooms) if row["room_type"] and bedrooms is not None and bedrooms >= 0 else None
+
+    points = defaultdict(list)
+    for row in rows:
+        xyz, key = point(row), group(row)
+        if xyz is not None and key is not None:
+            points[key].append(xyz)
+    trees = {k:cKDTree(v) for k,v in points.items()}
+    chord = 2*sin(radius/(2*6_371_000))
+
+    def transform(row, is_train):
+        xyz, tree = point(row), trees.get(group(row))
+        if xyz is None or tree is None:
+            return 0.0
+        return log1p(tree.query_ball_point(xyz,chord,return_length=True)-int(is_train))
+
+    return transform
+
+
+def capacity_layout(rows, mode):
+    from core.agent_features import number
+
+    def transform(row, _):
+        baths = number(row["baths"])
+        if mode == "fractional":
+            return float(baths is not None and baths >= 0 and baths-floor(baths) > 1e-6)
+        beds = number(row["beds"])
+        return max(0, beds-2*baths) if beds is not None and baths is not None and min(beds,baths) >= 0 else nan
+
+    return transform
+
+
+def property_from_title(rows):
+    classify = room_property_type(rows)
+    return lambda row, is_train: classify(row,is_train).split("|",1)[1]
+
+
+EXPLORATION_CATEGORICAL.add("agent_property_from_title_v1")
+EXPLORATION_OPERATORS.update({
+    "agent_comparable_capacity_v1": ((*GEO, "bedrooms"), comparable_capacity, (500,)),
+    "agent_bath_fraction_flag_v1": (("baths",), capacity_layout, ("fractional",)),
+    "agent_bath_shortfall_v1": (("beds","baths"), capacity_layout, ("shortfall",)),
+    "agent_property_from_title_v1": (("name","room_type"), property_from_title, ()),
+})

@@ -1,0 +1,89 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1"
+    ],
+    "evidence": "G10 comparators: density plus extra beds 57.781/174.641; reviewed-open improved high MAE with density; Raw density transfer and portfolio did not beat their parents.",
+    "hypothesis": "Test whether the local stay residual still contributes after adding density and capacity."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_comparable_capacity_v1"
+    ],
+    "evidence": "G10 comparators: density plus extra beds 57.781/174.641; reviewed-open improved high MAE with density; Raw density transfer and portfolio did not beat their parents.",
+    "hypothesis": "Test local supply of comparable same-size/same-room listings."
+  },
+  {
+    "agent": "high+overall",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_reviewed_open_v1"
+    ],
+    "evidence": "G10 comparators: density plus extra beds 57.781/174.641; reviewed-open improved high MAE with density; Raw density transfer and portfolio did not beat their parents.",
+    "hypothesis": "Cross over the reviewed-open flag after its G10 high-MAE improvement."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_bath_fraction_flag_v1"
+    ],
+    "evidence": "G10 comparators: density plus extra beds 57.781/174.641; reviewed-open improved high MAE with density; Raw density transfer and portfolio did not beat their parents.",
+    "hypothesis": "Test whether fractional bathroom configuration interacts with extra capacity."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G10-01",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1"
+    ],
+    "evidence": "G10 comparators: density plus extra beds 57.781/174.641; reviewed-open improved high MAE with density; Raw density transfer and portfolio did not beat their parents.",
+    "hypothesis": "Test whether title property type without interaction contributes on the stronger parent."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_bath_shortfall_v1"
+    ],
+    "evidence": "G10 comparators: density plus extra beds 57.781/174.641; reviewed-open improved high MAE with density; Raw density transfer and portfolio did not beat their parents.",
+    "hypothesis": "Test whether high sleeping capacity without enough baths carries a price penalty."
+  }
+]
