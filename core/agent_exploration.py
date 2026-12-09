@@ -302,3 +302,6 @@ def property_dispersion(rows):
 EXPLORATION_CATEGORICAL.add("agent_merged_stay_tier_v1")
 EXPLORATION_OPERATORS["agent_property_dispersion_v1"] = ((*GEO,"name"),property_dispersion,())
 EXPLORATION_CATEGORICAL.add("agent_extra_beds_room_v1")
+
+from core.agent_expansion import OPERATORS as EXPANSION_OPERATORS
+EXPLORATION_OPERATORS.update(EXPANSION_OPERATORS)

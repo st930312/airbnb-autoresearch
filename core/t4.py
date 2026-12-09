@@ -96,6 +96,7 @@ def run(prepared, root, baseline, candidates=None):
                "agent_context": sha(BASE / "core/agent_context.py"), "environment": platform.platform(),
                "agent_exploration": sha(BASE / "core/agent_exploration.py"),
                "agent_continuation": sha(BASE / "core/agent_continuation.py"),
+               "agent_expansion": sha(BASE / "core/agent_expansion.py"),
                "protocol": digest({"protocol": protocol, "cutoffs": cutoffs})}
     start = time.monotonic()
     order = candidates if candidates is not None else [
@@ -107,6 +108,8 @@ def run(prepared, root, baseline, candidates=None):
     for i, (branch, features) in enumerate(order):
         feature = "+".join(features)
         trial = f"{branch}-{feature}"
+        if len(trial.encode("utf-8")) > 200:
+            trial = f"{branch}-{digest(features)[:24]}"
         remaining = 600 - (time.monotonic() - start)
         if remaining <= 0 or i >= 6:
             raise RuntimeError("T4 budget exhausted")

@@ -1,0 +1,317 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_recent_date_v1"
+    ],
+    "evidence": "G16-03 led overall.",
+    "hypothesis": "Transfer simple recency to property dispersion."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G16-11",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1"
+    ],
+    "evidence": "Joint property dispersion proposal duplicates prior crossover.",
+    "hypothesis": "Ablate same-room density on G16-11."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G15-12",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_reviews_capacity_v1",
+      "agent_recent_date_v1"
+    ],
+    "evidence": "G15-12 best RMSE.",
+    "hypothesis": "Transfer simple recency to RMSE leader."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G16-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_date_v1"
+    ],
+    "evidence": "Two recency signals coexist.",
+    "hypothesis": "Ablate continuous age."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G16-11",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1"
+    ],
+    "evidence": "Capacity removal repeats G15-06.",
+    "hypothesis": "Ablate age on established reviews model."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G16-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_90_v1"
+    ],
+    "evidence": "30-day feature helped.",
+    "hypothesis": "Broaden recency window."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1"
+    ],
+    "evidence": "Established-only crossover repeats G16-09.",
+    "hypothesis": "Ablate extra beds in property dispersion."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_reviews_capacity_v1",
+      "agent_recent_established_v1"
+    ],
+    "evidence": "Singles were tested in G16.",
+    "hypothesis": "Test both as joint crossover control."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G16-11",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1",
+      "agent_bath_constrained_v1"
+    ],
+    "evidence": "Raw constraint helped overall.",
+    "hypothesis": "Transfer constraint to Log1p."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_stay_positive_v1"
+    ],
+    "evidence": "Raw local stay still leads tail.",
+    "hypothesis": "Check asymmetric stay deviation."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_entire_bath_surplus_v1"
+    ],
+    "evidence": "Density helps Log1p high segment.",
+    "hypothesis": "Test bathroom surplus for entire homes."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G02-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_stay_local_dispersion_v1",
+      "agent_bath_constrained_v1"
+    ],
+    "evidence": "Constraint improved overall Raw on another parent.",
+    "hypothesis": "Transfer to Raw stay dispersion."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G16-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_date_v1",
+      "agent_title_lexical_v1"
+    ],
+    "evidence": "Title categories helped; keywords lacked support.",
+    "hypothesis": "Test lexical variety."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_neighborhood_host_mix_v1"
+    ],
+    "evidence": "Individual host size did not help.",
+    "hypothesis": "Test host portfolio mix among peers."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_coordinate_repetition_v1"
+    ],
+    "evidence": "Raw needs unexplored families.",
+    "hypothesis": "Test co-located supply counts."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G15-12",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_reviews_capacity_v1",
+      "agent_stale_history_v1"
+    ],
+    "evidence": "Review momentum already tested.",
+    "hypothesis": "Test inactivity despite historical volume."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G16-03",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_date_v1",
+      "agent_cell_license_mix_v1"
+    ],
+    "evidence": "Nonblank license is constant.",
+    "hypothesis": "Test coarse reported-license share."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_neighborhood_diversity_v1"
+    ],
+    "evidence": "Previous room share tests are subject-room-specific.",
+    "hypothesis": "Test broader room type diversity."
+  }
+]

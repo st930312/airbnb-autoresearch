@@ -1,0 +1,331 @@
+[
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G19-02",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_cell_license_mix_v1"
+    ],
+    "evidence": "G19-02 improved overall compared with G16-11.",
+    "hypothesis": "Isolate capacity reviews contribution after local license share."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G19-02",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_reviews_capacity_v1",
+      "agent_cell_license_mix_v1"
+    ],
+    "evidence": "G19-02 has the established activity flag.",
+    "hypothesis": "Ablate established recent activity."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G19-02",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_reviews_capacity_v1",
+      "agent_cell_license_mix_v1",
+      "agent_recent_date_v1"
+    ],
+    "evidence": "Simple recent is useful on G16-03.",
+    "hypothesis": "Isolate whether recency alone works with license and capacity reviews."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G19-09",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_date_v1",
+      "agent_cell_license_mix_v1",
+      "agent_license_interaction_v1"
+    ],
+    "evidence": "Earlier capacity transfer duplicates the recency ablation.",
+    "hypothesis": "Test continuous review age necessity on the new license interaction leader."
+  },
+  {
+    "agent": "overall",
+    "branch": "B2",
+    "parent": "G19-02",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1",
+      "agent_median_centered_license_v1"
+    ],
+    "evidence": "Mean-based centering did not help G17 branch.",
+    "hypothesis": "Test borough and room-type median reference on review-capacity parent."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G19-02",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1",
+      "agent_cell_license_mix_v1",
+      "drop_raw_minimum_nights"
+    ],
+    "evidence": "Omitting raw nights previously helped some Log1p tail candidates.",
+    "hypothesis": "Test direct stay input ablation while retaining tier."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_median_peer_stay_v1"
+    ],
+    "evidence": "Raw single tail anchor still strongest.",
+    "hypothesis": "Expose peer median itself alongside Raw deviation."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_matched_beds_v1"
+    ],
+    "evidence": "Bathroom shortfall and Raw layout interactions typically failed.",
+    "hypothesis": "Test one-to-one bedroom-bed coverage on Log1p."
+  },
+  {
+    "agent": "high",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_large_entire_v1"
+    ],
+    "evidence": "An earlier bath constraint improved overall only.",
+    "hypothesis": "Test higher-capacity entire homes with at least two baths."
+  },
+  {
+    "agent": "high",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_property_review_share_v1"
+    ],
+    "evidence": "Property-specific density improved tail and age benefited Log1p.",
+    "hypothesis": "Test recent activity of nearest property-room peers."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G19-02",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1",
+      "agent_cell_license_mix_v1",
+      "agent_title_property_leads_v1"
+    ],
+    "evidence": "Title tokens and exact keywords gave weak results.",
+    "hypothesis": "Test supported property aliases in title prefix."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_borough_axis_v1"
+    ],
+    "evidence": "Longitude alone performed poorly on Raw.",
+    "hypothesis": "Test signed position with borough train-only geographic axis."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_bedroom_surplus_v1"
+    ],
+    "evidence": "Additional beds is beneficial on Log1p; opposite direction underexplored.",
+    "hypothesis": "Test bedrooms in excess of beds."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G15-07",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_stay_tier_v1",
+      "agent_property_from_title_v1",
+      "agent_property_dispersion_v1",
+      "agent_overdue_review_v1"
+    ],
+    "evidence": "Date recency helps on other parents.",
+    "hypothesis": "Compare time since review with review rate."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B2",
+    "parent": "G19-02",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_established_v1",
+      "agent_reviews_capacity_v1",
+      "agent_cell_license_mix_v1",
+      "agent_calendar_room_delta_v1"
+    ],
+    "evidence": "Calendar rank had mixed results.",
+    "hypothesis": "Test signed room-type-centered calendar availability."
+  },
+  {
+    "agent": "search_advice",
+    "branch": "B1",
+    "parent": "G01-02",
+    "features": [
+      "geo_grid_lat",
+      "minimum_nights_log",
+      "stay_bands",
+      "agent_nearby_stay_deviation_v1",
+      "agent_rating_deficit_v1"
+    ],
+    "evidence": "Two-sided rating deviation hurt Raw.",
+    "hypothesis": "Isolate below-typical rated listings with review history."
+  },
+  {
+    "agent": "audit",
+    "branch": "B2",
+    "parent": "G19-09",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_date_v1",
+      "agent_cell_license_mix_v1",
+      "agent_license_interaction_v1",
+      "agent_property_dispersion_v1"
+    ],
+    "evidence": "G19-09 improved both MAEs and G15-07 property dispersion led Log1p high.",
+    "hypothesis": "Transfer property density to best interaction parent."
+  },
+  {
+    "agent": "audit",
+    "branch": "B2",
+    "parent": "G17-17",
+    "features": [
+      "numeric_bedrooms",
+      "rating_confidence",
+      "agent_borough_stay_share_residual_v1",
+      "agent_density_20_v1",
+      "agent_extra_beds_v1",
+      "agent_property_from_title_v1",
+      "agent_review_age_cap_v1",
+      "agent_stay_tier_v1",
+      "agent_recent_date_v1",
+      "agent_cell_license_mix_v1",
+      "agent_property_dispersion_v1"
+    ],
+    "evidence": "G19-09 adds interaction to this parent and improves both MAEs.",
+    "hypothesis": "Matched crossover control without own-status interaction."
+  }
+]
