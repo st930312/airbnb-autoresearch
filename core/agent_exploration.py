@@ -303,5 +303,26 @@ EXPLORATION_CATEGORICAL.add("agent_merged_stay_tier_v1")
 EXPLORATION_OPERATORS["agent_property_dispersion_v1"] = ((*GEO,"name"),property_dispersion,())
 EXPLORATION_CATEGORICAL.add("agent_extra_beds_room_v1")
 
+
+# --- H1 (train-only hypothesis, 2026-12-11) ---
+# Bath privacy is in `name` only: 1.0 private bath, 0.0 shared bath,
+# NaN when name gives no bath phrase. Pure text rule, no price used.
+# Train OOF: Private-room MAE -1.31; validation G20-06+H1: 56.7125 / 171.7705
+# vs G20-06 56.8973 / 172.2006 (unpaired; Private-room cohort proven in OOF).
+_BATH_PRIVACY_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s+(shared|private)\s+baths?\b", re.IGNORECASE)
+
+
+def bath_privacy(rows):
+    """H1: 1.0 private bath, 0.0 shared bath, NaN when name gives no bath phrase."""
+    def transform(row, _):
+        match = _BATH_PRIVACY_RE.search(" ".join((row["name"] or "").split()))
+        if match is None:
+            return nan
+        return 1.0 if match.group(2).casefold() == "private" else 0.0
+    return transform
+
+
+EXPLORATION_OPERATORS["agent_bath_privacy_v1"] = (("name",), bath_privacy, ())
+
 from core.agent_expansion import OPERATORS as EXPANSION_OPERATORS
 EXPLORATION_OPERATORS.update(EXPANSION_OPERATORS)
