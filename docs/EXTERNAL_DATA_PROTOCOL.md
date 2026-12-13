@@ -86,3 +86,36 @@
    （bus、landmark、park、subway）在解讀時必須註明訊噪比限制。
 5. 授權標示：Inside Airbnb CC BY 4.0、Zillow「Data Provided by Zillow Group」、
    NYC/NY State Open Data、Census/LEHD 註明來源。
+
+## 5. 歷史價格分離原則與主要/延伸階段資格（2026-12-13 23:19 使用者方向）
+
+外部資料研究定位為 **Feature Expansion**，不改變預測任務：維持原始筆數、
+共同 split、target 與雙目標評估，外部資料只以合法 join key 增加欄位。
+一般外部特徵與同一房源歷史價格必須區分：歷史價格可能過於強勢、
+掩蓋其他特徵工程增量，故分階段資格如下（實驗流程見
+EXTERNAL_EXPERIMENT_DESIGN.md 八步）。
+
+- **主要研究階段**：只用外部環境特徵，優先 ACS、交通（地鐵/公車）、
+  就業、地標及其他環境族。入模時**排除**同一房源歷史價格欄
+  `alt2023_hist_price_log`、`alt2019_hist_price_log`，
+  且非價格歷史欄（`alt2023_matched`、`alt2023_hist_reviews`、
+  `alt2023_hist_min_nights`、`alt2023_hist_reviews_per_month` 及
+  `alt2019_*` 對應四欄）亦不進主要階段，移至延伸階段比較。
+  A/B/C 資格不變：A 類主證據、B 類敏感度、C 類（DOF 現況）不進。
+- **延伸研究階段**（主要階段 EDA、單族/Full OOF、Outer Loop、
+  Inner Loop 完成後）：已取得的 2023/2019 歷史資料保留作獨立延伸，
+  分兩步比較增量——(a) 加入非價格歷史資訊（上列八欄），
+  (b) 再加入歷史價格（兩欄）。兩步皆須報告 matched/unmatched 子群表現；
+  歷史價格步另報 feature importance。存續偏誤須明示：matched 本身含
+  存續至 2024 的選擇資訊。
+- **歸因規則**：歷史價格帶來的改善不得全部歸因於一般特徵工程或
+  AutoResearch；主要階段增量、非價格歷史增量、歷史價格增量分開列帳、
+  分別宣稱。歷史價格在概念上為一般 lag 輸入特徵，不另建價格變動模型；
+  Relative Target / Residual / Ensemble 為選擇性方向，待 Feature
+  Expansion 成果後再決定。
+- **E2 區塊資格**：E2 market（市場近鄰價格）與 encoding（階層監督編碼）
+  特徵補入候選範圍，保留 fold-safe OOF 建構（監督量只用訓練折計算）。
+  其市場近鄰價格由 train 折內房源價格聚合，屬監督式內部特徵、
+  非同一房源歷史價格，不受本節歷史價格排除條款限制，
+  但須與環境族分開報告增量。
+- 禁止 test 模型選擇；歷史成果保留；split/target/評估規則不變。

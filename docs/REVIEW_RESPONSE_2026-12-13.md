@@ -415,3 +415,34 @@ test 3,111 / excluded 5；雙目標 validation 整體 MAE 與 P90–P99 高價 M
   `ARTIFACT_INVENTORY.md`、`EXTERNAL_DATA_PROTOCOL.md`、
   `EXTERNAL_EXPERIMENT_DESIGN.md`。判定：**維持**為本回應證據基礎。
   對應：1、2、4、9、10、11、12。
+
+## 補充說明（2026-12-13 23:19 使用者方向調整）
+
+本節為使用者在 review 回應完成後的研究方向補充，**不改動上文逐項結論**，
+僅記錄後續外部資料實驗計畫的調整，已同步修訂
+EXTERNAL_EXPERIMENT_DESIGN.md（依八步流程重寫）與
+EXTERNAL_DATA_PROTOCOL.md（新增 §5 歷史價格分離原則）。
+
+- **定位**：外部資料研究為 Feature Expansion，不改變預測任務；
+  維持原始筆數、共同 split、target、雙目標評估，外部資料以
+  listing ID/經緯度/合法 join key 連結增加欄位。
+- **流程八步**：1 連結/時間效度/缺失/偏移驗證；2 全部新增特徵完整
+  EDA（Pearson、Spearman、MI、分組統計、與原始特徵關係）；
+  3 凍結 base 與超參數各家族單獨 OOF；4 全部合格特徵 Full Feature
+  Baseline；5 單一 vs 多家族增量比較；6 依 EDA/殘差/結果規劃新一輪
+  Outer Loop；7 Agent 自行設計交互特徵/數學公式/前處理/特徵選擇；
+  8 新 Pareto Top Pipelines 後再 Inner Loop 調參。
+- **E2 補入**：原被錯誤排除的 E2 Market 與 Encoding 特徵補入候選範圍，
+  保留 fold-safe OOF 建構（對應上文 P0 第 1–2 項修正的後續處置）。
+- **歷史價格分離**：2023/2019 歷史房價先作一般輸入特徵概念，
+  不建獨立價格變動模型；但主要研究階段先不用同一房源歷史價格
+  （入模排除 `alt2023_hist_price_log`、`alt2019_hist_price_log`，
+  非價格歷史八欄亦移至延伸階段），優先 ACS、交通、就業、地標等
+  環境特徵；完成 EDA、Outer Loop、Inner Loop 後，延伸階段分別比較
+  加入非價格歷史資訊與加入歷史價格的效益，歷史價格實驗額外報告
+  matched/unmatched 子群與 feature importance，不得將歷史價格改善
+  全歸因一般特徵工程或 AutoResearch。
+- **選擇性方向**：Relative Target、Residual Prediction、Ensemble
+  待一般 Feature Expansion 成果後再決定。
+- 維持 split、target、雙目標評估與 test 隔離；禁止 test 模型選擇；
+  歷史成果保留。本補充不啟動任何訓練。
