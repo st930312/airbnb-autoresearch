@@ -1,4 +1,6 @@
 __pycache__/
 .venv/
 *.sqlite*
+*.cbm
 *.csv
+!data/**/*.csv
