@@ -1,0 +1,3618 @@
+{
+ "seed": 42,
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "inputs": {
+  "/home/hatch/workspace/airbnb-autoresearch-prepared/external/detailed/listings_2026-09-14.csv.gz": "a67bf574e47aa6eba5b2262987dbd9684f206d5cd0183470056f9c936b8e7ae1",
+  "/home/hatch/workspace/airbnb-autoresearch-prepared/external/detailed/listings_2019-09-13.csv": "2293d833af6b16baf8661959598fcd6db7aeda72626a0a9ba66748598303af0f"
+ },
+ "match_rates": {
+  "train": {
+   "n": 14531,
+   "only_2026": 4991,
+   "only_2019": 1668,
+   "both": 2547,
+   "either": 9206,
+   "neither": 5325,
+   "either_rate": 0.633542
+  },
+  "valid": {
+   "n": 3111,
+   "only_2026": 1078,
+   "only_2019": 326,
+   "both": 549,
+   "either": 1953,
+   "neither": 1158,
+   "either_rate": 0.627772
+  },
+  "test": {
+   "n": 3111,
+   "only_2026": 1090,
+   "only_2019": 371,
+   "both": 547,
+   "either": 2008,
+   "neither": 1103,
+   "either_rate": 0.645452
+  }
+ },
+ "union": {
+  "rows_2026": 29918,
+  "rows_2019": 48377,
+  "union_rows": 70664,
+  "both_years": 7631,
+  "only_2026": 22287,
+  "only_2019": 40746,
+  "overlap_original_20753": 13167,
+  "new_rows": 57497,
+  "new_rows_with_price": 52859,
+  "union_with_price": 64595,
+  "new_price_median": 120.0,
+  "new_price_mean": 195.367762,
+  "new_price_p90": 355.0,
+  "new_price_p99": 1231.042,
+  "new_by_source": {
+   "2019_only": 38381,
+   "2026_only": 15128,
+   "both": 3988
+  },
+  "union_file": {
+   "path": "/home/hatch/workspace/airbnb-autoresearch-prepared/external_features/detailed_union_all.csv",
+   "sha256": "8bfb9fa193f0448a1118b4f62e594035342898c2f786a695f07292b8ca5f1337",
+   "cols": 75
+  }
+ },
+ "source_distribution": {
+  "name": {
+   "from_2026": 29917,
+   "filled_2019": 0,
+   "still_missing": 40747
+  },
+  "description": {
+   "from_2026": 29772,
+   "filled_2019": 39974,
+   "still_missing": 918
+  },
+  "summary": {
+   "from_2026": 0,
+   "filled_2019": 46324,
+   "still_missing": 24340
+  },
+  "neighborhood_overview": {
+   "from_2026": 0,
+   "filled_2019": 0,
+   "still_missing": 70664
+  },
+  "host_since": {
+   "from_2026": 0,
+   "filled_2019": 48356,
+   "still_missing": 22308
+  },
+  "hosts_time_as_host_years": {
+   "from_2026": 29916,
+   "filled_2019": 0,
+   "still_missing": 40748
+  },
+  "hosts_time_as_host_months": {
+   "from_2026": 29916,
+   "filled_2019": 0,
+   "still_missing": 40748
+  },
+  "hosts_time_as_user_years": {
+   "from_2026": 29916,
+   "filled_2019": 0,
+   "still_missing": 40748
+  },
+  "hosts_time_as_user_months": {
+   "from_2026": 29916,
+   "filled_2019": 0,
+   "still_missing": 40748
+  },
+  "host_response_time": {
+   "from_2026": 0,
+   "filled_2019": 0,
+   "still_missing": 70664
+  },
+  "host_response_rate": {
+   "from_2026": 0,
+   "filled_2019": 0,
+   "still_missing": 70664
+  },
+  "host_acceptance_rate": {
+   "from_2026": 0,
+   "filled_2019": 0,
+   "still_missing": 70664
+  },
+  "host_is_superhost": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "host_listings_count": {
+   "from_2026": 29918,
+   "filled_2019": 40731,
+   "still_missing": 15
+  },
+  "host_total_listings_count": {
+   "from_2026": 0,
+   "filled_2019": 48356,
+   "still_missing": 22308
+  },
+  "host_verifications": {
+   "from_2026": 0,
+   "filled_2019": 0,
+   "still_missing": 70664
+  },
+  "host_has_profile_pic": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "host_identity_verified": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "host_neighbourhood": {
+   "from_2026": 0,
+   "filled_2019": 0,
+   "still_missing": 70664
+  },
+  "neighbourhood_cleansed": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "neighbourhood_group_cleansed": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "zipcode": {
+   "from_2026": 0,
+   "filled_2019": 47906,
+   "still_missing": 22758
+  },
+  "property_type": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "room_type": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "accommodates": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "bathrooms": {
+   "from_2026": 0,
+   "filled_2019": 48329,
+   "still_missing": 22335
+  },
+  "bathrooms_text": {
+   "from_2026": 29811,
+   "filled_2019": 0,
+   "still_missing": 40853
+  },
+  "bedrooms": {
+   "from_2026": 29879,
+   "filled_2019": 40728,
+   "still_missing": 57
+  },
+  "beds": {
+   "from_2026": 28764,
+   "filled_2019": 40762,
+   "still_missing": 1138
+  },
+  "bed_type": {
+   "from_2026": 0,
+   "filled_2019": 48377,
+   "still_missing": 22287
+  },
+  "amenities": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "guests_included": {
+   "from_2026": 0,
+   "filled_2019": 48377,
+   "still_missing": 22287
+  },
+  "minimum_nights": {
+   "from_2026": 29910,
+   "filled_2019": 40749,
+   "still_missing": 5
+  },
+  "maximum_nights": {
+   "from_2026": 29910,
+   "filled_2019": 40749,
+   "still_missing": 5
+  },
+  "minimum_minimum_nights": {
+   "from_2026": 29910,
+   "filled_2019": 40749,
+   "still_missing": 5
+  },
+  "maximum_minimum_nights": {
+   "from_2026": 29910,
+   "filled_2019": 40749,
+   "still_missing": 5
+  },
+  "minimum_nights_avg_ntm": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "maximum_nights_avg_ntm": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "has_availability": {
+   "from_2026": 29571,
+   "filled_2019": 40753,
+   "still_missing": 340
+  },
+  "availability_30": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "availability_60": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "availability_90": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "availability_365": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "availability_eoy": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "number_of_reviews": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "number_of_reviews_ltm": {
+   "from_2026": 29918,
+   "filled_2019": 40746,
+   "still_missing": 0
+  },
+  "number_of_reviews_l30d": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "number_of_reviews_ly": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "estimated_occupancy_l365d": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "first_review": {
+   "from_2026": 21804,
+   "filled_2019": 32002,
+   "still_missing": 16858
+  },
+  "last_review": {
+   "from_2026": 21804,
+   "filled_2019": 32002,
+   "still_missing": 16858
+  },
+  "review_scores_rating": {
+   "from_2026": 21804,
+   "filled_2019": 31101,
+   "still_missing": 17759
+  },
+  "review_scores_accuracy": {
+   "from_2026": 21798,
+   "filled_2019": 31076,
+   "still_missing": 17790
+  },
+  "review_scores_cleanliness": {
+   "from_2026": 21804,
+   "filled_2019": 31085,
+   "still_missing": 17775
+  },
+  "review_scores_checkin": {
+   "from_2026": 21796,
+   "filled_2019": 31061,
+   "still_missing": 17807
+  },
+  "review_scores_communication": {
+   "from_2026": 21801,
+   "filled_2019": 31073,
+   "still_missing": 17790
+  },
+  "review_scores_location": {
+   "from_2026": 21795,
+   "filled_2019": 31053,
+   "still_missing": 17816
+  },
+  "review_scores_value": {
+   "from_2026": 21795,
+   "filled_2019": 31055,
+   "still_missing": 17814
+  },
+  "license": {
+   "from_2026": 5127,
+   "filled_2019": 0,
+   "still_missing": 65537
+  },
+  "instant_bookable": {
+   "from_2026": 0,
+   "filled_2019": 0,
+   "still_missing": 70664
+  },
+  "calculated_host_listings_count": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "calculated_host_listings_count_entire_homes": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "calculated_host_listings_count_private_rooms": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "calculated_host_listings_count_shared_rooms": {
+   "from_2026": 29918,
+   "filled_2019": 0,
+   "still_missing": 40746
+  },
+  "reviews_per_month": {
+   "from_2026": 21804,
+   "filled_2019": 32002,
+   "still_missing": 16858
+  }
+ },
+ "survivorship_train": {
+  "matched_n": 9206,
+  "unmatched_n": 5325,
+  "matched_price_median": 125.0,
+  "unmatched_price_median": 130.0,
+  "matched_price_mean": 176.123398,
+  "unmatched_price_mean": 201.168451,
+  "matched_price_p90": 300.0,
+  "unmatched_price_p90": 325.0
+ },
+ "feature_files": {
+  "train": {
+   "path": "/home/hatch/workspace/airbnb-autoresearch-prepared/external_features/detailed_features_train.csv",
+   "rows": 14531,
+   "cols": 184,
+   "sha256": "944117c12ff5daa36b9c186b859cf1bd36aecb9d39ff8098771e14ab6c4045ca"
+  },
+  "valid": {
+   "path": "/home/hatch/workspace/airbnb-autoresearch-prepared/external_features/detailed_features_valid.csv",
+   "rows": 3111,
+   "cols": 184,
+   "sha256": "20cafce375b53423c4619da25718f8254a42e028ac1bcdbd7651bbe754c07021"
+  },
+  "test": {
+   "path": "/home/hatch/workspace/airbnb-autoresearch-prepared/external_features/detailed_features_test.csv",
+   "rows": 3111,
+   "cols": 184,
+   "sha256": "78c7ecbcbc6dc732419d16dfe91d99cd2f0ece1abc061fda784498fc5509e8cf"
+  }
+ },
+ "n_feature_cols": 183,
+ "column_stats_train": {
+  "accommodates": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 2.0,
+   "mean": 2.925918,
+   "n": 9206,
+   "pearson_logprice": 0.509322,
+   "spearman_logprice": 0.523791,
+   "mi_nats": 0.18012089620281252
+  },
+  "guests_included": {
+   "missing_rate_train": 0.70993,
+   "coverage_matched": 0.457854,
+   "median": 1.0,
+   "mean": 1.758244,
+   "n": 4215,
+   "pearson_logprice": 0.377716,
+   "spearman_logprice": 0.358339,
+   "mi_nats": 0.09502092444898104
+  },
+  "host_listings_count": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 2.0,
+   "mean": 41.07506,
+   "n": 9206,
+   "pearson_logprice": 0.072534,
+   "spearman_logprice": -0.131981,
+   "mi_nats": 0.0631549956403466
+  },
+  "host_total_listings_count": {
+   "missing_rate_train": 0.709999,
+   "coverage_matched": 0.457745,
+   "median": 2.0,
+   "mean": 13.725439,
+   "n": 4214,
+   "pearson_logprice": 0.09723,
+   "spearman_logprice": -0.119271,
+   "mi_nats": 0.05918712123921229
+  },
+  "calculated_host_listings_count_entire_homes": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 1.0,
+   "mean": 17.774874,
+   "n": 7538,
+   "pearson_logprice": 0.094791,
+   "spearman_logprice": 0.258666,
+   "mi_nats": 0.1213489275191718
+  },
+  "calculated_host_listings_count_private_rooms": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 0.0,
+   "mean": 5.803927,
+   "n": 7538,
+   "pearson_logprice": -0.286743,
+   "spearman_logprice": -0.468127,
+   "mi_nats": 0.19119132770294603
+  },
+  "calculated_host_listings_count_shared_rooms": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 0.0,
+   "mean": 0.012603,
+   "n": 7538,
+   "pearson_logprice": -0.039216,
+   "spearman_logprice": -0.028066,
+   "mi_nats": 0.0
+  },
+  "availability_30": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 4.0,
+   "mean": 9.936454,
+   "n": 9206,
+   "pearson_logprice": 0.112366,
+   "spearman_logprice": 0.098748,
+   "mi_nats": 0.025627569985539222
+  },
+  "availability_60": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 18.0,
+   "mean": 24.790137,
+   "n": 9206,
+   "pearson_logprice": 0.08773,
+   "spearman_logprice": 0.075931,
+   "mi_nats": 0.026931052916700324
+  },
+  "availability_90": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 43.0,
+   "mean": 42.969585,
+   "n": 9206,
+   "pearson_logprice": 0.08063,
+   "spearman_logprice": 0.070735,
+   "mi_nats": 0.027902865544949203
+  },
+  "availability_eoy": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 59.0,
+   "mean": 54.778058,
+   "n": 7538,
+   "pearson_logprice": 0.09544,
+   "spearman_logprice": 0.081228,
+   "mi_nats": 0.033676773353456285
+  },
+  "minimum_nights_avg_ntm": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 30.0,
+   "mean": 24.711579,
+   "n": 9206,
+   "pearson_logprice": -0.020911,
+   "spearman_logprice": -0.071843,
+   "mi_nats": 0.014662354392574349
+  },
+  "maximum_nights_avg_ntm": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 400.0,
+   "mean": 1404990.239311,
+   "n": 9206,
+   "pearson_logprice": 0.009966,
+   "spearman_logprice": -0.017831,
+   "mi_nats": 0.021002959130437062
+  },
+  "number_of_reviews_l30d": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 0.0,
+   "mean": 0.401167,
+   "n": 7538,
+   "pearson_logprice": 0.013203,
+   "spearman_logprice": 0.01632,
+   "mi_nats": 0.009880462183170513
+  },
+  "number_of_reviews_ly": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 1.0,
+   "mean": 6.523879,
+   "n": 7538,
+   "pearson_logprice": 0.023422,
+   "spearman_logprice": -0.044625,
+   "mi_nats": 0.03636152664248118
+  },
+  "estimated_occupancy_l365d": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 0.0,
+   "mean": 78.245025,
+   "n": 7538,
+   "pearson_logprice": -0.045901,
+   "spearman_logprice": -0.048887,
+   "mi_nats": 0.029788996221732297
+  },
+  "hosts_time_as_host_years": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 8.0,
+   "mean": 7.793314,
+   "n": 7538,
+   "pearson_logprice": -0.011895,
+   "spearman_logprice": -0.031991,
+   "mi_nats": 0.03653542327816062
+  },
+  "hosts_time_as_host_months": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 6.0,
+   "mean": 5.596047,
+   "n": 7538,
+   "pearson_logprice": 0.000781,
+   "spearman_logprice": 0.004312,
+   "mi_nats": 0.032613865006865486
+  },
+  "hosts_time_as_user_years": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 10.0,
+   "mean": 9.263996,
+   "n": 7538,
+   "pearson_logprice": 0.031049,
+   "spearman_logprice": 0.03297,
+   "mi_nats": 0.03454771897727939
+  },
+  "hosts_time_as_user_months": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 5.0,
+   "mean": 5.358716,
+   "n": 7538,
+   "pearson_logprice": 0.035911,
+   "spearman_logprice": 0.040192,
+   "mi_nats": 0.03143612663458737
+  },
+  "detailed_bedrooms": {
+   "missing_rate_train": 0.367077,
+   "coverage_matched": 0.999022,
+   "median": 1.0,
+   "mean": 1.270306,
+   "n": 9197,
+   "pearson_logprice": 0.37895,
+   "spearman_logprice": 0.340352,
+   "mi_nats": 0.13620388008862253
+  },
+  "detailed_beds": {
+   "missing_rate_train": 0.373133,
+   "coverage_matched": 0.989463,
+   "median": 1.0,
+   "mean": 1.74377,
+   "n": 9109,
+   "pearson_logprice": 0.411732,
+   "spearman_logprice": 0.421518,
+   "mi_nats": 0.11141616403134688
+  },
+  "detailed_minimum_nights": {
+   "missing_rate_train": 0.366527,
+   "coverage_matched": 0.999891,
+   "median": 30.0,
+   "mean": 24.239652,
+   "n": 9205,
+   "pearson_logprice": -0.016552,
+   "spearman_logprice": -0.074406,
+   "mi_nats": 0.010006073053602706
+  },
+  "detailed_number_of_reviews": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 24.0,
+   "mean": 61.624701,
+   "n": 9206,
+   "pearson_logprice": -0.016741,
+   "spearman_logprice": -0.01287,
+   "mi_nats": 0.04037056236191418
+  },
+  "detailed_number_of_reviews_ltm": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 7.356398,
+   "n": 9206,
+   "pearson_logprice": 0.009439,
+   "spearman_logprice": -0.037143,
+   "mi_nats": 0.02298057647741108
+  },
+  "detailed_availability_365": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 251.0,
+   "mean": 210.449272,
+   "n": 9206,
+   "pearson_logprice": 0.071556,
+   "spearman_logprice": 0.060813,
+   "mi_nats": 0.03513882269660454
+  },
+  "detailed_reviews_per_month": {
+   "missing_rate_train": 0.375267,
+   "coverage_matched": 0.986096,
+   "median": 0.45,
+   "mean": 1.001173,
+   "n": 9078,
+   "pearson_logprice": -0.011628,
+   "spearman_logprice": -0.021293,
+   "mi_nats": 0.03720243929177371
+  },
+  "detailed_calculated_host_listings_count": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 2.0,
+   "mean": 23.706288,
+   "n": 7538,
+   "pearson_logprice": 0.001813,
+   "spearman_logprice": -0.167441,
+   "mi_nats": 0.07874889628425705
+  },
+  "maximum_nights_capped": {
+   "missing_rate_train": 0.366527,
+   "coverage_matched": 0.999891,
+   "median": 700.0,
+   "mean": 652.188593,
+   "n": 9205,
+   "pearson_logprice": 0.003011,
+   "spearman_logprice": -0.00858,
+   "mi_nats": 0.02011263417489008
+  },
+  "bathrooms_num": {
+   "missing_rate_train": 0.366733,
+   "coverage_matched": 0.999566,
+   "median": 1.0,
+   "mean": 1.157031,
+   "n": 9202,
+   "pearson_logprice": 0.266913,
+   "spearman_logprice": 0.172042,
+   "mi_nats": 0.06138423564301456
+  },
+  "bath_shared": {
+   "missing_rate_train": 0.481385,
+   "coverage_matched": 0.818597,
+   "median": 0.0,
+   "mean": 0.26871,
+   "n": 7536,
+   "pearson_logprice": -0.504858,
+   "spearman_logprice": -0.540784,
+   "mi_nats": 0.18384547962817815
+  },
+  "bath_private": {
+   "missing_rate_train": 0.481385,
+   "coverage_matched": 0.818597,
+   "median": 0.0,
+   "mean": 0.126858,
+   "n": 7536,
+   "pearson_logprice": 0.013865,
+   "spearman_logprice": 0.025608,
+   "mi_nats": 0.005825767348106946
+  },
+  "accommodates_per_bedroom": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 1.332466,
+   "n": 9206,
+   "pearson_logprice": 0.281969,
+   "spearman_logprice": 0.40292,
+   "mi_nats": 0.1549579318687953
+  },
+  "beds_per_accommodates": {
+   "missing_rate_train": 0.373133,
+   "coverage_matched": 0.989463,
+   "median": 0.5,
+   "mean": 0.661162,
+   "n": 9109,
+   "pearson_logprice": -0.135614,
+   "spearman_logprice": -0.1709,
+   "mi_nats": 0.06476772494446147
+  },
+  "host_response_time": {
+   "missing_rate_train": 1.0,
+   "coverage_matched": 0.0,
+   "median": null,
+   "mean": null,
+   "n": 0
+  },
+  "host_neighbourhood": {
+   "missing_rate_train": 1.0,
+   "coverage_matched": 0.0,
+   "median": null,
+   "mean": null,
+   "n": 0
+  },
+  "host_is_superhost": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 0.0,
+   "mean": 0.310295,
+   "n": 7538,
+   "pearson_logprice": -0.001766,
+   "spearman_logprice": -0.005147,
+   "mi_nats": 0.0023189213048044333
+  },
+  "host_has_profile_pic": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 1.0,
+   "mean": 0.986867,
+   "n": 7538,
+   "pearson_logprice": -0.029453,
+   "spearman_logprice": -0.032956,
+   "mi_nats": 0.001978992520908631
+  },
+  "host_identity_verified": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 1.0,
+   "mean": 0.988856,
+   "n": 7538,
+   "pearson_logprice": -0.005905,
+   "spearman_logprice": -0.007992,
+   "mi_nats": 0.002609262124487211
+  },
+  "instant_bookable": {
+   "missing_rate_train": 1.0,
+   "coverage_matched": 0.0,
+   "median": null,
+   "mean": null,
+   "n": 0
+  },
+  "has_availability": {
+   "missing_rate_train": 0.367215,
+   "coverage_matched": 0.998805,
+   "median": 1.0,
+   "mean": 0.999782,
+   "n": 9195,
+   "pearson_logprice": 0.005322,
+   "spearman_logprice": 0.006852,
+   "mi_nats": 0.0006712458092313799
+  },
+  "host_since_year": {
+   "missing_rate_train": 0.709999,
+   "coverage_matched": 0.457745,
+   "median": 2015.0,
+   "mean": 2014.719269,
+   "n": 4214,
+   "pearson_logprice": -0.084027,
+   "spearman_logprice": -0.096167,
+   "mi_nats": 0.042982213767766474
+  },
+  "host_verifications_count": {
+   "missing_rate_train": 1.0,
+   "coverage_matched": 0.0,
+   "median": null,
+   "mean": null,
+   "n": 0
+  },
+  "host_response_rate": {
+   "missing_rate_train": 1.0,
+   "coverage_matched": 0.0,
+   "median": null,
+   "mean": null,
+   "n": 0
+  },
+  "host_acceptance_rate": {
+   "missing_rate_train": 1.0,
+   "coverage_matched": 0.0,
+   "median": null,
+   "mean": null,
+   "n": 0
+  },
+  "review_scores_rating_norm": {
+   "missing_rate_train": 0.375955,
+   "coverage_matched": 0.98501,
+   "median": 4.83,
+   "mean": 4.742072,
+   "n": 9068,
+   "pearson_logprice": 0.077372,
+   "spearman_logprice": 0.146244,
+   "mi_nats": 0.03869592500724497
+  },
+  "review_scores_accuracy_norm": {
+   "missing_rate_train": 0.375886,
+   "coverage_matched": 0.985118,
+   "median": 4.89,
+   "mean": 4.789002,
+   "n": 9069,
+   "pearson_logprice": 0.051583,
+   "spearman_logprice": 0.093013,
+   "mi_nats": 0.02939201465175085
+  },
+  "review_scores_cleanliness_norm": {
+   "missing_rate_train": 0.375886,
+   "coverage_matched": 0.985118,
+   "median": 4.82,
+   "mean": 4.703737,
+   "n": 9069,
+   "pearson_logprice": 0.114797,
+   "spearman_logprice": 0.150658,
+   "mi_nats": 0.037441716350567145
+  },
+  "review_scores_checkin_norm": {
+   "missing_rate_train": 0.375955,
+   "coverage_matched": 0.98501,
+   "median": 4.94,
+   "mean": 4.859346,
+   "n": 9068,
+   "pearson_logprice": 0.033587,
+   "spearman_logprice": 0.06382,
+   "mi_nats": 0.023840178238993787
+  },
+  "review_scores_communication_norm": {
+   "missing_rate_train": 0.375886,
+   "coverage_matched": 0.985118,
+   "median": 4.95,
+   "mean": 4.844947,
+   "n": 9069,
+   "pearson_logprice": 0.048597,
+   "spearman_logprice": 0.084304,
+   "mi_nats": 0.027736753279823976
+  },
+  "review_scores_location_norm": {
+   "missing_rate_train": 0.376024,
+   "coverage_matched": 0.984901,
+   "median": 4.82,
+   "mean": 4.746039,
+   "n": 9067,
+   "pearson_logprice": 0.162841,
+   "spearman_logprice": 0.201992,
+   "mi_nats": 0.04740321979336868
+  },
+  "review_scores_value_norm": {
+   "missing_rate_train": 0.375955,
+   "coverage_matched": 0.98501,
+   "median": 4.75,
+   "mean": 4.652508,
+   "n": 9068,
+   "pearson_logprice": 0.012103,
+   "spearman_logprice": 0.018904,
+   "mi_nats": 0.025043915517022453
+  },
+  "review_scores_mean_norm": {
+   "missing_rate_train": 0.375886,
+   "coverage_matched": 0.985118,
+   "median": 4.833333,
+   "mean": 4.765948,
+   "n": 9069,
+   "pearson_logprice": 0.087009,
+   "spearman_logprice": 0.136371,
+   "mi_nats": 0.03546923854772789
+  },
+  "review_scores_min_norm": {
+   "missing_rate_train": 0.375886,
+   "coverage_matched": 0.985118,
+   "median": 4.59,
+   "mean": 4.51147,
+   "n": 9069,
+   "pearson_logprice": 0.072921,
+   "spearman_logprice": 0.110137,
+   "mi_nats": 0.03412544241084502
+  },
+  "amenities_count": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 32.0,
+   "mean": 32.65957,
+   "n": 9206,
+   "pearson_logprice": 0.20801,
+   "spearman_logprice": 0.205042,
+   "mi_nats": 0.05923359187585688
+  },
+  "amenities_luxury_count": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.568977,
+   "n": 9206,
+   "pearson_logprice": 0.225296,
+   "spearman_logprice": 0.187199,
+   "mi_nats": 0.02688039353726666
+  },
+  "amen_doorman": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.017814,
+   "n": 9206,
+   "pearson_logprice": 0.101736,
+   "spearman_logprice": 0.086297,
+   "mi_nats": 0.0
+  },
+  "amen_elevator": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.204323,
+   "n": 9206,
+   "pearson_logprice": 0.14929,
+   "spearman_logprice": 0.14268,
+   "mi_nats": 0.013980583735567594
+  },
+  "amen_gym": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.055725,
+   "n": 9206,
+   "pearson_logprice": 0.125279,
+   "spearman_logprice": 0.115789,
+   "mi_nats": 0.008694818556051689
+  },
+  "amen_pool": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.016185,
+   "n": 9206,
+   "pearson_logprice": 0.090319,
+   "spearman_logprice": 0.073208,
+   "mi_nats": 0.0
+  },
+  "amen_hot_tub": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.025527,
+   "n": 9206,
+   "pearson_logprice": 0.043286,
+   "spearman_logprice": 0.027721,
+   "mi_nats": 0.0
+  },
+  "amen_rooftop": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.000652,
+   "n": 9206,
+   "pearson_logprice": 0.036021,
+   "spearman_logprice": 0.034937,
+   "mi_nats": 0.0
+  },
+  "amen_washer": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.244406,
+   "n": 9206,
+   "pearson_logprice": 0.153661,
+   "spearman_logprice": 0.147492,
+   "mi_nats": 0.015757172666301437
+  },
+  "amen_dryer": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.218227,
+   "n": 9206,
+   "pearson_logprice": 0.133144,
+   "spearman_logprice": 0.127191,
+   "mi_nats": 0.011877622539369847
+  },
+  "amen_dishwasher": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.257767,
+   "n": 9206,
+   "pearson_logprice": 0.259518,
+   "spearman_logprice": 0.270868,
+   "mi_nats": 0.039844495671405494
+  },
+  "amen_air_conditioning": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.717141,
+   "n": 9206,
+   "pearson_logprice": 0.154388,
+   "spearman_logprice": 0.147679,
+   "mi_nats": 0.014039697281865056
+  },
+  "amen_heating": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.945688,
+   "n": 9206,
+   "pearson_logprice": 0.022353,
+   "spearman_logprice": 0.02789,
+   "mi_nats": 0.0011623170403282832
+  },
+  "amen_dedicated_workspace": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.489246,
+   "n": 9206,
+   "pearson_logprice": 0.037131,
+   "spearman_logprice": 0.045712,
+   "mi_nats": 0.0022613888506262786
+  },
+  "amen_free_parking": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.119161,
+   "n": 9206,
+   "pearson_logprice": 0.031816,
+   "spearman_logprice": 0.025141,
+   "mi_nats": 0.002901259441610504
+  },
+  "amen_paid_parking": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.192375,
+   "n": 9206,
+   "pearson_logprice": 0.146081,
+   "spearman_logprice": 0.139789,
+   "mi_nats": 0.011402908294257037
+  },
+  "amen_bathtub": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.37758,
+   "n": 9206,
+   "pearson_logprice": 0.109486,
+   "spearman_logprice": 0.116249,
+   "mi_nats": 0.007668079146109249
+  },
+  "amen_fireplace": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.044645,
+   "n": 9206,
+   "pearson_logprice": 0.123189,
+   "spearman_logprice": 0.105846,
+   "mi_nats": 0.0
+  },
+  "amen_kitchen": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.892896,
+   "n": 9206,
+   "pearson_logprice": 0.029195,
+   "spearman_logprice": 0.041952,
+   "mi_nats": 0.002746511150573155
+  },
+  "amen_wifi": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.921247,
+   "n": 9206,
+   "pearson_logprice": -0.012091,
+   "spearman_logprice": -0.016499,
+   "mi_nats": 0.0010081708437453597
+  },
+  "amen_tv": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.701499,
+   "n": 9206,
+   "pearson_logprice": 0.176727,
+   "spearman_logprice": 0.17896,
+   "mi_nats": 0.01950796228909567
+  },
+  "amen_self_checkin": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.516728,
+   "n": 9206,
+   "pearson_logprice": 0.130038,
+   "spearman_logprice": 0.14805,
+   "mi_nats": 0.01590301607764307
+  },
+  "amen_lockbox": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.242668,
+   "n": 9206,
+   "pearson_logprice": 0.051331,
+   "spearman_logprice": 0.063499,
+   "mi_nats": 0.0052657635298777195
+  },
+  "amen_smart_lock": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.084184,
+   "n": 9206,
+   "pearson_logprice": 0.048897,
+   "spearman_logprice": 0.044064,
+   "mi_nats": 0.0024056981553313385
+  },
+  "amen_keypad": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.127743,
+   "n": 9206,
+   "pearson_logprice": -0.001166,
+   "spearman_logprice": 0.008951,
+   "mi_nats": 0.002080205924787322
+  },
+  "amen_private_entrance": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.332066,
+   "n": 9206,
+   "pearson_logprice": 0.129282,
+   "spearman_logprice": 0.132457,
+   "mi_nats": 0.012975736214236543
+  },
+  "amen_patio_balcony": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.183793,
+   "n": 9206,
+   "pearson_logprice": 0.153556,
+   "spearman_logprice": 0.149687,
+   "mi_nats": 0.013529814371790263
+  },
+  "amen_backyard": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.083641,
+   "n": 9206,
+   "pearson_logprice": 0.042075,
+   "spearman_logprice": 0.03707,
+   "mi_nats": 0.002047723647808171
+  },
+  "amen_garden": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.059201,
+   "n": 9206,
+   "pearson_logprice": 0.05971,
+   "spearman_logprice": 0.060504,
+   "mi_nats": 0.003292147439835985
+  },
+  "amen_bbq": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.072127,
+   "n": 9206,
+   "pearson_logprice": 0.10632,
+   "spearman_logprice": 0.097779,
+   "mi_nats": 0.008114519392721158
+  },
+  "amen_coffee_maker": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.501086,
+   "n": 9206,
+   "pearson_logprice": 0.060571,
+   "spearman_logprice": 0.067694,
+   "mi_nats": 0.005775842549380601
+  },
+  "amen_microwave": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.63904,
+   "n": 9206,
+   "pearson_logprice": -0.004703,
+   "spearman_logprice": 0.001769,
+   "mi_nats": 0.0016682338417025383
+  },
+  "amen_refrigerator": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.742451,
+   "n": 9206,
+   "pearson_logprice": 0.044545,
+   "spearman_logprice": 0.055723,
+   "mi_nats": 0.0053482727217741485
+  },
+  "amen_oven": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.566913,
+   "n": 9206,
+   "pearson_logprice": 0.082473,
+   "spearman_logprice": 0.098942,
+   "mi_nats": 0.005770991824822388
+  },
+  "amen_stove": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.611992,
+   "n": 9206,
+   "pearson_logprice": 0.057986,
+   "spearman_logprice": 0.0758,
+   "mi_nats": 0.005044713309574119
+  },
+  "amen_hair_dryer": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.783402,
+   "n": 9206,
+   "pearson_logprice": 0.157809,
+   "spearman_logprice": 0.168042,
+   "mi_nats": 0.018687869371193634
+  },
+  "amen_iron": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.779709,
+   "n": 9206,
+   "pearson_logprice": 0.123115,
+   "spearman_logprice": 0.125718,
+   "mi_nats": 0.014265664156694446
+  },
+  "amen_hangers": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.852922,
+   "n": 9206,
+   "pearson_logprice": 0.012406,
+   "spearman_logprice": 0.017458,
+   "mi_nats": 0.0020843025588294936
+  },
+  "amen_essentials": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.880621,
+   "n": 9206,
+   "pearson_logprice": 0.140048,
+   "spearman_logprice": 0.139441,
+   "mi_nats": 0.020430611518762836
+  },
+  "amen_smoke_alarm": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.946122,
+   "n": 9206,
+   "pearson_logprice": 0.047763,
+   "spearman_logprice": 0.057,
+   "mi_nats": 0.004039972289807071
+  },
+  "amen_carbon_monoxide": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.862698,
+   "n": 9206,
+   "pearson_logprice": 0.040655,
+   "spearman_logprice": 0.045416,
+   "mi_nats": 0.00286527634100786
+  },
+  "amen_first_aid": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.460243,
+   "n": 9206,
+   "pearson_logprice": 0.052637,
+   "spearman_logprice": 0.051848,
+   "mi_nats": 0.004743896508301203
+  },
+  "amen_fire_extinguisher": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.534325,
+   "n": 9206,
+   "pearson_logprice": 0.079384,
+   "spearman_logprice": 0.074131,
+   "mi_nats": 0.005589045355264819
+  },
+  "amen_long_term_stays": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.486639,
+   "n": 9206,
+   "pearson_logprice": 0.018856,
+   "spearman_logprice": 0.018051,
+   "mi_nats": 0.002495626069157035
+  },
+  "amen_luggage_dropoff": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.319466,
+   "n": 9206,
+   "pearson_logprice": 0.038155,
+   "spearman_logprice": 0.032918,
+   "mi_nats": 0.0023022702079477605
+  },
+  "amen_pets_allowed": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.222898,
+   "n": 9206,
+   "pearson_logprice": 0.193851,
+   "spearman_logprice": 0.203996,
+   "mi_nats": 0.025935713753160877
+  },
+  "amen_crib": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.105149,
+   "n": 9206,
+   "pearson_logprice": 0.265667,
+   "spearman_logprice": 0.257893,
+   "mi_nats": 0.03723723337702514
+  },
+  "amen_high_chair": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.047795,
+   "n": 9206,
+   "pearson_logprice": 0.167492,
+   "spearman_logprice": 0.160939,
+   "mi_nats": 0.0
+  },
+  "amen_sound_system": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.065827,
+   "n": 9206,
+   "pearson_logprice": 0.140852,
+   "spearman_logprice": 0.14124,
+   "mi_nats": 0.01244858060178478
+  },
+  "amen_piano": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.017163,
+   "n": 9206,
+   "pearson_logprice": 0.066556,
+   "spearman_logprice": 0.062618,
+   "mi_nats": 0.0
+  },
+  "amen_sauna": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.003693,
+   "n": 9206,
+   "pearson_logprice": 0.058721,
+   "spearman_logprice": 0.055167,
+   "mi_nats": 0.0
+  },
+  "amen_building_staff": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.062242,
+   "n": 9206,
+   "pearson_logprice": 0.122147,
+   "spearman_logprice": 0.129187,
+   "mi_nats": 0.012039781974427857
+  },
+  "amen_window_ac": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.180534,
+   "n": 9206,
+   "pearson_logprice": -0.07626,
+   "spearman_logprice": -0.070168,
+   "mi_nats": 0.00543069534461176
+  },
+  "amen_central_ac": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.062894,
+   "n": 9206,
+   "pearson_logprice": 0.132082,
+   "spearman_logprice": 0.127938,
+   "mi_nats": 0.009985893875341911
+  },
+  "amen_ceiling_fan": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.092005,
+   "n": 9206,
+   "pearson_logprice": 0.059182,
+   "spearman_logprice": 0.071277,
+   "mi_nats": 0.004511661002838453
+  },
+  "amen_portable_fan": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.136541,
+   "n": 9206,
+   "pearson_logprice": -0.002442,
+   "spearman_logprice": -0.001127,
+   "mi_nats": 0.0018865768591377113
+  },
+  "amen_cleaning_products": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.383554,
+   "n": 9206,
+   "pearson_logprice": 0.05906,
+   "spearman_logprice": 0.070603,
+   "mi_nats": 0.0052102477935467816
+  },
+  "amen_shampoo": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.665218,
+   "n": 9206,
+   "pearson_logprice": 0.179728,
+   "spearman_logprice": 0.177645,
+   "mi_nats": 0.021278128842371687
+  },
+  "amen_body_soap": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.345644,
+   "n": 9206,
+   "pearson_logprice": 0.10609,
+   "spearman_logprice": 0.119482,
+   "mi_nats": 0.012398991630504832
+  },
+  "amen_hot_water": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.843363,
+   "n": 9206,
+   "pearson_logprice": 0.010002,
+   "spearman_logprice": 0.019674,
+   "mi_nats": 0.0036873805981188
+  },
+  "amen_bed_linens": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 1.0,
+   "mean": 0.658809,
+   "n": 9206,
+   "pearson_logprice": 0.060177,
+   "spearman_logprice": 0.073065,
+   "mi_nats": 0.006744536067337943
+  },
+  "amen_extra_pillows_blankets": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.46524,
+   "n": 9206,
+   "pearson_logprice": 0.090316,
+   "spearman_logprice": 0.103452,
+   "mi_nats": 0.009824634787358788
+  },
+  "amen_room_darkening_shades": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.284054,
+   "n": 9206,
+   "pearson_logprice": 0.062895,
+   "spearman_logprice": 0.071373,
+   "mi_nats": 0.00499907996308976
+  },
+  "amen_ethernet": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.110254,
+   "n": 9206,
+   "pearson_logprice": 0.058114,
+   "spearman_logprice": 0.065368,
+   "mi_nats": 0.002782878083246661
+  },
+  "amen_pocket_wifi": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.022051,
+   "n": 9206,
+   "pearson_logprice": 0.043268,
+   "spearman_logprice": 0.026518,
+   "mi_nats": 0.0
+  },
+  "amen_breakfast": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.040734,
+   "n": 9206,
+   "pearson_logprice": 0.020997,
+   "spearman_logprice": 0.020106,
+   "mi_nats": 0.0
+  },
+  "amen_wine_glasses": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.309255,
+   "n": 9206,
+   "pearson_logprice": 0.139022,
+   "spearman_logprice": 0.155605,
+   "mi_nats": 0.01573443888462999
+  },
+  "amen_dining_table": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.328373,
+   "n": 9206,
+   "pearson_logprice": 0.094321,
+   "spearman_logprice": 0.105235,
+   "mi_nats": 0.008562625389656063
+  },
+  "amen_desk": {
+   "missing_rate_train": 0.366458,
+   "coverage_matched": 1.0,
+   "median": 0.0,
+   "mean": 0.0,
+   "n": 9206
+  },
+  "description_len": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 451.0,
+   "mean": 462.034754,
+   "n": 9150,
+   "pearson_logprice": 0.006013,
+   "spearman_logprice": 0.01605,
+   "mi_nats": 0.032123906911331566
+  },
+  "description_words": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 74.0,
+   "mean": 77.113224,
+   "n": 9150,
+   "pearson_logprice": -0.012272,
+   "spearman_logprice": -0.008628,
+   "mi_nats": 0.03461836747059957
+  },
+  "desc_kw_luxury": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.039235,
+   "n": 9150,
+   "pearson_logprice": 0.154939,
+   "spearman_logprice": 0.145299,
+   "mi_nats": 0.0
+  },
+  "desc_kw_penthouse": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.008415,
+   "n": 9150,
+   "pearson_logprice": 0.078674,
+   "spearman_logprice": 0.070585,
+   "mi_nats": 0.0
+  },
+  "desc_kw_brownstone": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.062077,
+   "n": 9150,
+   "pearson_logprice": 0.07992,
+   "spearman_logprice": 0.093651,
+   "mi_nats": 0.006486464525962465
+  },
+  "desc_kw_loft": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.042842,
+   "n": 9150,
+   "pearson_logprice": 0.100264,
+   "spearman_logprice": 0.102607,
+   "mi_nats": 0.0
+  },
+  "desc_kw_sunny": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.043934,
+   "n": 9150,
+   "pearson_logprice": -0.015875,
+   "spearman_logprice": -0.015482,
+   "mi_nats": 0.0
+  },
+  "desc_kw_spacious": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.162404,
+   "n": 9150,
+   "pearson_logprice": 0.056865,
+   "spearman_logprice": 0.064966,
+   "mi_nats": 0.0036759881806193123
+  },
+  "desc_kw_renovated": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.124044,
+   "n": 9150,
+   "pearson_logprice": 0.022084,
+   "spearman_logprice": 0.031521,
+   "mi_nats": 0.0031437869146297174
+  },
+  "desc_kw_modern": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.118142,
+   "n": 9150,
+   "pearson_logprice": 0.107796,
+   "spearman_logprice": 0.11898,
+   "mi_nats": 0.00856162945837099
+  },
+  "desc_kw_cozy": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.130273,
+   "n": 9150,
+   "pearson_logprice": -0.069767,
+   "spearman_logprice": -0.069991,
+   "mi_nats": 0.004570072435960415
+  },
+  "desc_kw_quiet": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.177377,
+   "n": 9150,
+   "pearson_logprice": -0.031118,
+   "spearman_logprice": -0.030789,
+   "mi_nats": 0.003004548280056433
+  },
+  "desc_kw_rooftop": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.031913,
+   "n": 9150,
+   "pearson_logprice": 0.055944,
+   "spearman_logprice": 0.055365,
+   "mi_nats": 0.0
+  },
+  "desc_kw_terrace": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.021858,
+   "n": 9150,
+   "pearson_logprice": 0.092518,
+   "spearman_logprice": 0.090154,
+   "mi_nats": 0.0
+  },
+  "desc_kw_balcony": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.024481,
+   "n": 9150,
+   "pearson_logprice": 0.049209,
+   "spearman_logprice": 0.052846,
+   "mi_nats": 0.0
+  },
+  "desc_kw_garden": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.08765,
+   "n": 9150,
+   "pearson_logprice": 0.061226,
+   "spearman_logprice": 0.065672,
+   "mi_nats": 0.003989534439909713
+  },
+  "desc_kw_fireplace": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.012131,
+   "n": 9150,
+   "pearson_logprice": 0.061175,
+   "spearman_logprice": 0.061245,
+   "mi_nats": 0.0
+  },
+  "desc_kw_doorman": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.02623,
+   "n": 9150,
+   "pearson_logprice": 0.056516,
+   "spearman_logprice": 0.067546,
+   "mi_nats": 0.0
+  },
+  "desc_kw_elevator": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.061749,
+   "n": 9150,
+   "pearson_logprice": 0.030739,
+   "spearman_logprice": 0.030459,
+   "mi_nats": 0.002500768724784771
+  },
+  "desc_kw_gym": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.038907,
+   "n": 9150,
+   "pearson_logprice": 0.008762,
+   "spearman_logprice": 0.016866,
+   "mi_nats": 0.0
+  },
+  "desc_kw_pool": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.008415,
+   "n": 9150,
+   "pearson_logprice": 0.032128,
+   "spearman_logprice": 0.037078,
+   "mi_nats": 0.0
+  },
+  "desc_kw_view": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.097158,
+   "n": 9150,
+   "pearson_logprice": 0.116908,
+   "spearman_logprice": 0.116395,
+   "mi_nats": 0.00840771165770148
+  },
+  "desc_kw_skyline": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.016831,
+   "n": 9150,
+   "pearson_logprice": 0.03807,
+   "spearman_logprice": 0.045271,
+   "mi_nats": 0.0
+  },
+  "desc_kw_historic": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.074208,
+   "n": 9150,
+   "pearson_logprice": 0.051095,
+   "spearman_logprice": 0.054543,
+   "mi_nats": 0.003136840776998736
+  },
+  "desc_kw_charming": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.050383,
+   "n": 9150,
+   "pearson_logprice": 0.026916,
+   "spearman_logprice": 0.03123,
+   "mi_nats": 0.0030775453326670273
+  },
+  "desc_kw_bright": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.06,
+   "n": 9150,
+   "pearson_logprice": 0.012288,
+   "spearman_logprice": 0.01023,
+   "mi_nats": 0.00223962613104927
+  },
+  "desc_kw_private_entrance": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.032568,
+   "n": 9150,
+   "pearson_logprice": -0.01076,
+   "spearman_logprice": -0.016657,
+   "mi_nats": 0.0
+  },
+  "desc_kw_self_check": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.007432,
+   "n": 9150,
+   "pearson_logprice": 0.006673,
+   "spearman_logprice": 0.004036,
+   "mi_nats": 0.0
+  },
+  "desc_kw_pet": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.030273,
+   "n": 9150,
+   "pearson_logprice": -0.0018,
+   "spearman_logprice": -0.002225,
+   "mi_nats": 0.0
+  },
+  "desc_kw_family": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.087869,
+   "n": 9150,
+   "pearson_logprice": 0.052515,
+   "spearman_logprice": 0.052199,
+   "mi_nats": 0.00295934589367626
+  },
+  "desc_kw_romantic": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.004262,
+   "n": 9150,
+   "pearson_logprice": 0.028266,
+   "spearman_logprice": 0.028268,
+   "mi_nats": 0.0
+  },
+  "desc_kw_stylish": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.059454,
+   "n": 9150,
+   "pearson_logprice": 0.052205,
+   "spearman_logprice": 0.058309,
+   "mi_nats": 0.0033019779979206335
+  },
+  "desc_kw_elegant": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.014754,
+   "n": 9150,
+   "pearson_logprice": 0.082254,
+   "spearman_logprice": 0.065623,
+   "mi_nats": 0.0
+  },
+  "desc_kw_stunning": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.017814,
+   "n": 9150,
+   "pearson_logprice": 0.079696,
+   "spearman_logprice": 0.079765,
+   "mi_nats": 0.0
+  },
+  "desc_kw_beautiful": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.167978,
+   "n": 9150,
+   "pearson_logprice": 0.073791,
+   "spearman_logprice": 0.0751,
+   "mi_nats": 0.003960645908862595
+  },
+  "desc_kw_newly": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.079563,
+   "n": 9150,
+   "pearson_logprice": 0.008572,
+   "spearman_logprice": 0.016055,
+   "mi_nats": 0.001983897011321102
+  },
+  "desc_kw_designer": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.016393,
+   "n": 9150,
+   "pearson_logprice": 0.081138,
+   "spearman_logprice": 0.061458,
+   "mi_nats": 0.0
+  },
+  "desc_kw_townhouse": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.040437,
+   "n": 9150,
+   "pearson_logprice": 0.097074,
+   "spearman_logprice": 0.094794,
+   "mi_nats": 0.0
+  },
+  "desc_kw_duplex": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.025902,
+   "n": 9150,
+   "pearson_logprice": 0.095273,
+   "spearman_logprice": 0.095912,
+   "mi_nats": 0.0
+  },
+  "desc_kw_triplex": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.001967,
+   "n": 9150,
+   "pearson_logprice": 0.051089,
+   "spearman_logprice": 0.043619,
+   "mi_nats": 0.0
+  },
+  "desc_kw_basement": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.028852,
+   "n": 9150,
+   "pearson_logprice": -0.043047,
+   "spearman_logprice": -0.045109,
+   "mi_nats": 0.0
+  },
+  "desc_kw_attic": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.000656,
+   "n": 9150,
+   "pearson_logprice": 0.030434,
+   "spearman_logprice": 0.024307,
+   "mi_nats": 0.0
+  },
+  "desc_kw_furnished": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.113661,
+   "n": 9150,
+   "pearson_logprice": 0.006337,
+   "spearman_logprice": 0.008946,
+   "mi_nats": 0.0037646686547629857
+  },
+  "desc_kw_utilities_included": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.004372,
+   "n": 9150,
+   "pearson_logprice": -0.021187,
+   "spearman_logprice": -0.020646,
+   "mi_nats": 0.0
+  },
+  "desc_kw_all_utilities": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.009727,
+   "n": 9150,
+   "pearson_logprice": -0.022767,
+   "spearman_logprice": -0.018387,
+   "mi_nats": 0.0
+  },
+  "desc_kw_washer": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.079891,
+   "n": 9150,
+   "pearson_logprice": 0.085804,
+   "spearman_logprice": 0.098184,
+   "mi_nats": 0.006490404599485878
+  },
+  "desc_kw_laundry": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.076175,
+   "n": 9150,
+   "pearson_logprice": -0.013314,
+   "spearman_logprice": -0.006322,
+   "mi_nats": 0.002163976581583976
+  },
+  "desc_kw_dishwasher": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.034863,
+   "n": 9150,
+   "pearson_logprice": 0.041545,
+   "spearman_logprice": 0.052245,
+   "mi_nats": 0.0
+  },
+  "desc_kw_workspace": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.017923,
+   "n": 9150,
+   "pearson_logprice": -0.067864,
+   "spearman_logprice": -0.059918,
+   "mi_nats": 0.0
+  },
+  "desc_kw_desk": {
+   "missing_rate_train": 0.370312,
+   "coverage_matched": 0.993917,
+   "median": 0.0,
+   "mean": 0.065792,
+   "n": 9150,
+   "pearson_logprice": -0.089942,
+   "spearman_logprice": -0.090999,
+   "mi_nats": 0.006958928058587844
+  },
+  "name_len": {
+   "missing_rate_train": 0.481247,
+   "coverage_matched": 0.818814,
+   "median": 40.0,
+   "mean": 37.881003,
+   "n": 7538,
+   "pearson_logprice": 0.074855,
+   "spearman_logprice": 0.070494,
+   "mi_nats": 0.027819106804343734
+  }
+ },
+ "ranked_by_abs_spearman": [
+  [
+   "bath_shared",
+   -0.540784
+  ],
+  [
+   "accommodates",
+   0.523791
+  ],
+  [
+   "calculated_host_listings_count_private_rooms",
+   -0.468127
+  ],
+  [
+   "detailed_beds",
+   0.421518
+  ],
+  [
+   "accommodates_per_bedroom",
+   0.40292
+  ],
+  [
+   "guests_included",
+   0.358339
+  ],
+  [
+   "detailed_bedrooms",
+   0.340352
+  ],
+  [
+   "amen_dishwasher",
+   0.270868
+  ],
+  [
+   "calculated_host_listings_count_entire_homes",
+   0.258666
+  ],
+  [
+   "amen_crib",
+   0.257893
+  ],
+  [
+   "amenities_count",
+   0.205042
+  ],
+  [
+   "amen_pets_allowed",
+   0.203996
+  ],
+  [
+   "review_scores_location_norm",
+   0.201992
+  ],
+  [
+   "amenities_luxury_count",
+   0.187199
+  ],
+  [
+   "amen_tv",
+   0.17896
+  ],
+  [
+   "amen_shampoo",
+   0.177645
+  ],
+  [
+   "bathrooms_num",
+   0.172042
+  ],
+  [
+   "beds_per_accommodates",
+   -0.1709
+  ],
+  [
+   "amen_hair_dryer",
+   0.168042
+  ],
+  [
+   "detailed_calculated_host_listings_count",
+   -0.167441
+  ],
+  [
+   "amen_high_chair",
+   0.160939
+  ],
+  [
+   "amen_wine_glasses",
+   0.155605
+  ],
+  [
+   "review_scores_cleanliness_norm",
+   0.150658
+  ],
+  [
+   "amen_patio_balcony",
+   0.149687
+  ],
+  [
+   "amen_self_checkin",
+   0.14805
+  ],
+  [
+   "amen_air_conditioning",
+   0.147679
+  ],
+  [
+   "amen_washer",
+   0.147492
+  ],
+  [
+   "review_scores_rating_norm",
+   0.146244
+  ],
+  [
+   "desc_kw_luxury",
+   0.145299
+  ],
+  [
+   "amen_elevator",
+   0.14268
+  ],
+  [
+   "amen_sound_system",
+   0.14124
+  ],
+  [
+   "amen_paid_parking",
+   0.139789
+  ],
+  [
+   "amen_essentials",
+   0.139441
+  ],
+  [
+   "review_scores_mean_norm",
+   0.136371
+  ],
+  [
+   "amen_private_entrance",
+   0.132457
+  ],
+  [
+   "host_listings_count",
+   -0.131981
+  ],
+  [
+   "amen_building_staff",
+   0.129187
+  ],
+  [
+   "amen_central_ac",
+   0.127938
+  ],
+  [
+   "amen_dryer",
+   0.127191
+  ],
+  [
+   "amen_iron",
+   0.125718
+  ],
+  [
+   "amen_body_soap",
+   0.119482
+  ],
+  [
+   "host_total_listings_count",
+   -0.119271
+  ],
+  [
+   "desc_kw_modern",
+   0.11898
+  ],
+  [
+   "desc_kw_view",
+   0.116395
+  ],
+  [
+   "amen_bathtub",
+   0.116249
+  ],
+  [
+   "amen_gym",
+   0.115789
+  ],
+  [
+   "review_scores_min_norm",
+   0.110137
+  ],
+  [
+   "amen_fireplace",
+   0.105846
+  ],
+  [
+   "amen_dining_table",
+   0.105235
+  ],
+  [
+   "amen_extra_pillows_blankets",
+   0.103452
+  ],
+  [
+   "desc_kw_loft",
+   0.102607
+  ],
+  [
+   "amen_oven",
+   0.098942
+  ],
+  [
+   "availability_30",
+   0.098748
+  ],
+  [
+   "desc_kw_washer",
+   0.098184
+  ],
+  [
+   "amen_bbq",
+   0.097779
+  ],
+  [
+   "host_since_year",
+   -0.096167
+  ],
+  [
+   "desc_kw_duplex",
+   0.095912
+  ],
+  [
+   "desc_kw_townhouse",
+   0.094794
+  ],
+  [
+   "desc_kw_brownstone",
+   0.093651
+  ],
+  [
+   "review_scores_accuracy_norm",
+   0.093013
+  ],
+  [
+   "desc_kw_desk",
+   -0.090999
+  ],
+  [
+   "desc_kw_terrace",
+   0.090154
+  ],
+  [
+   "amen_doorman",
+   0.086297
+  ],
+  [
+   "review_scores_communication_norm",
+   0.084304
+  ],
+  [
+   "availability_eoy",
+   0.081228
+  ],
+  [
+   "desc_kw_stunning",
+   0.079765
+  ],
+  [
+   "availability_60",
+   0.075931
+  ],
+  [
+   "amen_stove",
+   0.0758
+  ],
+  [
+   "desc_kw_beautiful",
+   0.0751
+  ],
+  [
+   "detailed_minimum_nights",
+   -0.074406
+  ],
+  [
+   "amen_fire_extinguisher",
+   0.074131
+  ],
+  [
+   "amen_pool",
+   0.073208
+  ],
+  [
+   "amen_bed_linens",
+   0.073065
+  ],
+  [
+   "minimum_nights_avg_ntm",
+   -0.071843
+  ],
+  [
+   "amen_room_darkening_shades",
+   0.071373
+  ],
+  [
+   "amen_ceiling_fan",
+   0.071277
+  ],
+  [
+   "availability_90",
+   0.070735
+  ],
+  [
+   "amen_cleaning_products",
+   0.070603
+  ],
+  [
+   "desc_kw_penthouse",
+   0.070585
+  ],
+  [
+   "name_len",
+   0.070494
+  ],
+  [
+   "amen_window_ac",
+   -0.070168
+  ],
+  [
+   "desc_kw_cozy",
+   -0.069991
+  ],
+  [
+   "amen_coffee_maker",
+   0.067694
+  ],
+  [
+   "desc_kw_doorman",
+   0.067546
+  ],
+  [
+   "desc_kw_garden",
+   0.065672
+  ],
+  [
+   "desc_kw_elegant",
+   0.065623
+  ],
+  [
+   "amen_ethernet",
+   0.065368
+  ],
+  [
+   "desc_kw_spacious",
+   0.064966
+  ],
+  [
+   "review_scores_checkin_norm",
+   0.06382
+  ],
+  [
+   "amen_lockbox",
+   0.063499
+  ],
+  [
+   "amen_piano",
+   0.062618
+  ],
+  [
+   "desc_kw_designer",
+   0.061458
+  ],
+  [
+   "desc_kw_fireplace",
+   0.061245
+  ],
+  [
+   "detailed_availability_365",
+   0.060813
+  ],
+  [
+   "amen_garden",
+   0.060504
+  ],
+  [
+   "desc_kw_workspace",
+   -0.059918
+  ],
+  [
+   "desc_kw_stylish",
+   0.058309
+  ],
+  [
+   "amen_smoke_alarm",
+   0.057
+  ],
+  [
+   "amen_refrigerator",
+   0.055723
+  ],
+  [
+   "desc_kw_rooftop",
+   0.055365
+  ],
+  [
+   "amen_sauna",
+   0.055167
+  ],
+  [
+   "desc_kw_historic",
+   0.054543
+  ],
+  [
+   "desc_kw_balcony",
+   0.052846
+  ],
+  [
+   "desc_kw_dishwasher",
+   0.052245
+  ],
+  [
+   "desc_kw_family",
+   0.052199
+  ],
+  [
+   "amen_first_aid",
+   0.051848
+  ],
+  [
+   "estimated_occupancy_l365d",
+   -0.048887
+  ],
+  [
+   "amen_dedicated_workspace",
+   0.045712
+  ],
+  [
+   "amen_carbon_monoxide",
+   0.045416
+  ],
+  [
+   "desc_kw_skyline",
+   0.045271
+  ],
+  [
+   "desc_kw_basement",
+   -0.045109
+  ],
+  [
+   "number_of_reviews_ly",
+   -0.044625
+  ],
+  [
+   "amen_smart_lock",
+   0.044064
+  ],
+  [
+   "desc_kw_triplex",
+   0.043619
+  ],
+  [
+   "amen_kitchen",
+   0.041952
+  ],
+  [
+   "hosts_time_as_user_months",
+   0.040192
+  ],
+  [
+   "detailed_number_of_reviews_ltm",
+   -0.037143
+  ],
+  [
+   "desc_kw_pool",
+   0.037078
+  ],
+  [
+   "amen_backyard",
+   0.03707
+  ],
+  [
+   "amen_rooftop",
+   0.034937
+  ],
+  [
+   "hosts_time_as_user_years",
+   0.03297
+  ],
+  [
+   "host_has_profile_pic",
+   -0.032956
+  ],
+  [
+   "amen_luggage_dropoff",
+   0.032918
+  ],
+  [
+   "hosts_time_as_host_years",
+   -0.031991
+  ],
+  [
+   "desc_kw_renovated",
+   0.031521
+  ],
+  [
+   "desc_kw_charming",
+   0.03123
+  ],
+  [
+   "desc_kw_quiet",
+   -0.030789
+  ],
+  [
+   "desc_kw_elevator",
+   0.030459
+  ],
+  [
+   "desc_kw_romantic",
+   0.028268
+  ],
+  [
+   "calculated_host_listings_count_shared_rooms",
+   -0.028066
+  ],
+  [
+   "amen_heating",
+   0.02789
+  ],
+  [
+   "amen_hot_tub",
+   0.027721
+  ],
+  [
+   "amen_pocket_wifi",
+   0.026518
+  ],
+  [
+   "bath_private",
+   0.025608
+  ],
+  [
+   "amen_free_parking",
+   0.025141
+  ],
+  [
+   "desc_kw_attic",
+   0.024307
+  ],
+  [
+   "detailed_reviews_per_month",
+   -0.021293
+  ],
+  [
+   "desc_kw_utilities_included",
+   -0.020646
+  ],
+  [
+   "amen_breakfast",
+   0.020106
+  ],
+  [
+   "amen_hot_water",
+   0.019674
+  ],
+  [
+   "review_scores_value_norm",
+   0.018904
+  ],
+  [
+   "desc_kw_all_utilities",
+   -0.018387
+  ],
+  [
+   "amen_long_term_stays",
+   0.018051
+  ],
+  [
+   "maximum_nights_avg_ntm",
+   -0.017831
+  ],
+  [
+   "amen_hangers",
+   0.017458
+  ],
+  [
+   "desc_kw_gym",
+   0.016866
+  ],
+  [
+   "desc_kw_private_entrance",
+   -0.016657
+  ],
+  [
+   "amen_wifi",
+   -0.016499
+  ],
+  [
+   "number_of_reviews_l30d",
+   0.01632
+  ],
+  [
+   "desc_kw_newly",
+   0.016055
+  ],
+  [
+   "description_len",
+   0.01605
+  ],
+  [
+   "desc_kw_sunny",
+   -0.015482
+  ],
+  [
+   "detailed_number_of_reviews",
+   -0.01287
+  ],
+  [
+   "desc_kw_bright",
+   0.01023
+  ],
+  [
+   "amen_keypad",
+   0.008951
+  ],
+  [
+   "desc_kw_furnished",
+   0.008946
+  ],
+  [
+   "description_words",
+   -0.008628
+  ],
+  [
+   "maximum_nights_capped",
+   -0.00858
+  ],
+  [
+   "host_identity_verified",
+   -0.007992
+  ],
+  [
+   "has_availability",
+   0.006852
+  ],
+  [
+   "desc_kw_laundry",
+   -0.006322
+  ],
+  [
+   "host_is_superhost",
+   -0.005147
+  ],
+  [
+   "hosts_time_as_host_months",
+   0.004312
+  ],
+  [
+   "desc_kw_self_check",
+   0.004036
+  ],
+  [
+   "desc_kw_pet",
+   -0.002225
+  ],
+  [
+   "amen_microwave",
+   0.001769
+  ],
+  [
+   "amen_portable_fan",
+   -0.001127
+  ]
+ ],
+ "amenity_flags": {
+  "doorman": {
+   "coverage": 0.011286,
+   "n_on": 164,
+   "median_on": 205.5,
+   "median_off": 125.0,
+   "median_diff": 80.5
+  },
+  "elevator": {
+   "coverage": 0.129447,
+   "n_on": 1881,
+   "median_on": 148.0,
+   "median_off": 120.0,
+   "median_diff": 28.0
+  },
+  "gym": {
+   "coverage": 0.035304,
+   "n_on": 513,
+   "median_on": 175.0,
+   "median_off": 123.0,
+   "median_diff": 52.0
+  },
+  "pool": {
+   "coverage": 0.010254,
+   "n_on": 149,
+   "median_on": 199.0,
+   "median_off": 125.0,
+   "median_diff": 74.0
+  },
+  "hot_tub": {
+   "coverage": 0.016172,
+   "n_on": 235,
+   "median_on": 142.0,
+   "median_off": 125.0,
+   "median_diff": 17.0
+  },
+  "rooftop": {
+   "coverage": 0.000413,
+   "n_on": 6,
+   "median_on": 309.0,
+   "median_off": 125.0,
+   "median_diff": 184.0
+  },
+  "washer": {
+   "coverage": 0.154841,
+   "n_on": 2250,
+   "median_on": 150.0,
+   "median_off": 120.0,
+   "median_diff": 30.0
+  },
+  "dryer": {
+   "coverage": 0.138256,
+   "n_on": 2009,
+   "median_on": 148.0,
+   "median_off": 120.0,
+   "median_diff": 28.0
+  },
+  "dishwasher": {
+   "coverage": 0.163306,
+   "n_on": 2373,
+   "median_on": 169.0,
+   "median_off": 110.0,
+   "median_diff": 59.0
+  },
+  "air_conditioning": {
+   "coverage": 0.454339,
+   "n_on": 6602,
+   "median_on": 130.0,
+   "median_off": 108.0,
+   "median_diff": 22.0
+  },
+  "heating": {
+   "coverage": 0.599133,
+   "n_on": 8706,
+   "median_on": 125.0,
+   "median_off": 110.0,
+   "median_diff": 15.0
+  },
+  "dedicated_workspace": {
+   "coverage": 0.309958,
+   "n_on": 4504,
+   "median_on": 129.0,
+   "median_off": 120.0,
+   "median_diff": 9.0
+  },
+  "free_parking": {
+   "coverage": 0.075494,
+   "n_on": 1097,
+   "median_on": 127.0,
+   "median_off": 125.0,
+   "median_diff": 2.0
+  },
+  "paid_parking": {
+   "coverage": 0.121877,
+   "n_on": 1771,
+   "median_on": 150.0,
+   "median_off": 120.0,
+   "median_diff": 30.0
+  },
+  "bathtub": {
+   "coverage": 0.239213,
+   "n_on": 3476,
+   "median_on": 138.0,
+   "median_off": 119.0,
+   "median_diff": 19.0
+  },
+  "fireplace": {
+   "coverage": 0.028284,
+   "n_on": 411,
+   "median_on": 175.0,
+   "median_off": 124.0,
+   "median_diff": 51.0
+  },
+  "kitchen": {
+   "coverage": 0.565687,
+   "n_on": 8220,
+   "median_on": 125.0,
+   "median_off": 112.0,
+   "median_diff": 13.0
+  },
+  "wifi": {
+   "coverage": 0.583649,
+   "n_on": 8481,
+   "median_on": 125.0,
+   "median_off": 130.0,
+   "median_diff": -5.0
+  },
+  "tv": {
+   "coverage": 0.444429,
+   "n_on": 6458,
+   "median_on": 132.0,
+   "median_off": 101.0,
+   "median_diff": 31.0
+  },
+  "self_checkin": {
+   "coverage": 0.327369,
+   "n_on": 4757,
+   "median_on": 135.0,
+   "median_off": 110.0,
+   "median_diff": 25.0
+  },
+  "lockbox": {
+   "coverage": 0.15374,
+   "n_on": 2234,
+   "median_on": 133.0,
+   "median_off": 120.0,
+   "median_diff": 13.0
+  },
+  "smart_lock": {
+   "coverage": 0.053334,
+   "n_on": 775,
+   "median_on": 134.0,
+   "median_off": 125.0,
+   "median_diff": 9.0
+  },
+  "keypad": {
+   "coverage": 0.08093,
+   "n_on": 1176,
+   "median_on": 125.0,
+   "median_off": 125.0,
+   "median_diff": 0.0
+  },
+  "private_entrance": {
+   "coverage": 0.210378,
+   "n_on": 3057,
+   "median_on": 137.0,
+   "median_off": 119.0,
+   "median_diff": 18.0
+  },
+  "patio_balcony": {
+   "coverage": 0.116441,
+   "n_on": 1692,
+   "median_on": 151.0,
+   "median_off": 120.0,
+   "median_diff": 31.0
+  },
+  "backyard": {
+   "coverage": 0.05299,
+   "n_on": 770,
+   "median_on": 135.0,
+   "median_off": 125.0,
+   "median_diff": 10.0
+  },
+  "garden": {
+   "coverage": 0.037506,
+   "n_on": 545,
+   "median_on": 148.0,
+   "median_off": 125.0,
+   "median_diff": 23.0
+  },
+  "bbq": {
+   "coverage": 0.045695,
+   "n_on": 664,
+   "median_on": 155.5,
+   "median_off": 123.0,
+   "median_diff": 32.5
+  },
+  "coffee_maker": {
+   "coverage": 0.317459,
+   "n_on": 4613,
+   "median_on": 129.0,
+   "median_off": 120.0,
+   "median_diff": 9.0
+  },
+  "microwave": {
+   "coverage": 0.404859,
+   "n_on": 5883,
+   "median_on": 125.0,
+   "median_off": 125.0,
+   "median_diff": 0.0
+  },
+  "refrigerator": {
+   "coverage": 0.470374,
+   "n_on": 6835,
+   "median_on": 125.0,
+   "median_off": 120.0,
+   "median_diff": 5.0
+  },
+  "oven": {
+   "coverage": 0.359163,
+   "n_on": 5219,
+   "median_on": 130.0,
+   "median_off": 115.0,
+   "median_diff": 15.0
+  },
+  "stove": {
+   "coverage": 0.387723,
+   "n_on": 5634,
+   "median_on": 129.0,
+   "median_off": 117.0,
+   "median_diff": 12.0
+  },
+  "hair_dryer": {
+   "coverage": 0.496318,
+   "n_on": 7212,
+   "median_on": 130.0,
+   "median_off": 100.0,
+   "median_diff": 30.0
+  },
+  "iron": {
+   "coverage": 0.493978,
+   "n_on": 7178,
+   "median_on": 129.0,
+   "median_off": 105.0,
+   "median_diff": 24.0
+  },
+  "hangers": {
+   "coverage": 0.540362,
+   "n_on": 7852,
+   "median_on": 125.0,
+   "median_off": 120.0,
+   "median_diff": 5.0
+  },
+  "essentials": {
+   "coverage": 0.557911,
+   "n_on": 8107,
+   "median_on": 128.0,
+   "median_off": 99.0,
+   "median_diff": 29.0
+  },
+  "smoke_alarm": {
+   "coverage": 0.599408,
+   "n_on": 8710,
+   "median_on": 125.0,
+   "median_off": 100.0,
+   "median_diff": 25.0
+  },
+  "carbon_monoxide": {
+   "coverage": 0.546556,
+   "n_on": 7942,
+   "median_on": 125.0,
+   "median_off": 115.0,
+   "median_diff": 10.0
+  },
+  "first_aid": {
+   "coverage": 0.291584,
+   "n_on": 4237,
+   "median_on": 130.0,
+   "median_off": 120.0,
+   "median_diff": 10.0
+  },
+  "fire_extinguisher": {
+   "coverage": 0.338518,
+   "n_on": 4919,
+   "median_on": 130.0,
+   "median_off": 120.0,
+   "median_diff": 10.0
+  },
+  "long_term_stays": {
+   "coverage": 0.308306,
+   "n_on": 4480,
+   "median_on": 125.0,
+   "median_off": 125.0,
+   "median_diff": 0.0
+  },
+  "luggage_dropoff": {
+   "coverage": 0.202395,
+   "n_on": 2941,
+   "median_on": 129.0,
+   "median_off": 122.0,
+   "median_diff": 7.0
+  },
+  "pets_allowed": {
+   "coverage": 0.141215,
+   "n_on": 2052,
+   "median_on": 150.0,
+   "median_off": 115.0,
+   "median_diff": 35.0
+  },
+  "crib": {
+   "coverage": 0.066616,
+   "n_on": 968,
+   "median_on": 200.0,
+   "median_off": 119.0,
+   "median_diff": 81.0
+  },
+  "high_chair": {
+   "coverage": 0.03028,
+   "n_on": 440,
+   "median_on": 205.0,
+   "median_off": 120.0,
+   "median_diff": 85.0
+  },
+  "sound_system": {
+   "coverage": 0.041704,
+   "n_on": 606,
+   "median_on": 175.0,
+   "median_off": 120.0,
+   "median_diff": 55.0
+  },
+  "piano": {
+   "coverage": 0.010873,
+   "n_on": 158,
+   "median_on": 158.5,
+   "median_off": 125.0,
+   "median_diff": 33.5
+  },
+  "sauna": {
+   "coverage": 0.00234,
+   "n_on": 34,
+   "median_on": 262.5,
+   "median_off": 125.0,
+   "median_diff": 137.5
+  },
+  "building_staff": {
+   "coverage": 0.039433,
+   "n_on": 573,
+   "median_on": 164.0,
+   "median_off": 121.0,
+   "median_diff": 43.0
+  },
+  "window_ac": {
+   "coverage": 0.114376,
+   "n_on": 1662,
+   "median_on": 114.0,
+   "median_off": 125.0,
+   "median_diff": -11.0
+  },
+  "central_ac": {
+   "coverage": 0.039846,
+   "n_on": 579,
+   "median_on": 170.0,
+   "median_off": 121.0,
+   "median_diff": 49.0
+  },
+  "ceiling_fan": {
+   "coverage": 0.058289,
+   "n_on": 847,
+   "median_on": 147.0,
+   "median_off": 123.0,
+   "median_diff": 24.0
+  },
+  "portable_fan": {
+   "coverage": 0.086505,
+   "n_on": 1257,
+   "median_on": 125.0,
+   "median_off": 125.0,
+   "median_diff": 0.0
+  },
+  "cleaning_products": {
+   "coverage": 0.242998,
+   "n_on": 3531,
+   "median_on": 130.0,
+   "median_off": 120.0,
+   "median_diff": 10.0
+  },
+  "shampoo": {
+   "coverage": 0.421444,
+   "n_on": 6124,
+   "median_on": 134.0,
+   "median_off": 107.0,
+   "median_diff": 27.0
+  },
+  "body_soap": {
+   "coverage": 0.21898,
+   "n_on": 3182,
+   "median_on": 135.0,
+   "median_off": 119.0,
+   "median_diff": 16.0
+  },
+  "hot_water": {
+   "coverage": 0.534306,
+   "n_on": 7764,
+   "median_on": 125.0,
+   "median_off": 120.0,
+   "median_diff": 5.0
+  },
+  "bed_linens": {
+   "coverage": 0.417384,
+   "n_on": 6065,
+   "median_on": 128.0,
+   "median_off": 115.0,
+   "median_diff": 13.0
+  },
+  "extra_pillows_blankets": {
+   "coverage": 0.294749,
+   "n_on": 4283,
+   "median_on": 134.0,
+   "median_off": 117.0,
+   "median_diff": 17.0
+  },
+  "room_darkening_shades": {
+   "coverage": 0.17996,
+   "n_on": 2615,
+   "median_on": 134.0,
+   "median_off": 120.0,
+   "median_diff": 14.0
+  },
+  "ethernet": {
+   "coverage": 0.069851,
+   "n_on": 1015,
+   "median_on": 139.0,
+   "median_off": 123.0,
+   "median_diff": 16.0
+  },
+  "pocket_wifi": {
+   "coverage": 0.01397,
+   "n_on": 203,
+   "median_on": 131.0,
+   "median_off": 125.0,
+   "median_diff": 6.0
+  },
+  "breakfast": {
+   "coverage": 0.025807,
+   "n_on": 375,
+   "median_on": 133.0,
+   "median_off": 125.0,
+   "median_diff": 8.0
+  },
+  "wine_glasses": {
+   "coverage": 0.195926,
+   "n_on": 2847,
+   "median_on": 144.0,
+   "median_off": 117.0,
+   "median_diff": 27.0
+  },
+  "dining_table": {
+   "coverage": 0.208038,
+   "n_on": 3023,
+   "median_on": 135.0,
+   "median_off": 120.0,
+   "median_diff": 15.0
+  },
+  "desk": {
+   "coverage": 0.0,
+   "n_on": 0,
+   "median_on": null,
+   "median_off": 125.0,
+   "median_diff": null
+  }
+ },
+ "amenity_top40_train_matched": [
+  [
+   "wifi",
+   8420
+  ],
+  [
+   "kitchen",
+   8218
+  ],
+  [
+   "essentials",
+   8107
+  ],
+  [
+   "hangers",
+   7852
+  ],
+  [
+   "hot water",
+   7700
+  ],
+  [
+   "hair dryer",
+   7212
+  ],
+  [
+   "smoke alarm",
+   7197
+  ],
+  [
+   "iron",
+   7178
+  ],
+  [
+   "dishes and silverware",
+   6742
+  ],
+  [
+   "carbon monoxide alarm",
+   6608
+  ],
+  [
+   "heating",
+   6526
+  ],
+  [
+   "refrigerator",
+   6377
+  ],
+  [
+   "cooking basics",
+   6085
+  ],
+  [
+   "bed linens",
+   6065
+  ],
+  [
+   "microwave",
+   5883
+  ],
+  [
+   "air conditioning",
+   5800
+  ],
+  [
+   "shampoo",
+   5695
+  ],
+  [
+   "free street parking",
+   5141
+  ],
+  [
+   "fire extinguisher",
+   4919
+  ],
+  [
+   "self check-in",
+   4757
+  ],
+  [
+   "dedicated workspace",
+   4504
+  ],
+  [
+   "long term stays allowed",
+   4480
+  ],
+  [
+   "tv",
+   4436
+  ],
+  [
+   "extra pillows and blankets",
+   4283
+  ],
+  [
+   "first aid kit",
+   4237
+  ],
+  [
+   "oven",
+   4017
+  ],
+  [
+   "coffee maker",
+   3966
+  ],
+  [
+   "stove",
+   3595
+  ],
+  [
+   "cleaning products",
+   3531
+  ],
+  [
+   "bathtub",
+   3471
+  ],
+  [
+   "freezer",
+   3369
+  ],
+  [
+   "hot water kettle",
+   3243
+  ],
+  [
+   "private entrance",
+   3057
+  ],
+  [
+   "dining table",
+   3023
+  ],
+  [
+   "luggage dropoff allowed",
+   2941
+  ],
+  [
+   "laundromat nearby",
+   2878
+  ],
+  [
+   "toaster",
+   2855
+  ],
+  [
+   "wine glasses",
+   2847
+  ],
+  [
+   "room-darkening shades",
+   2615
+  ],
+  [
+   "shower gel",
+   2609
+  ]
+ ],
+ "corr_with_base_top15": {
+  "bath_shared": {},
+  "accommodates": {
+   "bedrooms": 0.602904,
+   "beds": 0.674175,
+   "baths": 0.221367,
+   "rating": -0.050093,
+   "minimum_nights": -0.053516,
+   "number_of_reviews": 0.056364,
+   "availability_365": 0.065937,
+   "calculated_host_listings_count": -0.013104,
+   "latitude": -0.03745,
+   "longitude": -0.072934
+  },
+  "calculated_host_listings_count_private_rooms": {
+   "bedrooms": -0.336877,
+   "beds": -0.308976,
+   "baths": 0.024355,
+   "rating": -0.101008,
+   "minimum_nights": -0.196541,
+   "number_of_reviews": 0.017539,
+   "availability_365": 0.000676,
+   "calculated_host_listings_count": 0.309492,
+   "latitude": 0.012615,
+   "longitude": 0.18113
+  },
+  "detailed_beds": {
+   "bedrooms": 0.683774,
+   "beds": 0.89394,
+   "baths": 0.252867,
+   "rating": -0.008417,
+   "minimum_nights": -0.054637,
+   "number_of_reviews": 0.087182,
+   "availability_365": 0.075451,
+   "calculated_host_listings_count": -0.057181,
+   "latitude": -0.068823,
+   "longitude": -0.002656
+  },
+  "accommodates_per_bedroom": {
+   "bedrooms": 0.338206,
+   "beds": 0.441008,
+   "baths": 0.060342,
+   "rating": -0.08911,
+   "minimum_nights": -0.063637,
+   "number_of_reviews": 0.035684,
+   "availability_365": 0.055471,
+   "calculated_host_listings_count": 0.076506,
+   "latitude": 0.02957,
+   "longitude": -0.151486
+  },
+  "guests_included": {
+   "bedrooms": 0.399539,
+   "beds": 0.451485,
+   "baths": 0.115537,
+   "rating": 2.7e-05,
+   "minimum_nights": -0.070172,
+   "number_of_reviews": 0.224998,
+   "availability_365": 0.05789,
+   "calculated_host_listings_count": -0.080276,
+   "latitude": -0.111732,
+   "longitude": 0.015462
+  },
+  "detailed_bedrooms": {
+   "bedrooms": 0.91645,
+   "beds": 0.578709,
+   "baths": 0.353792,
+   "rating": 0.055174,
+   "minimum_nights": 0.047733,
+   "number_of_reviews": 0.026219,
+   "availability_365": 0.052034,
+   "calculated_host_listings_count": -0.135144,
+   "latitude": -0.119989,
+   "longitude": 0.100134
+  },
+  "amen_dishwasher": {},
+  "calculated_host_listings_count_entire_homes": {
+   "bedrooms": 0.274344,
+   "beds": 0.23855,
+   "baths": -0.010838,
+   "rating": -0.038491,
+   "minimum_nights": 0.0963,
+   "number_of_reviews": -0.246609,
+   "availability_365": 0.059768,
+   "calculated_host_listings_count": 0.472393,
+   "latitude": 0.134846,
+   "longitude": -0.214852
+  },
+  "amen_crib": {},
+  "amenities_count": {
+   "bedrooms": 0.161122,
+   "beds": 0.222381,
+   "baths": 0.096557,
+   "rating": 0.249771,
+   "minimum_nights": -0.084689,
+   "number_of_reviews": 0.180124,
+   "availability_365": 0.037002,
+   "calculated_host_listings_count": -0.103982,
+   "latitude": -0.087691,
+   "longitude": 0.052546
+  },
+  "amen_pets_allowed": {},
+  "review_scores_location_norm": {
+   "bedrooms": -0.013556,
+   "beds": -0.027587,
+   "baths": 0.000545,
+   "rating": 0.330997,
+   "minimum_nights": 0.06577,
+   "number_of_reviews": -0.152235,
+   "availability_365": -0.086512,
+   "calculated_host_listings_count": -0.054978,
+   "latitude": 0.100705,
+   "longitude": -0.30435
+  },
+  "amenities_luxury_count": {
+   "bedrooms": -0.003001,
+   "beds": 0.006844,
+   "baths": 0.028258,
+   "rating": 0.007165,
+   "minimum_nights": -0.059439,
+   "number_of_reviews": -0.123189,
+   "availability_365": 0.059198,
+   "calculated_host_listings_count": 0.05925,
+   "latitude": 0.11999,
+   "longitude": -0.139628
+  },
+  "amen_tv": {}
+ },
+ "family_rank": {
+  "physical": {
+   "max_abs_spearman": 0.540784,
+   "mean_abs_spearman": 0.328473,
+   "n_cols": 9
+  },
+  "amenities": {
+   "max_abs_spearman": 0.270868,
+   "mean_abs_spearman": 0.093027,
+   "n_cols": 69
+  },
+  "host": {
+   "max_abs_spearman": 0.167441,
+   "mean_abs_spearman": 0.074118,
+   "n_cols": 9
+  },
+  "review_scores": {
+   "max_abs_spearman": 0.201992,
+   "mean_abs_spearman": 0.111716,
+   "n_cols": 9
+  },
+  "booking": {
+   "max_abs_spearman": 0.098748,
+   "mean_abs_spearman": 0.053473,
+   "n_cols": 11
+  },
+  "text": {
+   "max_abs_spearman": 0.145299,
+   "mean_abs_spearman": 0.052804,
+   "n_cols": 51
+  }
+ },
+ "excluded_columns": {
+  "price/weekly_price/monthly_price/security_deposit/cleaning_fee/extra_people/price_quote_*/estimated_revenue_l365d": "價格或價格衍生，使用者否決歷史價格做特徵（price 僅保留在全集表供未來切分）",
+  "listing_url/picture_url/host_url/host_profile_url/host_thumbnail_url/host_picture_url": "URL，無特徵價值",
+  "host_id/host_name/host_profile_id": "身分識別",
+  "scrape_id/last_scraped/calendar_last_scraped/calendar_updated/source": "scrape 中繼資料",
+  "latitude/longitude": "原始資料已有，避免座標版本混雜",
+  "host_location/host_about/city/state/country": "自由文字/常數，訊號弱"
+ }
+}
