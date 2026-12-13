@@ -303,17 +303,13 @@ EXPLORATION_CATEGORICAL.add("agent_merged_stay_tier_v1")
 EXPLORATION_OPERATORS["agent_property_dispersion_v1"] = ((*GEO,"name"),property_dispersion,())
 EXPLORATION_CATEGORICAL.add("agent_extra_beds_room_v1")
 
-
-# --- H1 (train-only hypothesis, 2026-12-11) ---
-# Bath privacy is in `name` only: 1.0 private bath, 0.0 shared bath,
-# NaN when name gives no bath phrase. Pure text rule, no price used.
-# Train OOF: Private-room MAE -1.31; validation G20-06+H1: 56.7125 / 171.7705
-# vs G20-06 56.8973 / 172.2006 (unpaired; Private-room cohort proven in OOF).
+# --- H1 / H2 (train-only hypotheses, 2026-12-11; copy only, not the repo) ---
 _BATH_PRIVACY_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s+(shared|private)\s+baths?\b", re.IGNORECASE)
 
 
 def bath_privacy(rows):
-    """H1: 1.0 private bath, 0.0 shared bath, NaN when name gives no bath phrase."""
+    """H1: 1.0 private bath, 0.0 shared bath, NaN when name gives no bath phrase.
+    Pure text rule, no price used, no fitting."""
     def transform(row, _):
         match = _BATH_PRIVACY_RE.search(" ".join((row["name"] or "").split()))
         if match is None:
@@ -322,7 +318,31 @@ def bath_privacy(rows):
     return transform
 
 
+def operator_regime(rows):
+    """H2: host-size x minimum_nights regime. Pure threshold rule, no price used.
+    Precedence: size>=100 -> mega (regardless of nights); >=10 & nights>=30 ->
+    large_long; >=10 -> large_short; 3-9 -> medium; <=2 / missing -> small.
+    availability_365 is declared (per hypothesis spec) but not used by the rule."""
+    from core.agent_features import number
+
+    def transform(row, _):
+        size = number(row["calculated_host_listings_count"])
+        nights = number(row["minimum_nights"])
+        if size is None or size <= 2:
+            return "small"
+        if size >= 100:
+            return "mega"
+        if size >= 10:
+            return "large_long" if (nights is not None and nights >= 30) else "large_short"
+        return "medium"
+    return transform
+
+
 EXPLORATION_OPERATORS["agent_bath_privacy_v1"] = (("name",), bath_privacy, ())
+EXPLORATION_OPERATORS["agent_operator_regime_v1"] = (
+    ("calculated_host_listings_count", "minimum_nights", "availability_365", "room_type"),
+    operator_regime, ())
+EXPLORATION_CATEGORICAL.add("agent_operator_regime_v1")
 
 from core.agent_expansion import OPERATORS as EXPANSION_OPERATORS
 EXPLORATION_OPERATORS.update(EXPANSION_OPERATORS)

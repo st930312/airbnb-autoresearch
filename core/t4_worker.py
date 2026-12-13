@@ -109,7 +109,9 @@ def execute(branch, features, overrides=None):
     config.update(thread_count=2, verbose=False, allow_writing_files=False)
     if overrides is not None:
         allowed = {"iterations", "depth", "learning_rate", "l2_leaf_reg", "random_strength",
-                   "subsample"}
+                   "subsample", "loss_function", "bootstrap_type", "grow_policy", "boosting_type"}
+        # Optuna-100 expanded space (copy only, 2026-12-12): loss_function MAE is a
+        # protocol change vs fixed RMSE — every MAE trial must be flagged in the report.
         if set(overrides) - allowed:
             raise ValueError("unsupported tuning override")
         config.update(overrides)

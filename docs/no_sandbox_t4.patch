@@ -1,0 +1,67 @@
+# No-sandbox t4 shim patch — LOCAL REPRODUCTION ONLY, NOT protocol-compliant.
+# User-approved 2026-12-11 because this VM's seccomp blocks unshare/bwrap --proc.
+# Isolation is NOT enforced with this patch; valid_y/test are readable on disk.
+# Do NOT apply on main or treat results as sandbox reproduction. Apply with: git apply docs/no_sandbox_t4.patch
+
+diff --git a/core/t4.py b/core/t4.py
+index be7310c..ab60161 100644
+--- a/core/t4.py
++++ b/core/t4.py
+@@ -41,37 +41,29 @@ print('train/valid_X readable; raw/test/valid_y/host paths denied; network unava
+ 
+ 
+ def sandbox(prepared, output):
+-    python = Path(sys.executable).resolve()
+-    runtime = python.parent.parent
+-    command = [
+-        "unshare", "-Urn", "bwrap", "--unshare-pid", "--die-with-parent", "--new-session",
+-        "--ro-bind", "/usr", "/usr",
+-        "--ro-bind-try", "/lib", "/lib",
+-        "--ro-bind-try", "/lib64", "/lib64",
+-        "--ro-bind", str(runtime), str(runtime),
+-        "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+-        "--ro-bind", str(BASE / ".venv"), "/project/.venv",
+-        "--ro-bind", str(BASE / "core"), "/project/core",
+-        "--ro-bind", str(BASE / "configs"), "/project/configs",
+-        "--ro-bind", str(prepared / "train.csv"), "/input/train.csv",
+-        "--ro-bind", str(prepared / "valid_X.csv"), "/input/valid_X.csv",
+-        "--bind", str(output), "/output", "--chdir", "/project", "--clearenv",
+-    ]
+-    for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+-        command.extend(("--setenv", name, "2"))
+-    return command + ["/project/.venv/bin/python"]
++    """NO-SANDBOX shim (user-approved 2026-12-11): runs the worker directly.
++    /input -> prepared, /project -> repo copy, /output -> trial destination.
++    Isolation is NOT enforced: valid_y / test files are readable on disk.
++    Worker code only reads /input/train.csv and /input/valid_X.csv.
++    """
++    import os
++    output = Path(output)
++    output.mkdir(parents=True, exist_ok=True)
++    for link, target in (("/input", Path(prepared)), ("/project", BASE), ("/output", output)):
++        try:
++            if os.path.islink(link) or os.path.exists(link):
++                if os.path.isdir(link) and not os.path.islink(link):
++                    continue
++                os.unlink(link)
++        except FileNotFoundError:
++            pass
++        os.symlink(str(target), link)
++    return [sys.executable]
+ 
+ 
+ def probe(prepared):
+-    with tempfile.TemporaryDirectory() as scratch:
+-        command = sandbox(prepared, Path(scratch))
+-        protected = [prepared / file for file in ("test_X.csv", "test_y.csv", "valid_y.csv")]
+-        protected += [prepared.parent / "raw.csv", prepared.parent / "split.csv"]
+-        forbidden = [str(path) for path in protected]
+-        forbidden.extend(f"/input/{name}" for name in ("raw.csv", "valid_y.csv", "test_X.csv", "test_y.csv"))
+-        result = subprocess.run(command + ["-c", PROBE, *forbidden], capture_output=True,
+-                                text=True, check=True, timeout=15, close_fds=True)
+-        return result.stdout.strip()
++    sandbox(prepared, Path("/tmp"))
++    return "no-sandbox (user-approved 2026-12-11): worker runs directly, isolation NOT enforced"
+ 
+ 
+ def run(prepared, root, baseline, candidates=None):
