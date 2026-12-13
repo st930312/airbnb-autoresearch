@@ -1,0 +1,1521 @@
+route_id,service_id,trip_id,trip_headsign,trip_short_name,direction_id,block_id,shape_id
+"ER",1,159,"East 34th Street",1101,1,11,141
+"ER",1,160,"East 34th Street",1301,1,13,141
+"ER",1,161,"East 34th Street (E R A)",1501,1,15,133
+"ER",1,162,"East 34th Street (E R B)",1601,1,16,134
+"ER",1,163,"East 34th Street (E R A)",1103,1,11,133
+"ER",1,164,"East 34th Street (E R B)",1202,1,12,134
+"ER",1,165,"East 34th Street (E R A)",1303,1,13,133
+"ER",1,166,"East 34th Street (E R B)",1402,1,14,134
+"ER",1,167,"East 34th Street (E R A)",1503,1,15,133
+"ER",1,168,"East 34th Street (E R B)",1603,1,16,134
+"ER",1,169,"East 34th Street (E R A)",1105,1,11,133
+"ER",1,170,"East 34th Street (E R B)",1204,1,12,134
+"ER",1,171,"East 34th Street (E R A)",1305,1,13,133
+"ER",1,172,"East 34th Street (E R B)",1404,1,14,134
+"ER",1,173,"East 34th Street (E R A)",1505,1,15,133
+"ER",1,174,"East 34th Street (E R B)",1605,1,16,134
+"ER",1,175,"East 34th Street (E R A)",1107,1,11,133
+"ER",1,176,"East 34th Street (E R B)",1206,1,12,134
+"ER",1,177,"East 34th Street (E R A)",1307,1,13,133
+"ER",1,178,"East 34th Street (E R B)",1406,1,14,134
+"ER",1,179,"East 34th Street",1607,1,16,9
+"ER",1,180,"East 34th Street",1208,1,12,9
+"ER",1,181,"East 34th Street",1309,1,13,9
+"ER",1,182,"East 34th Street",1609,1,16,9
+"ER",1,183,"East 34th Street",1210,1,12,9
+"ER",1,184,"East 34th Street",1311,1,13,9
+"ER",1,185,"East 34th Street",1611,1,16,9
+"ER",1,187,"East 34th Street",1212,1,12,9
+"ER",1,188,"East 34th Street",1313,1,13,9
+"ER",1,189,"East 34th Street (E R B)",1109,1,11,134
+"ER",1,190,"East 34th Street (E R A)",1613,1,16,133
+"ER",1,191,"East 34th Street (E R B)",1407,1,14,134
+"ER",1,192,"East 34th Street (E R A)",1507,1,15,133
+"ER",1,193,"East 34th Street (E R B)",1214,1,12,134
+"ER",1,194,"East 34th Street (E R A)",1315,1,13,133
+"ER",1,195,"East 34th Street (E R B)",1111,1,11,134
+"ER",1,196,"East 34th Street (E R A)",1615,1,16,133
+"ER",1,197,"East 34th Street (E R B)",1409,1,14,134
+"ER",1,198,"East 34th Street (E R A)",1509,1,15,133
+"ER",1,199,"East 34th Street (E R B)",1216,1,12,134
+"ER",1,200,"East 34th Street (E R A)",1317,1,13,133
+"ER",1,201,"East 34th Street (E R B)",1113,1,11,134
+"ER",1,202,"East 34th Street (E R A)",1617,1,16,133
+"ER",1,203,"East 34th Street (E R B)",1411,1,14,134
+"ER",1,204,"East 34th Street (E R A)",1511,1,15,133
+"ER",1,205,"East 34th Street (E R B)",1218,1,12,134
+"ER",1,206,"East 34th Street (E R A)",1319,1,13,133
+"ER",1,207,"East 34th Street (E R B)",1115,1,11,134
+"ER",1,208,"East 34th Street",1619,1,16,9
+"ER",1,209,"East 34th Street",1220,1,12,9
+"ER",1,210,"East 34th Street",1321,1,13,9
+"ER",1,211,"Wall St./Pier 11 (E R A)",1102,0,11,69
+"ER",1,212,"Wall St/Pier 11 (E R B)",1201,0,12,135
+"ER",1,213,"Wall St./Pier 11 (E R A)",1302,0,13,69
+"ER",1,214,"Wall St/Pier 11 (E R B)",1401,0,14,135
+"ER",1,218,"Wall St./Pier 11 (E R A)",1502,0,15,69
+"ER",1,219,"Wall St/Pier 11 (E R B)",1602,0,16,135
+"ER",1,220,"Wall St./Pier 11 (E R A)",1104,0,11,69
+"ER",1,221,"Wall St/Pier 11 (E R B)",1203,0,12,135
+"ER",1,222,"Wall St./Pier 11 (E R A)",1304,0,13,69
+"ER",1,223,"Wall St/Pier 11 (E R B)",1403,0,14,135
+"ER",1,224,"Wall St./Pier 11 (E R A)",1504,0,15,69
+"ER",1,225,"Wall St/Pier 11 (E R B)",1604,0,16,135
+"ER",1,226,"Wall St./Pier 11 (E R A)",1106,0,11,69
+"ER",1,227,"Wall St/Pier 11 (E R B)",1205,0,12,135
+"ER",1,228,"Wall St./Pier 11 (E R A)",1306,0,13,69
+"ER",1,229,"Wall St/Pier 11 (E R B)",1405,0,14,135
+"ER",1,230,"Wall St./Pier 11 (E R A)",1506,0,15,69
+"ER",1,231,"Wall St/Pier 11 (E R B)",1606,0,16,135
+"ER",1,232,"Wall St./Pier 11 (E R A)",1108,0,11,69
+"ER",1,233,"Wall St/Pier 11 (E R B)",1207,0,12,135
+"ER",1,239,"Wall St./Pier 11",1308,0,13,12
+"ER",1,240,"Wall St./Pier 11",1608,0,16,12
+"ER",1,241,"Wall St./Pier 11",1209,0,12,12
+"ER",1,242,"Wall St./Pier 11",1310,0,13,12
+"ER",1,243,"Wall St./Pier 11",1610,0,16,12
+"ER",1,245,"Wall St./Pier 11",1211,0,12,12
+"ER",1,246,"Wall St./Pier 11",1312,0,13,12
+"ER",1,247,"Wall St./Pier 11",1612,0,16,12
+"ER",1,248,"Wall St./Pier 11",1213,0,12,12
+"ER",1,249,"Wall St./Pier 11 (E R A)",1314,0,13,69
+"ER",1,250,"Wall St/Pier 11 (E R B)",1110,0,11,135
+"ER",1,251,"Wall St./Pier 11 (E R A)",1614,0,16,69
+"ER",1,252,"Wall St/Pier 11 (E R B)",1408,0,14,135
+"ER",1,253,"Wall St./Pier 11 (E R A)",1508,0,15,69
+"ER",1,254,"Wall St/Pier 11 (E R B)",1215,0,12,135
+"ER",1,255,"Wall St./Pier 11 (E R A)",1316,0,13,69
+"ER",1,256,"Wall St/Pier 11 (E R B)",1112,0,11,135
+"ER",1,257,"Wall St./Pier 11 (E R A)",1616,0,16,69
+"ER",1,258,"Wall St/Pier 11 (E R B)",1410,0,14,135
+"ER",1,259,"Wall St./Pier 11 (E R A)",1510,0,15,69
+"ER",1,260,"Wall St/Pier 11 (E R B)",1217,0,12,135
+"ER",1,261,"Wall St./Pier 11 (E R A)",1318,0,13,69
+"ER",1,262,"Wall St/Pier 11 (E R B)",1114,0,11,135
+"ER",1,263,"Wall St./Pier 11 (E R A)",1618,0,16,69
+"ER",1,264,"Wall St/Pier 11 (E R B)",1412,0,14,135
+"ER",1,265,"Wall St./Pier 11 (E R A)",1512,0,15,69
+"ER",1,266,"Wall St/Pier 11 (E R B)",1219,0,12,135
+"ER",1,267,"Wall St./Pier 11",1320,0,13,12
+"ER",1,268,"Wall St./Pier 11",1620,0,16,12
+"ER",4,269,"East 34th Street",1201,1,12,9
+"ER",4,270,"East 34th Street",1102,1,11,9
+"ER",4,271,"East 34th Street",1203,1,12,9
+"ER",4,272,"East 34th Street",1104,1,11,9
+"ER",4,273,"East 34th Street",1205,1,12,9
+"ER",4,274,"East 34th Street",1106,1,11,9
+"ER",4,275,"East 34th Street",1207,1,12,9
+"ER",4,276,"East 34th Street",1108,1,11,9
+"ER",4,277,"East 34th Street",1209,1,12,9
+"ER",4,278,"East 34th Street",1110,1,11,9
+"ER",4,279,"East 34th Street",1211,1,12,9
+"ER",4,280,"East 34th Street",1112,1,11,9
+"ER",4,281,"Wall St./Pier 11",1101,0,11,12
+"ER",4,282,"Wall St./Pier 11",1202,0,12,12
+"ER",4,283,"Wall St./Pier 11",1103,0,11,12
+"ER",4,284,"Wall St./Pier 11",1204,0,12,12
+"ER",4,285,"Wall St./Pier 11",1105,0,11,12
+"ER",4,286,"Wall St./Pier 11",1206,0,12,12
+"ER",4,287,"Wall St./Pier 11",1107,0,11,12
+"ER",4,288,"Wall St./Pier 11",1208,0,12,12
+"ER",4,289,"Wall St./Pier 11",1109,0,11,12
+"ER",4,290,"Wall St./Pier 11",1210,0,12,12
+"ER",4,291,"Wall St./Pier 11",1111,0,11,12
+"ER",4,292,"Wall St./Pier 11",1212,0,12,12
+"RS",1,293,"Ferry Point Park",2401,1,24,145
+"RS",1,294,"Ferry Point Park",2501,1,25,145
+"RS",1,295,"Ferry Point Park",2601,1,26,145
+"RS",1,296,"Ferry Point Park",2102,1,21,145
+"RS",1,297,"Ferry Point Park",2202,1,22,145
+"RS",1,298,"Ferry Point Park",2302,1,23,145
+"RS",1,299,"Ferry Point Park",2403,1,24,145
+"RS",1,300,"Ferry Point Park",2603,1,26,145
+"RS",1,301,"Ferry Point Park",2104,1,21,145
+"RS",1,302,"Ferry Point Park",2304,1,23,145
+"RS",1,303,"Ferry Point Park",2405,1,24,145
+"RS",1,304,"Ferry Point Park",2605,1,26,145
+"RS",1,399,"Ferry Point Park",2204,1,22,145
+"RS",1,412,"Ferry Point Park",2106,1,21,145
+"RS",1,601,"Ferry Point Park",2306,1,23,145
+"RS",1,603,"Ferry Point Park",2504,1,25,145
+"RS",1,622,"Ferry Point Park",2407,1,24,145
+"RS",1,624,"Wall St./Pier 11",2607,1,26,147
+"RS",1,626,"Wall St./Pier 11",2206,1,22,147
+"RS",1,687,"Rockaway",2101,0,21,144
+"RS",1,690,"Rockaway",2201,0,22,144
+"RS",1,698,"Rockaway",2301,0,23,144
+"RS",1,702,"Rockaway",2402,0,24,144
+"RS",1,706,"Rockaway",2502,0,25,144
+"RS",1,719,"Rockaway",2602,0,26,144
+"RS",1,733,"Rockaway",2103,0,21,144
+"RS",1,741,"Rockaway",2203,0,22,144
+"RS",1,743,"Rockaway",2303,0,23,144
+"RS",1,749,"Rockaway",2404,0,24,144
+"RS",1,1318,"Rockaway",2604,0,26,144
+"RS",1,1578,"Rockaway",2105,0,21,144
+"RS",1,1579,"Rockaway",2305,0,23,144
+"RS",1,1580,"Rockaway",2503,0,25,144
+"RS",1,1581,"Rockaway",2406,0,24,144
+"RS",1,1582,"Rockaway",2606,0,26,144
+"RS",1,1583,"Rockaway",2205,0,22,144
+"RS",1,1584,"Rockaway",2107,0,21,144
+"RS",1,1585,"Wall St./Pier 11",2307,0,23,149
+"RS",1,1586,"Wall St./Pier 11",2505,0,25,149
+"RS",4,1587,"Ferry Point Park",2301,1,23,145
+"RS",4,1588,"Ferry Point Park",2401,1,24,145
+"RS",4,1589,"Ferry Point Park",2102,1,21,145
+"RS",4,1590,"Ferry Point Park",2202,1,22,145
+"RS",4,1591,"Ferry Point Park",2303,1,23,145
+"RS",4,1592,"Ferry Point Park",2403,1,24,145
+"RS",4,1596,"Ferry Point Park",2104,1,21,145
+"RS",4,1597,"Ferry Point Park",2204,1,22,145
+"RS",4,1598,"Ferry Point Park",2305,1,23,145
+"RS",4,1599,"Ferry Point Park",2405,1,24,145
+"RS",4,1600,"Wall St./Pier 11",2106,1,21,147
+"RS",4,1601,"Rockaway",2101,0,21,144
+"RS",4,1615,"Rockaway",2201,0,22,144
+"RS",4,1629,"Rockaway",2302,0,23,144
+"RS",4,1630,"Rockaway",2402,0,24,144
+"RS",4,1631,"Rockaway",2103,0,21,144
+"RS",4,1632,"Rockaway",2203,0,22,144
+"RS",4,1633,"Rockaway",2304,0,23,144
+"RS",4,1634,"Rockaway",2404,0,24,144
+"RS",4,1635,"Rockaway",2105,0,21,144
+"RS",4,2133,"Rockaway",2205,0,22,144
+"RS",4,2134,"Wall St./Pier 11",2306,0,23,149
+"SG",1,2135,"Wall St./Pier 11",8301,0,83,150
+"SG",1,2136,"Wall St./Pier 11",8401,0,84,138
+"SG",1,2137,"Wall St./Pier 11",8102,0,81,138
+"SG",1,2138,"Wall St./Pier 11",8202,0,82,138
+"SG",1,2139,"Wall St./Pier 11",8303,0,83,138
+"SG",1,2140,"Wall St./Pier 11",8403,0,84,138
+"SG",1,2141,"Wall St./Pier 11",8104,0,81,138
+"SG",1,2142,"Wall St./Pier 11",8204,0,82,138
+"SG",1,2143,"Wall St./Pier 11",8405,0,84,138
+"SG",1,2144,"Wall St./Pier 11",8106,0,81,138
+"SG",1,2145,"Wall St./Pier 11",8206,0,82,138
+"SG",1,2146,"Wall St./Pier 11",8407,0,84,138
+"SG",1,2147,"Wall St./Pier 11",8108,0,81,138
+"SG",1,2148,"Wall St./Pier 11",8208,0,82,138
+"SG",1,2149,"Wall St./Pier 11",8409,0,84,138
+"SG",1,2150,"Wall St./Pier 11",8110,0,81,138
+"SG",1,2151,"Wall St./Pier 11",8306,0,83,138
+"SG",1,2152,"Wall St./Pier 11",8210,0,82,138
+"SG",1,2153,"Wall St./Pier 11",8411,0,84,138
+"SG",1,2154,"Wall St./Pier 11",8112,0,81,138
+"SG",1,2155,"Wall St./Pier 11",8308,0,83,138
+"SG",1,2156,"Midtown West 39th St-Pier 79",8101,1,81,16
+"SG",1,2157,"Midtown West 39th St-Pier 79",8201,1,82,139
+"SG",1,2218,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",1,2223,"Midtown West 39th St-Pier 79",8402,1,84,139
+"SG",1,2224,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",1,2229,"Midtown West 39th St-Pier 79",8203,1,82,139
+"SG",1,2230,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",1,2235,"Midtown West 39th St-Pier 79",8404,1,84,139
+"SG",1,2236,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",1,2241,"Midtown West 39th St-Pier 79",8205,1,82,139
+"SG",1,2356,"Midtown West 39th St-Pier 79",8406,1,84,139
+"SG",1,2357,"Midtown West 39th St-Pier 79",8107,1,81,139
+"SG",1,2358,"Midtown West 39th St-Pier 79",8207,1,82,139
+"SG",1,2359,"Midtown West 39th St-Pier 79",8408,1,84,139
+"SG",1,2360,"Midtown West 39th St-Pier 79",8109,1,81,139
+"SG",1,2361,"Midtown West 39th St-Pier 79",8305,1,83,139
+"SG",1,2362,"Midtown West 39th St-Pier 79",8209,1,82,139
+"SG",1,2363,"Midtown West 39th St-Pier 79",8410,1,84,139
+"SG",1,2364,"Midtown West 39th St-Pier 79",8111,1,81,139
+"SG",1,2365,"Midtown West 39th St-Pier 79",8307,1,83,139
+"SG",1,2366,"Midtown West 39th St-Pier 79",8211,1,82,139
+"SG",1,2367,"Midtown West 39th St-Pier 79",8412,1,84,139
+"SG",4,2368,"Wall St./Pier 11",8201,0,82,138
+"SG",4,2369,"Wall St./Pier 11",8301,0,83,138
+"SG",4,2370,"Wall St./Pier 11",8102,0,81,138
+"SG",4,2371,"Wall St./Pier 11",8203,0,82,138
+"SG",4,2372,"Wall St./Pier 11",8303,0,83,138
+"SG",4,2373,"Wall St./Pier 11",8104,0,81,138
+"SG",4,2374,"Wall St./Pier 11",8205,0,82,138
+"SG",4,2375,"Wall St./Pier 11",8305,0,83,138
+"SG",4,2376,"Wall St./Pier 11",8106,0,81,138
+"SG",4,2377,"Wall St./Pier 11",8207,0,82,138
+"SG",4,2378,"Wall St./Pier 11",8307,0,83,138
+"SG",4,2379,"Wall St./Pier 11",8108,0,81,138
+"SG",4,2380,"Wall St./Pier 11",8209,0,82,138
+"SG",4,2381,"Wall St./Pier 11",8309,0,83,138
+"SG",4,2382,"Midtown West 39th St-Pier 79",8101,1,81,139
+"SG",4,2383,"Midtown West 39th St-Pier 79",8202,1,82,139
+"SG",4,2384,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",4,2415,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",4,2416,"Midtown West 39th St-Pier 79",8204,1,82,139
+"SG",4,2417,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",4,2418,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",4,2419,"Midtown West 39th St-Pier 79",8206,1,82,139
+"SG",4,2420,"Midtown West 39th St-Pier 79",8306,1,83,139
+"SG",4,2421,"Midtown West 39th St-Pier 79",8107,1,81,139
+"SG",4,2422,"Midtown West 39th St-Pier 79",8208,1,82,139
+"SG",4,2423,"Midtown West 39th St-Pier 79",8308,1,83,139
+"SG",4,2424,"Midtown West 39th St-Pier 79",8109,1,81,139
+"SG",4,2425,"Midtown West 39th St-Pier 79",8210,1,82,139
+"AS",1,2426,"East 90th St",4301,1,43,107
+"AS",1,2427,"East 90th St",4102,1,41,107
+"AS",1,2428,"East 90th St",4202,1,42,107
+"AS",1,2429,"East 90th St",4303,1,43,107
+"AS",1,2430,"East 90th St",4104,1,41,107
+"AS",1,2431,"East 90th St",4204,1,42,107
+"AS",1,2432,"East 90th St",4305,1,43,107
+"AS",1,2433,"East 90th St",4206,1,42,107
+"AS",1,2434,"East 90th St",4307,1,43,107
+"AS",1,2435,"East 90th St",4208,1,42,107
+"AS",1,2436,"East 90th St",4309,1,43,107
+"AS",1,2437,"East 90th St",4210,1,42,107
+"AS",1,2438,"East 90th St",4311,1,43,107
+"AS",1,2439,"East 90th St",4106,1,41,107
+"AS",1,2440,"East 90th St",4212,1,42,107
+"AS",1,2441,"East 90th St",4313,1,43,107
+"AS",1,2442,"East 90th St",4108,1,41,107
+"AS",1,2443,"East 90th St",4214,1,42,107
+"AS",1,2444,"East 90th St",4315,1,43,107
+"AS",1,2445,"Wall St./Pier 11",4101,0,41,108
+"AS",1,2446,"Wall St./Pier 11",4201,0,42,108
+"AS",1,2447,"Wall St./Pier 11",4302,0,43,108
+"AS",1,2448,"Wall St./Pier 11",4103,0,41,108
+"AS",1,2449,"Wall St./Pier 11",4203,0,42,108
+"AS",1,2450,"Wall St./Pier 11",4304,0,43,108
+"AS",1,2451,"Wall St./Pier 11",4105,0,41,108
+"AS",1,2452,"Wall St./Pier 11",4205,0,42,108
+"AS",1,2453,"Wall St./Pier 11",4306,0,43,108
+"AS",1,2454,"Wall St./Pier 11",4207,0,42,108
+"AS",1,2455,"Wall St./Pier 11",4308,0,43,108
+"AS",1,2456,"Wall St./Pier 11",4209,0,42,108
+"AS",1,2457,"Wall St./Pier 11",4310,0,43,108
+"AS",1,2458,"Wall St./Pier 11",4211,0,42,108
+"AS",1,2459,"Wall St./Pier 11",4312,0,43,108
+"AS",1,2460,"Wall St./Pier 11",4107,0,41,108
+"AS",1,2461,"Wall St./Pier 11",4213,0,42,108
+"AS",1,2462,"Wall St./Pier 11",4314,0,43,108
+"AS",1,2463,"Wall St./Pier 11",4109,0,41,108
+"AS",1,2464,"Wall St./Pier 11",4215,0,42,108
+"AS",4,2465,"East 90th St",4201,1,42,107
+"AS",4,2466,"East 90th St",4102,1,41,107
+"AS",4,2467,"East 90th St",4203,1,42,107
+"AS",4,2468,"East 90th St",4104,1,41,107
+"AS",4,2469,"East 90th St",4205,1,42,107
+"AS",4,2470,"East 90th St",4106,1,41,107
+"AS",4,2471,"East 90th St",4207,1,42,107
+"AS",4,2472,"East 90th St",4108,1,41,107
+"AS",4,2473,"East 90th St",4209,1,42,107
+"AS",4,2474,"East 90th St",4110,1,41,107
+"AS",4,2475,"East 90th St",4211,1,42,107
+"AS",4,2476,"East 90th St",4112,1,41,107
+"AS",4,2477,"Wall St./Pier 11",4101,0,41,108
+"AS",4,2478,"Wall St./Pier 11",4202,0,42,108
+"AS",4,2479,"Wall St./Pier 11",4103,0,41,108
+"AS",4,2480,"Wall St./Pier 11",4204,0,42,108
+"AS",4,2481,"Wall St./Pier 11",4105,0,41,108
+"AS",4,2482,"Wall St./Pier 11",4206,0,42,108
+"AS",4,2483,"Wall St./Pier 11",4107,0,41,108
+"AS",4,2484,"Wall St./Pier 11",4208,0,42,108
+"AS",4,2485,"Wall St./Pier 11",4109,0,41,108
+"AS",4,2486,"Wall St./Pier 11",4210,0,42,108
+"AS",4,2487,"Wall St./Pier 11",4111,0,41,108
+"AS",4,2488,"Wall St./Pier 11",4212,0,42,108
+"SB",1,2489,"Governors Island",3201,0,32,154
+"SB",1,2490,"Governors Island",3102,0,31,154
+"SB",1,2491,"Governors Island",3203,0,32,154
+"SB",1,2492,"Governors Island",3104,0,31,154
+"SB",1,2493,"Governors Island",3205,0,32,154
+"SB",1,2494,"Governors Island",3106,0,31,154
+"SB",1,2495,"Governors Island",3207,0,32,154
+"SB",1,2496,"Governors Island",3108,0,31,154
+"SB",1,2497,"Governors Island",3209,0,32,154
+"SB",1,2498,"Governors Island",3110,0,31,154
+"SB",1,2499,"Governors Island",3211,0,32,154
+"SB",1,2500,"Governors Island",3112,0,31,154
+"SB",1,2501,"Governors Island",3213,0,32,154
+"SB",1,2502,"Red Hook/Atlantic Basin",3114,0,31,142
+"SB",1,2503,"Red Hook/Atlantic Basin",3215,0,32,142
+"SB",1,2504,"Red Hook/Atlantic Basin",3116,0,31,142
+"SB",1,2505,"Red Hook/Atlantic Basin",3217,0,32,142
+"SB",1,2506,"Red Hook/Atlantic Basin",3118,0,31,142
+"SB",1,2507,"Red Hook/Atlantic Basin",3219,0,32,142
+"SB",1,2508,"East 34th Street",3101,1,31,143
+"SB",1,2509,"East 34th Street",3202,1,32,155
+"SB",1,2510,"East 34th Street",3103,1,31,155
+"SB",1,2511,"East 34th Street",3204,1,32,155
+"SB",1,2512,"East 34th Street",3105,1,31,155
+"SB",1,2513,"East 34th Street",3206,1,32,155
+"SB",1,2514,"East 34th Street",3107,1,31,155
+"SB",1,2515,"East 34th Street",3208,1,32,155
+"SB",1,2516,"East 34th Street",3109,1,31,155
+"SB",1,2517,"East 34th Street",3210,1,32,155
+"SB",1,2518,"East 34th Street",3111,1,31,155
+"SB",1,2519,"East 34th Street",3212,1,32,155
+"SB",1,2520,"East 34th Street",3113,1,31,155
+"SB",1,2521,"East 34th Street",3214,1,32,155
+"SB",1,2522,"East 34th Street",3115,1,31,143
+"SB",1,2523,"East 34th Street",3216,1,32,143
+"SB",1,2524,"East 34th Street",3117,1,31,143
+"SB",1,2525,"East 34th Street",3218,1,32,143
+"SB",1,2526,"East 34th Street",3119,1,31,143
+"SB",4,2527,"Governors Island",3201,0,32,154
+"SB",4,2528,"Governors Island",3102,0,31,154
+"SB",4,2529,"Governors Island",3203,0,32,154
+"SB",4,2530,"Governors Island",3104,0,31,154
+"SB",4,2531,"Governors Island",3205,0,32,154
+"SB",4,2532,"Governors Island",3106,0,31,154
+"SB",4,2533,"Governors Island",3207,0,32,154
+"SB",4,2534,"Governors Island",3108,0,31,154
+"SB",4,2535,"Governors Island",3209,0,32,154
+"SB",4,2536,"Governors Island",3110,0,31,154
+"SB",4,2537,"Red Hook/Atlantic Basin",3211,0,32,142
+"SB",4,2538,"Red Hook/Atlantic Basin",3112,0,31,142
+"SB",4,2539,"Red Hook/Atlantic Basin",3213,0,32,142
+"SB",4,2540,"Red Hook/Atlantic Basin",3114,0,31,142
+"SB",4,2541,"Red Hook/Atlantic Basin",3215,0,32,142
+"SB",4,2542,"East 34th Street",3101,1,31,155
+"SB",4,2543,"East 34th Street",3202,1,32,155
+"SB",4,2544,"East 34th Street",3103,1,31,155
+"SB",4,2545,"East 34th Street",3204,1,32,155
+"SB",4,2546,"East 34th Street",3105,1,31,155
+"SB",4,2547,"East 34th Street",3206,1,32,155
+"SB",4,2548,"East 34th Street",3107,1,31,155
+"SB",4,2549,"East 34th Street",3208,1,32,155
+"SB",4,2550,"East 34th Street",3109,1,31,155
+"SB",4,2551,"East 34th Street",3210,1,32,155
+"SB",4,2552,"East 34th Street",3111,1,31,155
+"SB",4,2553,"East 34th Street",3212,1,32,143
+"SB",4,2554,"East 34th Street",3113,1,31,143
+"SB",4,2555,"East 34th Street",3214,1,32,143
+"SB",4,2556,"East 34th Street",3115,1,31,143
+"RES",1,2557,"Rockaway",10101,0,101,44
+"RES",1,2558,"Rockaway",10201,0,102,44
+"RES",1,2560,"Rockaway",10103,0,101,44
+"RES",1,2561,"Rockaway",10203,0,102,44
+"RES",1,2562,"Rockaway",10105,0,101,44
+"RES",1,2563,"Rockaway",10205,0,102,44
+"RES",1,2564,"Rockaway",10107,0,101,44
+"RES",1,2565,"Rockaway",10109,0,101,44
+"RES",1,2566,"Rockaway",10207,0,102,44
+"RES",1,2567,"Rockaway",10111,0,101,44
+"RES",1,2568,"Rockaway",10209,0,102,44
+"RES",1,2569,"Rockaway",10113,0,101,44
+"RES",1,2570,"Rockaway",10211,0,102,44
+"RES",1,2571,"Rockaway East",10102,1,101,132
+"RES",1,2572,"Rockaway East",10202,1,102,132
+"RES",1,2573,"Rockaway East",10104,1,101,132
+"RES",1,2574,"Rockaway East",10204,1,102,132
+"RES",1,2575,"Rockaway East",10106,1,101,132
+"RES",1,2576,"Rockaway East",10206,1,102,132
+"RES",1,2577,"Rockaway East",10108,1,101,132
+"RES",1,2578,"Rockaway East",10110,1,101,132
+"RES",1,2579,"Rockaway East",10208,1,102,132
+"RES",1,2580,"Rockaway East",10112,1,101,132
+"RES",1,2581,"Rockaway East",10210,1,102,132
+"RES",1,2582,"Rockaway East",10114,1,101,132
+"RES",1,2583,"Rockaway East",10212,1,102,132
+"RWS",1,2584,"Rockaway",20101,0,201,27
+"RWS",1,2585,"Rockaway",20103,0,201,27
+"RWS",1,2586,"Rockaway",20105,0,201,27
+"RWS",1,2587,"Rockaway",20107,0,201,27
+"RWS",1,2588,"Rockaway",20109,0,201,27
+"RWS",1,2589,"Rockaway",20111,0,201,27
+"RWS",1,2590,"Rockaway",20113,0,201,27
+"RWS",1,2591,"Rockaway",20115,0,201,27
+"RWS",1,2592,"Rockaway",20117,0,201,27
+"RWS",1,2593,"Rockaway",20119,0,201,27
+"RWS",1,2594,"Rockaway",20121,0,201,27
+"RWS",1,2595,"Rockaway",20123,0,201,27
+"RWS",1,2596,"Rockaway",20125,0,201,27
+"RWS",1,2597,"Rockaway West",20102,1,201,35
+"RWS",1,2598,"Rockaway West",20104,1,201,35
+"RWS",1,2599,"Rockaway West",20106,1,201,35
+"RWS",1,2600,"Rockaway West",20108,1,201,35
+"RWS",1,2601,"Rockaway West",20110,1,201,35
+"RWS",1,2602,"Rockaway West",20112,1,201,35
+"RWS",1,2603,"Rockaway West",20114,1,201,35
+"RWS",1,2604,"Rockaway West",20116,1,201,35
+"RWS",1,2605,"Rockaway West",20118,1,201,35
+"RWS",1,2606,"Rockaway West",20120,1,201,35
+"RWS",1,2607,"Rockaway West",20122,1,201,35
+"RWS",1,2608,"Rockaway West",20124,1,201,35
+"RWS",1,2609,"Rockaway West",20126,1,201,35
+"SB",5,2633,"Red Hook/Atlantic Basin",3302,0,33,126
+"SB",5,2634,"Red Hook/Atlantic Basin",3304,0,33,126
+"SB",5,2635,"Red Hook/Atlantic Basin",3306,0,33,126
+"SB",5,2636,"Red Hook/Atlantic Basin",3308,0,33,126
+"SB",5,2637,"Red Hook/Atlantic Basin",3310,0,33,126
+"SB",5,2638,"Red Hook/Atlantic Basin",3312,0,33,126
+"SB",5,2639,"Red Hook/Atlantic Basin",3314,0,33,126
+"SB",5,2640,"Red Hook/Atlantic Basin",3316,0,33,126
+"SB",5,2641,"Red Hook/Atlantic Basin",3318,0,33,126
+"SB",5,2642,"Red Hook/Atlantic Basin",3320,0,33,126
+"SB",5,2643,"Red Hook/Atlantic Basin",3322,0,33,126
+"SB",5,2644,"Wall St./Pier 11 Limited",3301,1,33,125
+"SB",5,2645,"Wall St./Pier 11 Limited",3303,1,33,125
+"SB",5,2646,"Wall St./Pier 11 Limited",3305,1,33,125
+"SB",5,2647,"Wall St./Pier 11 Limited",3307,1,33,125
+"SB",5,2648,"Wall St./Pier 11 Limited",3309,1,33,125
+"SB",5,2649,"Wall St./Pier 11 Limited",3311,1,33,125
+"SB",5,2651,"Wall St./Pier 11 Limited",3313,1,33,125
+"SB",5,2653,"Wall St./Pier 11 Limited",3315,1,33,125
+"SB",5,2654,"Wall St./Pier 11 Limited",3317,1,33,125
+"SB",5,2655,"Wall St./Pier 11 Limited",3319,1,33,125
+"SB",5,2657,"Wall St./Pier 11 Limited",3321,1,33,125
+"SB",5,2659,"Wall St./Pier 11 Limited",3323,1,33,125
+"ER",6,2660,"East 34th Street",1201,1,12,9
+"ER",6,2661,"East 34th Street",1102,1,11,9
+"ER",6,2662,"East 34th Street",1203,1,12,9
+"ER",6,2663,"East 34th Street",1104,1,11,9
+"ER",6,2664,"East 34th Street",1205,1,12,9
+"ER",6,2665,"East 34th Street",1106,1,11,9
+"ER",6,2666,"East 34th Street",1207,1,12,9
+"ER",6,2667,"East 34th Street",1108,1,11,9
+"ER",6,2668,"Wall St./Pier 11",1101,0,11,12
+"ER",6,2669,"Wall St./Pier 11",1202,0,12,12
+"ER",6,2670,"Wall St./Pier 11",1103,0,11,12
+"ER",6,2671,"Wall St./Pier 11",1204,0,12,12
+"ER",6,2672,"Wall St./Pier 11",1105,0,11,12
+"ER",6,2673,"Wall St./Pier 11",1206,0,12,12
+"ER",6,2674,"Wall St./Pier 11",1107,0,11,12
+"ER",6,2675,"Wall St./Pier 11",1208,0,12,12
+"RS",6,2676,"Ferry Point Park",2301,1,23,148
+"RS",6,2677,"Ferry Point Park",2401,1,24,148
+"RS",6,2678,"Ferry Point Park",2102,1,21,145
+"RS",6,2679,"Ferry Point Park",2202,1,22,145
+"RS",6,2680,"Ferry Point Park",2303,1,23,145
+"RS",6,2681,"Ferry Point Park",2403,1,24,145
+"RS",6,2682,"Ferry Point Park",2104,1,21,145
+"RS",6,2683,"Ferry Point Park",2204,1,22,145
+"RS",6,2684,"Wall St./Pier 11",2305,1,23,147
+"RS",6,2686,"Rockaway",2101,0,21,146
+"RS",6,2688,"Rockaway",2201,0,22,146
+"RS",6,2689,"Rockaway",2302,0,23,144
+"RS",6,2690,"Rockaway",2402,0,24,144
+"RS",6,2691,"Rockaway",2103,0,21,144
+"RS",6,2692,"Rockaway",2203,0,22,144
+"RS",6,2693,"Rockaway",2304,0,23,144
+"RS",6,2694,"Rockaway",2404,0,24,144
+"RS",6,2695,"Wall St./Pier 11",2105,0,21,149
+"SG",6,2696,"Wall St./Pier 11",8201,0,82,138
+"SG",6,2697,"Wall St./Pier 11",8301,0,83,138
+"SG",6,2698,"Wall St./Pier 11",8102,0,81,138
+"SG",6,2699,"Wall St./Pier 11",8203,0,82,138
+"SG",6,2700,"Wall St./Pier 11",8303,0,83,138
+"SG",6,2701,"Wall St./Pier 11",8104,0,81,138
+"SG",6,2702,"Wall St./Pier 11",8205,0,82,138
+"SG",6,2703,"Wall St./Pier 11",8305,0,83,138
+"SG",6,2704,"Wall St./Pier 11",8106,0,81,138
+"SG",6,2705,"Wall St./Pier 11",8207,0,82,138
+"SG",6,2706,"Midtown West 39th St-Pier 79",8101,1,81,139
+"SG",6,2707,"Midtown West 39th St-Pier 79",8202,1,82,139
+"SG",6,2708,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",6,2709,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",6,2710,"Midtown West 39th St-Pier 79",8204,1,82,139
+"SG",6,2711,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",6,2712,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",6,2713,"Midtown West 39th St-Pier 79",8206,1,82,139
+"SG",6,2714,"Midtown West 39th St-Pier 79",8306,1,83,139
+"SG",6,2715,"Midtown West 39th St-Pier 79",8107,1,81,139
+"AS",6,2716,"East 90th St",4101,1,41,107
+"AS",6,2717,"East 90th St",4201,1,42,107
+"AS",6,2718,"East 90th St",4103,1,41,107
+"AS",6,2719,"East 90th St",4203,1,42,107
+"AS",6,2720,"East 90th St",4105,1,41,107
+"AS",6,2721,"East 90th St",4205,1,42,107
+"AS",6,2722,"East 90th St",4107,1,41,107
+"AS",6,2723,"East 90th St",4207,1,42,107
+"AS",6,2724,"Wall St./Pier 11",4102,0,41,108
+"AS",6,2725,"Wall St./Pier 11",4202,0,42,108
+"AS",6,2726,"Wall St./Pier 11",4104,0,41,108
+"AS",6,2727,"Wall St./Pier 11",4204,0,42,108
+"AS",6,2728,"Wall St./Pier 11",4106,0,41,108
+"AS",6,2729,"Wall St./Pier 11",4206,0,42,108
+"AS",6,2730,"Wall St./Pier 11",4108,0,41,108
+"SB",6,2731,"Governors Island",3101,0,31,154
+"SB",6,2732,"Governors Island",3201,0,32,154
+"SB",6,2733,"Governors Island",3103,0,31,154
+"SB",6,2734,"Governors Island",3203,0,32,154
+"SB",6,2735,"Governors Island",3105,0,31,154
+"SB",6,2736,"Governors Island",3205,0,32,154
+"SB",6,2737,"Governors Island",3107,0,31,154
+"SB",6,2738,"Governors Island",3207,0,32,154
+"SB",6,2739,"Governors Island",3109,0,31,154
+"SB",6,2740,"Governors Island",3209,0,32,154
+"SB",6,2741,"Red Hook/Atlantic Basin",3111,0,31,142
+"SB",6,2742,"East 34th Street",3102,1,31,155
+"SB",6,2743,"East 34th Street",3202,1,32,155
+"SB",6,2744,"East 34th Street",3104,1,31,155
+"SB",6,2745,"East 34th Street",3204,1,32,155
+"SB",6,2746,"East 34th Street",3106,1,31,155
+"SB",6,2747,"East 34th Street",3206,1,32,155
+"SB",6,2748,"East 34th Street",3108,1,31,155
+"SB",6,2749,"East 34th Street",3208,1,32,155
+"SB",6,2750,"East 34th Street",3110,1,31,155
+"SB",6,2751,"East 34th Street",3210,1,32,155
+"ER",2,2752,"East 34th Street",1101,1,11,141
+"ER",2,2753,"East 34th Street",1301,1,13,141
+"ER",2,2754,"East 34th Street (E R A)",1501,1,15,133
+"ER",2,2755,"East 34th Street (E R B)",1601,1,16,134
+"ER",2,2756,"East 34th Street (E R A)",1103,1,11,133
+"ER",2,2757,"East 34th Street (E R B)",1202,1,12,134
+"ER",2,2758,"East 34th Street (E R A)",1303,1,13,133
+"ER",2,2759,"East 34th Street (E R B)",1402,1,14,134
+"ER",2,2760,"East 34th Street (E R A)",1503,1,15,133
+"ER",2,2761,"East 34th Street (E R B)",1603,1,16,134
+"ER",2,2762,"East 34th Street (E R A)",1105,1,11,133
+"ER",2,2763,"East 34th Street (E R B)",1204,1,12,134
+"ER",2,2764,"East 34th Street (E R A)",1305,1,13,133
+"ER",2,2765,"East 34th Street (E R B)",1404,1,14,134
+"ER",2,2766,"East 34th Street (E R A)",1505,1,15,133
+"ER",2,2767,"East 34th Street (E R B)",1605,1,16,134
+"ER",2,2768,"East 34th Street (E R A)",1107,1,11,133
+"ER",2,2769,"East 34th Street (E R B)",1206,1,12,134
+"ER",2,2770,"East 34th Street (E R A)",1307,1,13,133
+"ER",2,2771,"East 34th Street (E R B)",1406,1,14,134
+"ER",2,2772,"East 34th Street",1607,1,16,9
+"ER",2,2773,"East 34th Street",1208,1,12,9
+"ER",2,2774,"East 34th Street",1309,1,13,9
+"ER",2,2775,"East 34th Street",1609,1,16,9
+"ER",2,2776,"East 34th Street",1210,1,12,9
+"ER",2,2777,"East 34th Street",1311,1,13,9
+"ER",2,2778,"East 34th Street",1611,1,16,9
+"ER",2,2779,"East 34th Street",1212,1,12,9
+"ER",2,2780,"East 34th Street",1313,1,13,9
+"ER",2,2781,"East 34th Street (E R B)",1109,1,11,134
+"ER",2,2782,"East 34th Street (E R A)",1613,1,16,133
+"ER",2,2783,"East 34th Street (E R B)",1407,1,14,134
+"ER",2,2784,"East 34th Street (E R A)",1507,1,15,133
+"ER",2,2785,"East 34th Street (E R B)",1214,1,12,134
+"ER",2,2786,"East 34th Street (E R A)",1315,1,13,133
+"ER",2,2787,"East 34th Street (E R B)",1111,1,11,134
+"ER",2,2788,"East 34th Street (E R A)",1615,1,16,133
+"ER",2,2789,"East 34th Street (E R B)",1409,1,14,134
+"ER",2,2790,"East 34th Street (E R A)",1509,1,15,133
+"ER",2,2791,"East 34th Street (E R B)",1216,1,12,134
+"ER",2,2792,"East 34th Street (E R A)",1317,1,13,133
+"ER",2,2793,"East 34th Street (E R B)",1113,1,11,134
+"ER",2,2794,"East 34th Street (E R A)",1617,1,16,133
+"ER",2,2795,"East 34th Street (E R B)",1411,1,14,134
+"ER",2,2796,"East 34th Street (E R A)",1511,1,15,133
+"ER",2,2797,"East 34th Street (E R B)",1218,1,12,134
+"ER",2,2798,"East 34th Street (E R A)",1319,1,13,133
+"ER",2,2799,"East 34th Street (E R B)",1115,1,11,134
+"ER",2,2800,"East 34th Street",1619,1,16,9
+"ER",2,2801,"East 34th Street",1220,1,12,9
+"ER",2,2802,"East 34th Street",1321,1,13,9
+"ER",2,2803,"Wall St./Pier 11 (E R A)",1102,0,11,69
+"ER",2,2804,"Wall St/Pier 11 (E R B)",1201,0,12,135
+"ER",2,2805,"Wall St./Pier 11 (E R A)",1302,0,13,69
+"ER",2,2806,"Wall St/Pier 11 (E R B)",1401,0,14,135
+"ER",2,2807,"Wall St./Pier 11 (E R A)",1502,0,15,69
+"ER",2,2808,"Wall St/Pier 11 (E R B)",1602,0,16,135
+"ER",2,2809,"Wall St./Pier 11 (E R A)",1104,0,11,69
+"ER",2,2810,"Wall St/Pier 11 (E R B)",1203,0,12,135
+"ER",2,2811,"Wall St./Pier 11 (E R A)",1304,0,13,69
+"ER",2,2812,"Wall St/Pier 11 (E R B)",1403,0,14,135
+"ER",2,2813,"Wall St./Pier 11 (E R A)",1504,0,15,69
+"ER",2,2814,"Wall St/Pier 11 (E R B)",1604,0,16,135
+"ER",2,2815,"Wall St./Pier 11 (E R A)",1106,0,11,69
+"ER",2,2816,"Wall St/Pier 11 (E R B)",1205,0,12,135
+"ER",2,2817,"Wall St./Pier 11 (E R A)",1306,0,13,69
+"ER",2,2818,"Wall St/Pier 11 (E R B)",1405,0,14,135
+"ER",2,2819,"Wall St./Pier 11 (E R A)",1506,0,15,69
+"ER",2,2820,"Wall St/Pier 11 (E R B)",1606,0,16,135
+"ER",2,2821,"Wall St./Pier 11 (E R A)",1108,0,11,69
+"ER",2,2822,"Wall St/Pier 11 (E R B)",1207,0,12,135
+"ER",2,2823,"Wall St./Pier 11",1308,0,13,12
+"ER",2,2824,"Wall St./Pier 11",1608,0,16,12
+"ER",2,2825,"Wall St./Pier 11",1209,0,12,12
+"ER",2,2826,"Wall St./Pier 11",1310,0,13,12
+"ER",2,2827,"Wall St./Pier 11",1610,0,16,12
+"ER",2,2828,"Wall St./Pier 11",1211,0,12,12
+"ER",2,2829,"Wall St./Pier 11",1312,0,13,12
+"ER",2,2830,"Wall St./Pier 11",1612,0,16,12
+"ER",2,2831,"Wall St./Pier 11",1213,0,12,12
+"ER",2,2832,"Wall St./Pier 11 (E R A)",1314,0,13,69
+"ER",2,2833,"Wall St/Pier 11 (E R B)",1110,0,11,135
+"ER",2,2834,"Wall St./Pier 11 (E R A)",1614,0,16,69
+"ER",2,2835,"Wall St/Pier 11 (E R B)",1408,0,14,135
+"ER",2,2836,"Wall St./Pier 11 (E R A)",1508,0,15,69
+"ER",2,2837,"Wall St/Pier 11 (E R B)",1215,0,12,135
+"ER",2,2838,"Wall St./Pier 11 (E R A)",1316,0,13,69
+"ER",2,2839,"Wall St/Pier 11 (E R B)",1112,0,11,135
+"ER",2,2840,"Wall St./Pier 11 (E R A)",1616,0,16,69
+"ER",2,2841,"Wall St/Pier 11 (E R B)",1410,0,14,135
+"ER",2,2842,"Wall St./Pier 11 (E R A)",1510,0,15,69
+"ER",2,2843,"Wall St/Pier 11 (E R B)",1217,0,12,135
+"ER",2,2844,"Wall St./Pier 11 (E R A)",1318,0,13,69
+"ER",2,2845,"Wall St/Pier 11 (E R B)",1114,0,11,135
+"ER",2,2846,"Wall St./Pier 11 (E R A)",1618,0,16,69
+"ER",2,2847,"Wall St/Pier 11 (E R B)",1412,0,14,135
+"ER",2,2848,"Wall St./Pier 11 (E R A)",1512,0,15,69
+"ER",2,2849,"Wall St/Pier 11 (E R B)",1219,0,12,135
+"ER",2,2850,"Wall St./Pier 11",1320,0,13,12
+"ER",2,2851,"Wall St./Pier 11",1620,0,16,12
+"ER",7,2852,"East 34th Street",1201,1,12,9
+"ER",7,2853,"East 34th Street",1102,1,11,9
+"ER",7,2854,"East 34th Street",1203,1,12,9
+"ER",7,2855,"East 34th Street",1104,1,11,9
+"ER",7,2856,"East 34th Street",1205,1,12,9
+"ER",7,2857,"East 34th Street",1106,1,11,9
+"ER",7,2858,"East 34th Street",1207,1,12,9
+"ER",7,2859,"East 34th Street",1108,1,11,9
+"ER",7,2860,"East 34th Street",1209,1,12,9
+"ER",7,2861,"East 34th Street",1110,1,11,9
+"ER",7,2862,"East 34th Street",1211,1,12,9
+"ER",7,2863,"East 34th Street",1112,1,11,9
+"ER",7,2864,"Wall St./Pier 11",1101,0,11,12
+"ER",7,2865,"Wall St./Pier 11",1202,0,12,12
+"ER",7,2866,"Wall St./Pier 11",1103,0,11,12
+"ER",7,2867,"Wall St./Pier 11",1204,0,12,12
+"ER",7,2868,"Wall St./Pier 11",1105,0,11,12
+"ER",7,2869,"Wall St./Pier 11",1206,0,12,12
+"ER",7,2870,"Wall St./Pier 11",1107,0,11,12
+"ER",7,2871,"Wall St./Pier 11",1208,0,12,12
+"ER",7,2872,"Wall St./Pier 11",1109,0,11,12
+"ER",7,2873,"Wall St./Pier 11",1210,0,12,12
+"ER",7,2874,"Wall St./Pier 11",1111,0,11,12
+"ER",7,2875,"Wall St./Pier 11",1212,0,12,12
+"RS",2,2876,"Ferry Point Park",2401,1,24,145
+"RS",2,2877,"Ferry Point Park",2501,1,25,145
+"RS",2,2878,"Ferry Point Park",2601,1,26,145
+"RS",2,2879,"Ferry Point Park",2102,1,21,145
+"RS",2,2880,"Ferry Point Park",2202,1,22,145
+"RS",2,2881,"Ferry Point Park",2302,1,23,145
+"RS",2,2882,"Ferry Point Park",2403,1,24,145
+"RS",2,2883,"Ferry Point Park",2603,1,26,145
+"RS",2,2884,"Ferry Point Park",2104,1,21,145
+"RS",2,2885,"Ferry Point Park",2304,1,23,145
+"RS",2,2886,"Ferry Point Park",2405,1,24,145
+"RS",2,2887,"Ferry Point Park",2605,1,26,145
+"RS",2,2888,"Ferry Point Park",2204,1,22,145
+"RS",2,2889,"Ferry Point Park",2106,1,21,145
+"RS",2,2890,"Ferry Point Park",2306,1,23,145
+"RS",2,2891,"Ferry Point Park",2504,1,25,145
+"RS",2,2892,"Ferry Point Park",2407,1,24,145
+"RS",2,2893,"Wall St./Pier 11",2607,1,26,147
+"RS",2,2894,"Wall St./Pier 11",2206,1,22,147
+"RS",2,2895,"Rockaway",2101,0,21,144
+"RS",2,2896,"Rockaway",2201,0,22,144
+"RS",2,2897,"Rockaway",2301,0,23,144
+"RS",2,2898,"Rockaway",2402,0,24,144
+"RS",2,2899,"Rockaway",2502,0,25,144
+"RS",2,2900,"Rockaway",2602,0,26,144
+"RS",2,2901,"Rockaway",2103,0,21,144
+"RS",2,2902,"Rockaway",2203,0,22,144
+"RS",2,2903,"Rockaway",2303,0,23,144
+"RS",2,2904,"Rockaway",2404,0,24,144
+"RS",2,2905,"Rockaway",2604,0,26,144
+"RS",2,2906,"Rockaway",2105,0,21,144
+"RS",2,2907,"Rockaway",2305,0,23,144
+"RS",2,2910,"Rockaway",2503,0,25,144
+"RS",2,2911,"Rockaway",2406,0,24,144
+"RS",2,2912,"Rockaway",2606,0,26,144
+"RS",2,2913,"Rockaway",2205,0,22,144
+"RS",2,2914,"Rockaway",2107,0,21,144
+"RS",2,2915,"Wall St./Pier 11",2307,0,23,149
+"RS",2,2916,"Wall St./Pier 11",2505,0,25,149
+"RS",7,2917,"Ferry Point Park",2301,1,23,145
+"RS",7,2918,"Ferry Point Park",2401,1,24,145
+"RS",7,2919,"Ferry Point Park",2102,1,21,145
+"RS",7,2920,"Ferry Point Park",2202,1,22,145
+"RS",7,2921,"Ferry Point Park",2303,1,23,145
+"RS",7,2922,"Ferry Point Park",2403,1,24,145
+"RS",7,2923,"Ferry Point Park",2104,1,21,145
+"RS",7,2924,"Ferry Point Park",2204,1,22,145
+"RS",7,2925,"Ferry Point Park",2305,1,23,145
+"RS",7,2926,"Ferry Point Park",2405,1,24,145
+"ER",8,3017,"East 34th Street",1201,1,12,9
+"ER",8,3018,"East 34th Street",1102,1,11,9
+"ER",8,3019,"East 34th Street",1203,1,12,9
+"ER",8,3020,"East 34th Street",1104,1,11,9
+"ER",8,3021,"East 34th Street",1205,1,12,9
+"ER",8,3022,"East 34th Street",1106,1,11,9
+"ER",8,3023,"East 34th Street",1207,1,12,9
+"ER",8,3024,"East 34th Street",1108,1,11,9
+"ER",8,3025,"Wall St./Pier 11",1101,0,11,12
+"ER",8,3026,"Wall St./Pier 11",1202,0,12,12
+"ER",8,3027,"Wall St./Pier 11",1103,0,11,12
+"ER",8,3028,"Wall St./Pier 11",1204,0,12,12
+"ER",8,3029,"Wall St./Pier 11",1105,0,11,12
+"ER",8,3030,"Wall St./Pier 11",1206,0,12,12
+"ER",8,3031,"Wall St./Pier 11",1107,0,11,12
+"ER",8,3032,"Wall St./Pier 11",1208,0,12,12
+"RS",8,3033,"Ferry Point Park",2301,1,23,148
+"RS",8,3034,"Ferry Point Park",2401,1,24,148
+"RS",8,3035,"Ferry Point Park",2102,1,21,145
+"RS",8,3036,"Ferry Point Park",2202,1,22,145
+"RS",8,3037,"Ferry Point Park",2303,1,23,145
+"RS",8,3038,"Ferry Point Park",2403,1,24,145
+"RS",8,3039,"Ferry Point Park",2104,1,21,145
+"RS",8,3040,"Ferry Point Park",2204,1,22,145
+"RS",8,3041,"Wall St./Pier 11",2305,1,23,147
+"RS",8,3042,"Rockaway",2101,0,21,146
+"RS",8,3043,"Rockaway",2201,0,22,146
+"RS",8,3044,"Rockaway",2302,0,23,144
+"RS",8,3045,"Rockaway",2402,0,24,144
+"RS",8,3046,"Rockaway",2103,0,21,144
+"RS",8,3047,"Rockaway",2203,0,22,144
+"RS",8,3048,"Rockaway",2304,0,23,144
+"RS",8,3049,"Rockaway",2404,0,24,144
+"RS",8,3050,"Wall St./Pier 11",2105,0,21,149
+"SG",8,3051,"Wall St./Pier 11",8201,0,82,138
+"SG",8,3052,"Wall St./Pier 11",8301,0,83,138
+"SG",8,3053,"Wall St./Pier 11",8102,0,81,138
+"SG",8,3054,"Wall St./Pier 11",8203,0,82,138
+"SG",8,3055,"Wall St./Pier 11",8303,0,83,138
+"SG",8,3056,"Wall St./Pier 11",8104,0,81,138
+"SG",8,3057,"Wall St./Pier 11",8205,0,82,138
+"SG",8,3058,"Wall St./Pier 11",8305,0,83,138
+"SG",8,3059,"Wall St./Pier 11",8106,0,81,138
+"SG",8,3060,"Wall St./Pier 11",8207,0,82,138
+"SG",8,3061,"Midtown West 39th St-Pier 79",8101,1,81,139
+"SG",8,3062,"Midtown West 39th St-Pier 79",8202,1,82,139
+"SG",8,3063,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",8,3064,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",8,3065,"Midtown West 39th St-Pier 79",8204,1,82,139
+"SG",8,3066,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",8,3067,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",8,3068,"Midtown West 39th St-Pier 79",8206,1,82,139
+"SG",8,3069,"Midtown West 39th St-Pier 79",8306,1,83,139
+"SG",8,3070,"Midtown West 39th St-Pier 79",8107,1,81,139
+"AS",8,3071,"East 90th St",4101,1,41,107
+"AS",8,3072,"East 90th St",4201,1,42,107
+"AS",8,3073,"East 90th St",4103,1,41,107
+"AS",8,3074,"East 90th St",4203,1,42,107
+"AS",8,3075,"East 90th St",4105,1,41,107
+"AS",8,3076,"East 90th St",4205,1,42,107
+"AS",8,3077,"East 90th St",4107,1,41,107
+"AS",8,3078,"East 90th St",4207,1,42,107
+"AS",8,3079,"Wall St./Pier 11",4102,0,41,108
+"AS",8,3080,"Wall St./Pier 11",4202,0,42,108
+"AS",8,3081,"Wall St./Pier 11",4104,0,41,108
+"AS",8,3082,"Wall St./Pier 11",4204,0,42,108
+"AS",8,3083,"Wall St./Pier 11",4106,0,41,108
+"AS",8,3084,"Wall St./Pier 11",4206,0,42,108
+"AS",8,3085,"Wall St./Pier 11",4108,0,41,108
+"SB",8,3086,"Governors Island",3101,0,31,154
+"SB",8,3087,"Governors Island",3201,0,32,154
+"SB",8,3088,"Governors Island",3103,0,31,154
+"SB",8,3089,"Governors Island",3203,0,32,154
+"SB",8,3090,"Governors Island",3105,0,31,154
+"SB",8,3091,"Governors Island",3205,0,32,154
+"SB",8,3092,"Governors Island",3107,0,31,154
+"SB",8,3093,"Governors Island",3207,0,32,154
+"SB",8,3094,"Governors Island",3109,0,31,154
+"SB",8,3095,"Governors Island",3209,0,32,154
+"SB",8,3096,"Red Hook/Atlantic Basin",3111,0,31,142
+"SB",8,3097,"East 34th Street",3102,1,31,155
+"SB",8,3098,"East 34th Street",3202,1,32,155
+"SB",8,3099,"East 34th Street",3104,1,31,155
+"SB",8,3100,"East 34th Street",3204,1,32,155
+"SB",8,3101,"East 34th Street",3106,1,31,155
+"SB",8,3102,"East 34th Street",3206,1,32,155
+"SB",8,3103,"East 34th Street",3108,1,31,155
+"SB",8,3104,"East 34th Street",3208,1,32,155
+"SB",8,3105,"East 34th Street",3110,1,31,155
+"SB",8,3106,"East 34th Street",3210,1,32,155
+"ER",3,3107,"East 34th Street",1101,1,11,141
+"ER",3,3108,"East 34th Street",1301,1,13,141
+"ER",3,3109,"East 34th Street (E R A)",1501,1,15,133
+"ER",3,3110,"East 34th Street (E R B)",1601,1,16,134
+"ER",3,3111,"East 34th Street (E R A)",1103,1,11,133
+"ER",3,3112,"East 34th Street (E R B)",1202,1,12,134
+"ER",3,3113,"East 34th Street (E R A)",1303,1,13,133
+"ER",3,3114,"East 34th Street (E R B)",1402,1,14,134
+"ER",3,3115,"East 34th Street (E R A)",1503,1,15,133
+"ER",3,3116,"East 34th Street (E R B)",1603,1,16,134
+"ER",3,3117,"East 34th Street (E R A)",1105,1,11,133
+"ER",3,3118,"East 34th Street (E R B)",1204,1,12,134
+"ER",3,3119,"East 34th Street (E R A)",1305,1,13,133
+"ER",3,3120,"East 34th Street (E R B)",1404,1,14,134
+"ER",3,3121,"East 34th Street (E R A)",1505,1,15,133
+"ER",3,3122,"East 34th Street (E R B)",1605,1,16,134
+"ER",3,3123,"East 34th Street (E R A)",1107,1,11,133
+"ER",3,3124,"East 34th Street (E R B)",1206,1,12,134
+"ER",3,3125,"East 34th Street (E R A)",1307,1,13,133
+"ER",3,3126,"East 34th Street (E R B)",1406,1,14,134
+"ER",3,3127,"East 34th Street",1607,1,16,9
+"ER",3,3128,"East 34th Street",1208,1,12,9
+"ER",3,3129,"East 34th Street",1309,1,13,9
+"ER",3,3130,"East 34th Street",1609,1,16,9
+"ER",3,3131,"East 34th Street",1210,1,12,9
+"ER",3,3132,"East 34th Street",1311,1,13,9
+"ER",3,3133,"East 34th Street",1611,1,16,9
+"ER",3,3134,"East 34th Street",1212,1,12,9
+"ER",3,3135,"East 34th Street",1313,1,13,9
+"ER",3,3136,"East 34th Street (E R B)",1109,1,11,134
+"ER",3,3137,"East 34th Street (E R A)",1613,1,16,133
+"ER",3,3138,"East 34th Street (E R B)",1407,1,14,134
+"ER",3,3139,"East 34th Street (E R A)",1507,1,15,133
+"ER",3,3140,"East 34th Street (E R B)",1214,1,12,134
+"ER",3,3141,"East 34th Street (E R A)",1315,1,13,133
+"ER",3,3142,"East 34th Street (E R B)",1111,1,11,134
+"ER",3,3143,"East 34th Street (E R A)",1615,1,16,133
+"ER",3,3144,"East 34th Street (E R B)",1409,1,14,134
+"ER",3,3145,"East 34th Street (E R A)",1509,1,15,133
+"ER",3,3146,"East 34th Street (E R B)",1216,1,12,134
+"ER",3,3147,"East 34th Street (E R A)",1317,1,13,133
+"ER",3,3148,"East 34th Street (E R B)",1113,1,11,134
+"ER",3,3149,"East 34th Street (E R A)",1617,1,16,133
+"ER",3,3150,"East 34th Street (E R B)",1411,1,14,134
+"ER",3,3151,"East 34th Street (E R A)",1511,1,15,133
+"ER",3,3152,"East 34th Street (E R B)",1218,1,12,134
+"ER",3,3153,"East 34th Street (E R A)",1319,1,13,133
+"ER",3,3154,"East 34th Street (E R B)",1115,1,11,134
+"ER",3,3155,"East 34th Street",1619,1,16,9
+"ER",3,3156,"East 34th Street",1220,1,12,9
+"ER",3,3157,"East 34th Street",1321,1,13,9
+"ER",3,3158,"Wall St./Pier 11 (E R A)",1102,0,11,69
+"ER",3,3159,"Wall St/Pier 11 (E R B)",1201,0,12,135
+"ER",3,3160,"Wall St./Pier 11 (E R A)",1302,0,13,69
+"ER",3,3161,"Wall St/Pier 11 (E R B)",1401,0,14,135
+"ER",3,3162,"Wall St./Pier 11 (E R A)",1502,0,15,69
+"ER",3,3163,"Wall St/Pier 11 (E R B)",1602,0,16,135
+"ER",3,3164,"Wall St./Pier 11 (E R A)",1104,0,11,69
+"ER",3,3165,"Wall St/Pier 11 (E R B)",1203,0,12,135
+"ER",3,3166,"Wall St./Pier 11 (E R A)",1304,0,13,69
+"ER",3,3167,"Wall St/Pier 11 (E R B)",1403,0,14,135
+"ER",3,3168,"Wall St./Pier 11 (E R A)",1504,0,15,69
+"ER",3,3169,"Wall St/Pier 11 (E R B)",1604,0,16,135
+"ER",3,3170,"Wall St./Pier 11 (E R A)",1106,0,11,69
+"ER",3,3171,"Wall St/Pier 11 (E R B)",1205,0,12,135
+"ER",3,3172,"Wall St./Pier 11 (E R A)",1306,0,13,69
+"ER",3,3173,"Wall St/Pier 11 (E R B)",1405,0,14,135
+"ER",3,3174,"Wall St./Pier 11 (E R A)",1506,0,15,69
+"ER",3,3175,"Wall St/Pier 11 (E R B)",1606,0,16,135
+"ER",3,3176,"Wall St./Pier 11 (E R A)",1108,0,11,69
+"ER",3,3177,"Wall St/Pier 11 (E R B)",1207,0,12,135
+"ER",3,3178,"Wall St./Pier 11",1308,0,13,12
+"ER",3,3179,"Wall St./Pier 11",1608,0,16,12
+"ER",3,3180,"Wall St./Pier 11",1209,0,12,12
+"ER",3,3181,"Wall St./Pier 11",1310,0,13,12
+"ER",3,3182,"Wall St./Pier 11",1610,0,16,12
+"ER",3,3183,"Wall St./Pier 11",1211,0,12,12
+"ER",3,3184,"Wall St./Pier 11",1312,0,13,12
+"ER",3,3185,"Wall St./Pier 11",1612,0,16,12
+"ER",3,3186,"Wall St./Pier 11",1213,0,12,12
+"ER",3,3187,"Wall St./Pier 11 (E R A)",1314,0,13,69
+"ER",3,3188,"Wall St/Pier 11 (E R B)",1110,0,11,135
+"ER",3,3189,"Wall St./Pier 11 (E R A)",1614,0,16,69
+"RS",7,3190,"Wall St./Pier 11",2106,1,21,147
+"RS",7,3191,"Rockaway",2101,0,21,144
+"RS",7,3192,"Rockaway",2201,0,22,144
+"RS",7,3193,"Rockaway",2302,0,23,144
+"RS",7,3194,"Rockaway",2402,0,24,144
+"RS",7,3195,"Rockaway",2103,0,21,144
+"RS",7,3196,"Rockaway",2203,0,22,144
+"RS",7,3197,"Rockaway",2304,0,23,144
+"RS",7,3198,"Rockaway",2404,0,24,144
+"RS",7,3199,"Rockaway",2105,0,21,144
+"RS",7,3200,"Rockaway",2205,0,22,144
+"RS",7,3201,"Wall St./Pier 11",2306,0,23,149
+"SG",2,3202,"Wall St./Pier 11",8301,0,83,150
+"SG",2,3203,"Wall St./Pier 11",8401,0,84,138
+"SG",2,3204,"Wall St./Pier 11",8102,0,81,138
+"SG",2,3205,"Wall St./Pier 11",8202,0,82,138
+"SG",2,3206,"Wall St./Pier 11",8303,0,83,138
+"SG",2,3207,"Wall St./Pier 11",8403,0,84,138
+"SG",2,3208,"Wall St./Pier 11",8104,0,81,138
+"SG",2,3209,"Wall St./Pier 11",8204,0,82,138
+"SG",2,3210,"Wall St./Pier 11",8405,0,84,138
+"SG",2,3211,"Wall St./Pier 11",8106,0,81,138
+"SG",2,3212,"Wall St./Pier 11",8206,0,82,138
+"SG",2,3213,"Wall St./Pier 11",8407,0,84,138
+"SG",2,3214,"Wall St./Pier 11",8108,0,81,138
+"SG",2,3215,"Wall St./Pier 11",8208,0,82,138
+"SG",2,3216,"Wall St./Pier 11",8409,0,84,138
+"SG",2,3217,"Wall St./Pier 11",8110,0,81,138
+"SG",2,3218,"Wall St./Pier 11",8306,0,83,138
+"SG",2,3219,"Wall St./Pier 11",8210,0,82,138
+"SG",2,3220,"Wall St./Pier 11",8411,0,84,138
+"SG",2,3221,"Wall St./Pier 11",8112,0,81,138
+"SG",2,3222,"Wall St./Pier 11",8308,0,83,138
+"SG",2,3223,"Midtown West 39th St-Pier 79",8101,1,81,16
+"SG",2,3224,"Midtown West 39th St-Pier 79",8201,1,82,139
+"SG",2,3225,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",2,3226,"Midtown West 39th St-Pier 79",8402,1,84,139
+"SG",2,3227,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",2,3228,"Midtown West 39th St-Pier 79",8203,1,82,139
+"SG",2,3229,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",2,3230,"Midtown West 39th St-Pier 79",8404,1,84,139
+"SG",2,3231,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",2,3232,"Midtown West 39th St-Pier 79",8205,1,82,139
+"SG",2,3233,"Midtown West 39th St-Pier 79",8406,1,84,139
+"SG",2,3234,"Midtown West 39th St-Pier 79",8107,1,81,139
+"SG",2,3235,"Midtown West 39th St-Pier 79",8207,1,82,139
+"SG",2,3236,"Midtown West 39th St-Pier 79",8408,1,84,139
+"SG",2,3237,"Midtown West 39th St-Pier 79",8109,1,81,139
+"SG",2,3238,"Midtown West 39th St-Pier 79",8305,1,83,139
+"SG",2,3239,"Midtown West 39th St-Pier 79",8209,1,82,139
+"SG",2,3240,"Midtown West 39th St-Pier 79",8410,1,84,139
+"SG",2,3241,"Midtown West 39th St-Pier 79",8111,1,81,139
+"SG",2,3242,"Midtown West 39th St-Pier 79",8307,1,83,139
+"SG",2,3243,"Midtown West 39th St-Pier 79",8211,1,82,139
+"SG",2,3244,"Midtown West 39th St-Pier 79",8412,1,84,139
+"SG",7,3245,"Wall St./Pier 11",8201,0,82,138
+"SG",7,3246,"Wall St./Pier 11",8301,0,83,138
+"SG",7,3247,"Wall St./Pier 11",8102,0,81,138
+"SG",7,3248,"Wall St./Pier 11",8203,0,82,138
+"SG",7,3249,"Wall St./Pier 11",8303,0,83,138
+"SG",7,3250,"Wall St./Pier 11",8104,0,81,138
+"SG",7,3251,"Wall St./Pier 11",8205,0,82,138
+"SG",7,3252,"Wall St./Pier 11",8305,0,83,138
+"SG",7,3253,"Wall St./Pier 11",8106,0,81,138
+"SG",7,3254,"Wall St./Pier 11",8207,0,82,138
+"SG",7,3255,"Wall St./Pier 11",8307,0,83,138
+"SG",7,3256,"Wall St./Pier 11",8108,0,81,138
+"SG",7,3257,"Wall St./Pier 11",8209,0,82,138
+"SG",7,3258,"Wall St./Pier 11",8309,0,83,138
+"SG",7,3259,"Midtown West 39th St-Pier 79",8101,1,81,139
+"SG",7,3260,"Midtown West 39th St-Pier 79",8202,1,82,139
+"SG",7,3261,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",7,3262,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",7,3263,"Midtown West 39th St-Pier 79",8204,1,82,139
+"SG",7,3264,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",7,3265,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",7,3266,"Midtown West 39th St-Pier 79",8206,1,82,139
+"SG",7,3267,"Midtown West 39th St-Pier 79",8306,1,83,139
+"SG",7,3268,"Midtown West 39th St-Pier 79",8107,1,81,139
+"SG",7,3269,"Midtown West 39th St-Pier 79",8208,1,82,139
+"SG",7,3270,"Midtown West 39th St-Pier 79",8308,1,83,139
+"SG",7,3271,"Midtown West 39th St-Pier 79",8109,1,81,139
+"SG",7,3272,"Midtown West 39th St-Pier 79",8210,1,82,139
+"AS",2,3273,"East 90th St",4301,1,43,107
+"AS",2,3274,"East 90th St",4102,1,41,107
+"AS",2,3275,"East 90th St",4202,1,42,107
+"AS",2,3276,"East 90th St",4303,1,43,107
+"AS",2,3277,"East 90th St",4104,1,41,107
+"AS",2,3278,"East 90th St",4204,1,42,107
+"AS",2,3279,"East 90th St",4305,1,43,107
+"AS",2,3280,"East 90th St",4206,1,42,107
+"AS",2,3281,"East 90th St",4307,1,43,107
+"AS",2,3282,"East 90th St",4208,1,42,107
+"AS",2,3283,"East 90th St",4309,1,43,107
+"AS",2,3284,"East 90th St",4210,1,42,107
+"AS",2,3285,"East 90th St",4311,1,43,107
+"AS",2,3286,"East 90th St",4106,1,41,107
+"AS",2,3287,"East 90th St",4212,1,42,107
+"AS",2,3288,"East 90th St",4313,1,43,107
+"AS",2,3289,"East 90th St",4108,1,41,107
+"AS",2,3290,"East 90th St",4214,1,42,107
+"AS",2,3291,"East 90th St",4315,1,43,107
+"AS",2,3292,"Wall St./Pier 11",4101,0,41,108
+"AS",2,3293,"Wall St./Pier 11",4201,0,42,108
+"AS",2,3294,"Wall St./Pier 11",4302,0,43,108
+"AS",2,3295,"Wall St./Pier 11",4103,0,41,108
+"AS",2,3296,"Wall St./Pier 11",4203,0,42,108
+"AS",2,3297,"Wall St./Pier 11",4304,0,43,108
+"AS",2,3298,"Wall St./Pier 11",4105,0,41,108
+"AS",2,3299,"Wall St./Pier 11",4205,0,42,108
+"AS",2,3300,"Wall St./Pier 11",4306,0,43,108
+"AS",2,3301,"Wall St./Pier 11",4207,0,42,108
+"AS",2,3302,"Wall St./Pier 11",4308,0,43,108
+"AS",2,3303,"Wall St./Pier 11",4209,0,42,108
+"AS",2,3304,"Wall St./Pier 11",4310,0,43,108
+"AS",2,3305,"Wall St./Pier 11",4211,0,42,108
+"AS",2,3306,"Wall St./Pier 11",4312,0,43,108
+"AS",2,3307,"Wall St./Pier 11",4107,0,41,108
+"AS",2,3308,"Wall St./Pier 11",4213,0,42,108
+"AS",2,3309,"Wall St./Pier 11",4314,0,43,108
+"AS",2,3310,"Wall St./Pier 11",4109,0,41,108
+"AS",2,3311,"Wall St./Pier 11",4215,0,42,108
+"AS",7,3312,"East 90th St",4201,1,42,107
+"AS",7,3313,"East 90th St",4102,1,41,107
+"AS",7,3314,"East 90th St",4203,1,42,107
+"AS",7,3315,"East 90th St",4104,1,41,107
+"AS",7,3316,"East 90th St",4205,1,42,107
+"AS",7,3317,"East 90th St",4106,1,41,107
+"AS",7,3318,"East 90th St",4207,1,42,107
+"AS",7,3319,"East 90th St",4108,1,41,107
+"AS",7,3320,"East 90th St",4209,1,42,107
+"AS",7,3321,"East 90th St",4110,1,41,107
+"AS",7,3322,"East 90th St",4211,1,42,107
+"AS",7,3323,"East 90th St",4112,1,41,107
+"AS",7,3324,"Wall St./Pier 11",4101,0,41,108
+"AS",7,3325,"Wall St./Pier 11",4202,0,42,108
+"AS",7,3326,"Wall St./Pier 11",4103,0,41,108
+"AS",7,3327,"Wall St./Pier 11",4204,0,42,108
+"AS",7,3328,"Wall St./Pier 11",4105,0,41,108
+"AS",7,3329,"Wall St./Pier 11",4206,0,42,108
+"AS",7,3330,"Wall St./Pier 11",4107,0,41,108
+"AS",7,3331,"Wall St./Pier 11",4208,0,42,108
+"AS",7,3332,"Wall St./Pier 11",4109,0,41,108
+"AS",7,3333,"Wall St./Pier 11",4210,0,42,108
+"AS",7,3334,"Wall St./Pier 11",4111,0,41,108
+"AS",7,3335,"Wall St./Pier 11",4212,0,42,108
+"SB",2,3336,"Governors Island",3201,0,32,154
+"SB",2,3337,"Governors Island",3102,0,31,154
+"SB",2,3338,"Governors Island",3203,0,32,154
+"SB",2,3339,"Governors Island",3104,0,31,154
+"SB",2,3340,"Governors Island",3205,0,32,154
+"SB",2,3341,"Governors Island",3106,0,31,154
+"SB",2,3342,"Governors Island",3207,0,32,154
+"SB",2,3343,"Governors Island",3108,0,31,154
+"SB",2,3344,"Governors Island",3209,0,32,154
+"SB",2,3345,"Governors Island",3110,0,31,154
+"SB",2,3346,"Governors Island",3211,0,32,154
+"SB",2,3347,"Governors Island",3112,0,31,154
+"SB",2,3348,"Governors Island",3213,0,32,154
+"SB",2,3349,"Red Hook/Atlantic Basin",3114,0,31,142
+"SB",2,3350,"Red Hook/Atlantic Basin",3215,0,32,142
+"SB",2,3351,"Red Hook/Atlantic Basin",3116,0,31,142
+"SB",2,3352,"Red Hook/Atlantic Basin",3217,0,32,142
+"SB",2,3353,"Red Hook/Atlantic Basin",3118,0,31,142
+"SB",2,3354,"Red Hook/Atlantic Basin",3219,0,32,142
+"SB",2,3355,"East 34th Street",3101,1,31,143
+"SB",2,3356,"East 34th Street",3202,1,32,155
+"SB",2,3357,"East 34th Street",3103,1,31,155
+"SB",2,3358,"East 34th Street",3204,1,32,155
+"SB",2,3359,"East 34th Street",3105,1,31,155
+"SB",2,3360,"East 34th Street",3206,1,32,155
+"SB",2,3361,"East 34th Street",3107,1,31,155
+"SB",2,3362,"East 34th Street",3208,1,32,155
+"SB",2,3363,"East 34th Street",3109,1,31,155
+"SB",2,3364,"East 34th Street",3210,1,32,155
+"SB",2,3365,"East 34th Street",3111,1,31,155
+"SB",2,3366,"East 34th Street",3212,1,32,155
+"SB",2,3367,"East 34th Street",3113,1,31,155
+"SB",2,3368,"East 34th Street",3214,1,32,155
+"SB",2,3369,"East 34th Street",3115,1,31,143
+"SB",2,3370,"East 34th Street",3216,1,32,143
+"SB",2,3371,"East 34th Street",3117,1,31,143
+"SB",2,3372,"East 34th Street",3218,1,32,143
+"SB",2,3373,"East 34th Street",3119,1,31,143
+"SB",7,3374,"Governors Island",3201,0,32,154
+"SB",7,3375,"Governors Island",3102,0,31,154
+"SB",7,3376,"Governors Island",3203,0,32,154
+"SB",7,3377,"Governors Island",3104,0,31,154
+"SB",7,3378,"Governors Island",3205,0,32,154
+"SB",7,3379,"Governors Island",3106,0,31,154
+"SB",7,3380,"Governors Island",3207,0,32,154
+"SB",7,3381,"Governors Island",3108,0,31,154
+"SB",7,3382,"Governors Island",3209,0,32,154
+"SB",7,3383,"Governors Island",3110,0,31,154
+"SB",7,3384,"Red Hook/Atlantic Basin",3211,0,32,142
+"SB",7,3385,"Red Hook/Atlantic Basin",3112,0,31,142
+"SB",7,3386,"Red Hook/Atlantic Basin",3213,0,32,142
+"SB",7,3387,"Red Hook/Atlantic Basin",3114,0,31,142
+"SB",7,3388,"Red Hook/Atlantic Basin",3215,0,32,142
+"SB",7,3389,"East 34th Street",3101,1,31,155
+"SB",7,3390,"East 34th Street",3202,1,32,155
+"SB",7,3391,"East 34th Street",3103,1,31,155
+"SB",7,3392,"East 34th Street",3204,1,32,155
+"SB",7,3393,"East 34th Street",3105,1,31,155
+"SB",7,3394,"East 34th Street",3206,1,32,155
+"SB",7,3395,"East 34th Street",3107,1,31,155
+"SB",7,3396,"East 34th Street",3208,1,32,155
+"SB",7,3397,"East 34th Street",3109,1,31,155
+"SB",7,3398,"East 34th Street",3210,1,32,155
+"SB",7,3399,"East 34th Street",3111,1,31,155
+"SB",7,3400,"East 34th Street",3212,1,32,143
+"SB",7,3401,"East 34th Street",3113,1,31,143
+"SB",7,3402,"East 34th Street",3214,1,32,143
+"SB",7,3403,"East 34th Street",3115,1,31,143
+"RES",2,3404,"Rockaway",10101,0,101,44
+"RES",2,3405,"Rockaway",10201,0,102,44
+"RES",2,3406,"Rockaway",10103,0,101,44
+"RES",2,3407,"Rockaway",10203,0,102,44
+"RES",2,3408,"Rockaway",10105,0,101,44
+"RES",2,3409,"Rockaway",10205,0,102,44
+"RES",2,3410,"Rockaway",10107,0,101,44
+"RES",2,3411,"Rockaway",10109,0,101,44
+"RES",2,3412,"Rockaway",10207,0,102,44
+"RES",2,3413,"Rockaway",10111,0,101,44
+"RES",2,3414,"Rockaway",10209,0,102,44
+"RES",2,3415,"Rockaway",10113,0,101,44
+"RES",2,3416,"Rockaway",10211,0,102,44
+"RES",2,3417,"Rockaway East",10102,1,101,132
+"RES",2,3418,"Rockaway East",10202,1,102,132
+"RES",2,3419,"Rockaway East",10104,1,101,132
+"RES",2,3420,"Rockaway East",10204,1,102,132
+"RES",2,3421,"Rockaway East",10106,1,101,132
+"RES",2,3422,"Rockaway East",10206,1,102,132
+"RES",2,3423,"Rockaway East",10108,1,101,132
+"RES",2,3424,"Rockaway East",10110,1,101,132
+"RES",2,3425,"Rockaway East",10208,1,102,132
+"RES",2,3426,"Rockaway East",10112,1,101,132
+"RES",2,3427,"Rockaway East",10210,1,102,132
+"RES",2,3428,"Rockaway East",10114,1,101,132
+"RES",2,3429,"Rockaway East",10212,1,102,132
+"RWS",2,3430,"Rockaway",20101,0,201,27
+"RWS",2,3431,"Rockaway",20103,0,201,27
+"RWS",2,3432,"Rockaway",20105,0,201,27
+"RWS",2,3433,"Rockaway",20107,0,201,27
+"RWS",2,3434,"Rockaway",20109,0,201,27
+"RWS",2,3435,"Rockaway",20111,0,201,27
+"RWS",2,3436,"Rockaway",20113,0,201,27
+"RWS",2,3437,"Rockaway",20115,0,201,27
+"RWS",2,3438,"Rockaway",20117,0,201,27
+"RWS",2,3439,"Rockaway",20119,0,201,27
+"RWS",2,3440,"Rockaway",20121,0,201,27
+"RWS",2,3441,"Rockaway",20123,0,201,27
+"RWS",2,3442,"Rockaway",20125,0,201,27
+"RWS",2,3443,"Rockaway West",20102,1,201,35
+"RWS",2,3444,"Rockaway West",20104,1,201,35
+"RWS",2,3445,"Rockaway West",20106,1,201,35
+"RWS",2,3446,"Rockaway West",20108,1,201,35
+"RWS",2,3447,"Rockaway West",20110,1,201,35
+"RWS",2,3448,"Rockaway West",20112,1,201,35
+"RWS",2,3449,"Rockaway West",20114,1,201,35
+"RWS",2,3450,"Rockaway West",20116,1,201,35
+"RWS",2,3451,"Rockaway West",20118,1,201,35
+"RWS",2,3452,"Rockaway West",20120,1,201,35
+"RWS",2,3453,"Rockaway West",20122,1,201,35
+"RWS",2,3454,"Rockaway West",20124,1,201,35
+"RWS",2,3455,"Rockaway West",20126,1,201,35
+"ER",3,3539,"Wall St/Pier 11 (E R B)",1408,0,14,135
+"ER",3,3540,"Wall St./Pier 11 (E R A)",1508,0,15,69
+"ER",3,3541,"Wall St/Pier 11 (E R B)",1215,0,12,135
+"ER",3,3542,"Wall St./Pier 11 (E R A)",1316,0,13,69
+"ER",3,3543,"Wall St/Pier 11 (E R B)",1112,0,11,135
+"ER",3,3544,"Wall St./Pier 11 (E R A)",1616,0,16,69
+"ER",3,3545,"Wall St/Pier 11 (E R B)",1410,0,14,135
+"ER",3,3546,"Wall St./Pier 11 (E R A)",1510,0,15,69
+"ER",3,3547,"Wall St/Pier 11 (E R B)",1217,0,12,135
+"ER",3,3548,"Wall St./Pier 11 (E R A)",1318,0,13,69
+"ER",3,3549,"Wall St/Pier 11 (E R B)",1114,0,11,135
+"ER",3,3550,"Wall St./Pier 11 (E R A)",1618,0,16,69
+"ER",3,3551,"Wall St/Pier 11 (E R B)",1412,0,14,135
+"ER",3,3552,"Wall St./Pier 11 (E R A)",1512,0,15,69
+"ER",3,3553,"Wall St/Pier 11 (E R B)",1219,0,12,135
+"ER",3,3554,"Wall St./Pier 11",1320,0,13,12
+"ER",3,3555,"Wall St./Pier 11",1620,0,16,12
+"ER",9,3556,"East 34th Street",1201,1,12,9
+"ER",9,3557,"East 34th Street",1102,1,11,9
+"ER",9,3558,"East 34th Street",1203,1,12,9
+"ER",9,3559,"East 34th Street",1104,1,11,9
+"ER",9,3560,"East 34th Street",1205,1,12,9
+"ER",9,3561,"East 34th Street",1106,1,11,9
+"ER",9,3562,"East 34th Street",1207,1,12,9
+"ER",9,3563,"East 34th Street",1108,1,11,9
+"ER",9,3564,"East 34th Street",1209,1,12,9
+"ER",9,3565,"East 34th Street",1110,1,11,9
+"ER",9,3566,"East 34th Street",1211,1,12,9
+"ER",9,3567,"East 34th Street",1112,1,11,9
+"ER",9,3568,"Wall St./Pier 11",1101,0,11,12
+"ER",9,3569,"Wall St./Pier 11",1202,0,12,12
+"ER",9,3570,"Wall St./Pier 11",1103,0,11,12
+"ER",9,3571,"Wall St./Pier 11",1204,0,12,12
+"ER",9,3572,"Wall St./Pier 11",1105,0,11,12
+"ER",9,3573,"Wall St./Pier 11",1206,0,12,12
+"ER",9,3574,"Wall St./Pier 11",1107,0,11,12
+"ER",9,3575,"Wall St./Pier 11",1208,0,12,12
+"ER",9,3576,"Wall St./Pier 11",1109,0,11,12
+"ER",9,3577,"Wall St./Pier 11",1210,0,12,12
+"ER",9,3578,"Wall St./Pier 11",1111,0,11,12
+"ER",9,3579,"Wall St./Pier 11",1212,0,12,12
+"RS",3,3580,"Ferry Point Park",2401,1,24,145
+"RS",3,3581,"Ferry Point Park",2501,1,25,145
+"RS",3,3582,"Ferry Point Park",2601,1,26,145
+"RS",3,3583,"Ferry Point Park",2102,1,21,145
+"RS",3,3584,"Ferry Point Park",2202,1,22,145
+"RS",3,3585,"Ferry Point Park",2302,1,23,145
+"RS",3,3586,"Ferry Point Park",2403,1,24,145
+"RS",3,3587,"Ferry Point Park",2603,1,26,145
+"RS",3,3588,"Ferry Point Park",2104,1,21,145
+"RS",3,3589,"Ferry Point Park",2304,1,23,145
+"RS",3,3590,"Ferry Point Park",2405,1,24,145
+"RS",3,3591,"Ferry Point Park",2605,1,26,145
+"RS",3,3592,"Ferry Point Park",2204,1,22,145
+"RS",3,3593,"Ferry Point Park",2106,1,21,145
+"RS",3,3594,"Ferry Point Park",2306,1,23,145
+"RS",3,3595,"Ferry Point Park",2504,1,25,145
+"RS",3,3596,"Ferry Point Park",2407,1,24,145
+"RS",3,3597,"Wall St./Pier 11",2607,1,26,147
+"RS",3,3598,"Wall St./Pier 11",2206,1,22,147
+"RS",3,3599,"Rockaway",2101,0,21,144
+"RS",3,3600,"Rockaway",2201,0,22,144
+"RS",3,3601,"Rockaway",2301,0,23,144
+"RS",3,3602,"Rockaway",2402,0,24,144
+"RS",3,3603,"Rockaway",2502,0,25,144
+"RS",3,3604,"Rockaway",2602,0,26,144
+"RS",3,3605,"Rockaway",2103,0,21,144
+"RS",3,3606,"Rockaway",2203,0,22,144
+"RS",3,3607,"Rockaway",2303,0,23,144
+"RS",3,3608,"Rockaway",2404,0,24,144
+"RS",3,3609,"Rockaway",2604,0,26,144
+"RS",3,3610,"Rockaway",2105,0,21,144
+"RS",3,3611,"Rockaway",2305,0,23,144
+"RS",3,3612,"Rockaway",2503,0,25,144
+"RS",3,3613,"Rockaway",2406,0,24,144
+"RS",3,3614,"Rockaway",2606,0,26,144
+"RS",3,3615,"Rockaway",2205,0,22,144
+"RS",3,3616,"Rockaway",2107,0,21,144
+"RS",3,3617,"Wall St./Pier 11",2307,0,23,149
+"RS",3,3618,"Wall St./Pier 11",2505,0,25,149
+"RS",9,3619,"Ferry Point Park",2301,1,23,145
+"RS",9,3620,"Ferry Point Park",2401,1,24,145
+"RS",9,3621,"Ferry Point Park",2102,1,21,145
+"RS",9,3622,"Ferry Point Park",2202,1,22,145
+"RS",9,3623,"Ferry Point Park",2303,1,23,145
+"RS",9,3624,"Ferry Point Park",2403,1,24,145
+"RS",9,3625,"Ferry Point Park",2104,1,21,145
+"RS",9,3626,"Ferry Point Park",2204,1,22,145
+"RS",9,3627,"Ferry Point Park",2305,1,23,145
+"RS",9,3628,"Ferry Point Park",2405,1,24,145
+"RS",9,3629,"Wall St./Pier 11",2106,1,21,147
+"RS",9,3630,"Rockaway",2101,0,21,144
+"RS",9,3631,"Rockaway",2201,0,22,144
+"RS",9,3632,"Rockaway",2302,0,23,144
+"RS",9,3633,"Rockaway",2402,0,24,144
+"RS",9,3634,"Rockaway",2103,0,21,144
+"RS",9,3635,"Rockaway",2203,0,22,144
+"RS",9,3636,"Rockaway",2304,0,23,144
+"RS",9,3637,"Rockaway",2404,0,24,144
+"RS",9,3638,"Rockaway",2105,0,21,144
+"RS",9,3639,"Rockaway",2205,0,22,144
+"RS",9,3640,"Wall St./Pier 11",2306,0,23,149
+"SG",3,3641,"Wall St./Pier 11",8301,0,83,150
+"SG",3,3642,"Wall St./Pier 11",8401,0,84,138
+"SG",3,3643,"Wall St./Pier 11",8102,0,81,138
+"SG",3,3644,"Wall St./Pier 11",8202,0,82,138
+"SG",3,3645,"Wall St./Pier 11",8303,0,83,138
+"SG",3,3646,"Wall St./Pier 11",8403,0,84,138
+"SG",3,3647,"Wall St./Pier 11",8104,0,81,138
+"SG",3,3648,"Wall St./Pier 11",8204,0,82,138
+"SG",3,3649,"Wall St./Pier 11",8405,0,84,138
+"SG",3,3650,"Wall St./Pier 11",8106,0,81,138
+"SG",3,3651,"Wall St./Pier 11",8206,0,82,138
+"SG",3,3652,"Wall St./Pier 11",8407,0,84,138
+"SG",3,3653,"Wall St./Pier 11",8108,0,81,138
+"SG",3,3654,"Wall St./Pier 11",8208,0,82,138
+"SG",3,3655,"Wall St./Pier 11",8409,0,84,138
+"SG",3,3656,"Wall St./Pier 11",8110,0,81,138
+"SG",3,3657,"Wall St./Pier 11",8306,0,83,138
+"SG",3,3658,"Wall St./Pier 11",8210,0,82,138
+"SG",3,3659,"Wall St./Pier 11",8411,0,84,138
+"SG",3,3660,"Wall St./Pier 11",8112,0,81,138
+"SG",3,3661,"Wall St./Pier 11",8308,0,83,138
+"SG",3,3662,"Midtown West 39th St-Pier 79",8101,1,81,16
+"SG",3,3663,"Midtown West 39th St-Pier 79",8201,1,82,139
+"SG",3,3664,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",3,3665,"Midtown West 39th St-Pier 79",8402,1,84,139
+"SG",3,3666,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",3,3667,"Midtown West 39th St-Pier 79",8203,1,82,139
+"SG",3,3668,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",3,3669,"Midtown West 39th St-Pier 79",8404,1,84,139
+"SG",3,3670,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",3,3671,"Midtown West 39th St-Pier 79",8205,1,82,139
+"SG",3,3672,"Midtown West 39th St-Pier 79",8406,1,84,139
+"SG",3,3673,"Midtown West 39th St-Pier 79",8107,1,81,139
+"SG",3,3674,"Midtown West 39th St-Pier 79",8207,1,82,139
+"SG",3,3675,"Midtown West 39th St-Pier 79",8408,1,84,139
+"SG",3,3676,"Midtown West 39th St-Pier 79",8109,1,81,139
+"SG",3,3677,"Midtown West 39th St-Pier 79",8305,1,83,139
+"SG",3,3678,"Midtown West 39th St-Pier 79",8209,1,82,139
+"SG",3,3679,"Midtown West 39th St-Pier 79",8410,1,84,139
+"SG",3,3680,"Midtown West 39th St-Pier 79",8111,1,81,139
+"SG",3,3681,"Midtown West 39th St-Pier 79",8307,1,83,139
+"SG",3,3682,"Midtown West 39th St-Pier 79",8211,1,82,139
+"SG",3,3683,"Midtown West 39th St-Pier 79",8412,1,84,139
+"SG",9,3684,"Wall St./Pier 11",8201,0,82,138
+"SG",9,3685,"Wall St./Pier 11",8301,0,83,138
+"SG",9,3686,"Wall St./Pier 11",8102,0,81,138
+"SG",9,3687,"Wall St./Pier 11",8203,0,82,138
+"SG",9,3688,"Wall St./Pier 11",8303,0,83,138
+"SG",9,3689,"Wall St./Pier 11",8104,0,81,138
+"SG",9,3690,"Wall St./Pier 11",8205,0,82,138
+"SG",9,3691,"Wall St./Pier 11",8305,0,83,138
+"SG",9,3692,"Wall St./Pier 11",8106,0,81,138
+"SG",9,3693,"Wall St./Pier 11",8207,0,82,138
+"SG",9,3694,"Wall St./Pier 11",8307,0,83,138
+"SG",9,3695,"Wall St./Pier 11",8108,0,81,138
+"SG",9,3696,"Wall St./Pier 11",8209,0,82,138
+"SG",9,3697,"Wall St./Pier 11",8309,0,83,138
+"SG",9,3698,"Midtown West 39th St-Pier 79",8101,1,81,139
+"SG",9,3699,"Midtown West 39th St-Pier 79",8202,1,82,139
+"SG",9,3700,"Midtown West 39th St-Pier 79",8302,1,83,139
+"SG",9,3701,"Midtown West 39th St-Pier 79",8103,1,81,139
+"SG",9,3702,"Midtown West 39th St-Pier 79",8204,1,82,139
+"SG",9,3703,"Midtown West 39th St-Pier 79",8304,1,83,139
+"SG",9,3704,"Midtown West 39th St-Pier 79",8105,1,81,139
+"SG",9,3705,"Midtown West 39th St-Pier 79",8206,1,82,139
+"SG",9,3706,"Midtown West 39th St-Pier 79",8306,1,83,139
+"SG",9,3707,"Midtown West 39th St-Pier 79",8107,1,81,139
+"SG",9,3708,"Midtown West 39th St-Pier 79",8208,1,82,139
+"SG",9,3709,"Midtown West 39th St-Pier 79",8308,1,83,139
+"SG",9,3710,"Midtown West 39th St-Pier 79",8109,1,81,139
+"SG",9,3711,"Midtown West 39th St-Pier 79",8210,1,82,139
+"AS",3,3712,"East 90th St",4301,1,43,107
+"AS",3,3713,"East 90th St",4102,1,41,107
+"AS",3,3714,"East 90th St",4202,1,42,107
+"AS",3,3715,"East 90th St",4303,1,43,107
+"AS",3,3716,"East 90th St",4104,1,41,107
+"AS",3,3717,"East 90th St",4204,1,42,107
+"AS",3,3718,"East 90th St",4305,1,43,107
+"AS",3,3719,"East 90th St",4206,1,42,107
+"AS",3,3720,"East 90th St",4307,1,43,107
+"AS",3,3721,"East 90th St",4208,1,42,107
+"AS",3,3722,"East 90th St",4309,1,43,107
+"AS",3,3723,"East 90th St",4210,1,42,107
+"AS",3,3724,"East 90th St",4311,1,43,107
+"AS",3,3725,"East 90th St",4106,1,41,107
+"AS",3,3726,"East 90th St",4212,1,42,107
+"AS",3,3727,"East 90th St",4313,1,43,107
+"AS",3,3728,"East 90th St",4108,1,41,107
+"AS",3,3729,"East 90th St",4214,1,42,107
+"AS",3,3730,"East 90th St",4315,1,43,107
+"AS",3,3731,"Wall St./Pier 11",4101,0,41,108
+"AS",3,3732,"Wall St./Pier 11",4201,0,42,108
+"AS",3,3733,"Wall St./Pier 11",4302,0,43,108
+"AS",3,3734,"Wall St./Pier 11",4103,0,41,108
+"AS",3,3735,"Wall St./Pier 11",4203,0,42,108
+"AS",3,3736,"Wall St./Pier 11",4304,0,43,108
+"AS",3,3737,"Wall St./Pier 11",4105,0,41,108
+"AS",3,3738,"Wall St./Pier 11",4205,0,42,108
+"AS",3,3739,"Wall St./Pier 11",4306,0,43,108
+"AS",3,3740,"Wall St./Pier 11",4207,0,42,108
+"AS",3,3741,"Wall St./Pier 11",4308,0,43,108
+"AS",3,3742,"Wall St./Pier 11",4209,0,42,108
+"AS",3,3743,"Wall St./Pier 11",4310,0,43,108
+"AS",3,3744,"Wall St./Pier 11",4211,0,42,108
+"AS",3,3745,"Wall St./Pier 11",4312,0,43,108
+"AS",3,3746,"Wall St./Pier 11",4107,0,41,108
+"AS",3,3747,"Wall St./Pier 11",4213,0,42,108
+"AS",3,3748,"Wall St./Pier 11",4314,0,43,108
+"AS",3,3749,"Wall St./Pier 11",4109,0,41,108
+"AS",3,3750,"Wall St./Pier 11",4215,0,42,108
+"AS",9,3751,"East 90th St",4201,1,42,107
+"AS",9,3752,"East 90th St",4102,1,41,107
+"AS",9,3753,"East 90th St",4203,1,42,107
+"AS",9,3754,"East 90th St",4104,1,41,107
+"AS",9,3755,"East 90th St",4205,1,42,107
+"AS",9,3756,"East 90th St",4106,1,41,107
+"AS",9,3757,"East 90th St",4207,1,42,107
+"AS",9,3758,"East 90th St",4108,1,41,107
+"AS",9,3759,"East 90th St",4209,1,42,107
+"AS",9,3760,"East 90th St",4110,1,41,107
+"AS",9,3761,"East 90th St",4211,1,42,107
+"AS",9,3762,"East 90th St",4112,1,41,107
+"AS",9,3763,"Wall St./Pier 11",4101,0,41,108
+"AS",9,3764,"Wall St./Pier 11",4202,0,42,108
+"AS",9,3765,"Wall St./Pier 11",4103,0,41,108
+"AS",9,3766,"Wall St./Pier 11",4204,0,42,108
+"AS",9,3767,"Wall St./Pier 11",4105,0,41,108
+"AS",9,3768,"Wall St./Pier 11",4206,0,42,108
+"AS",9,3769,"Wall St./Pier 11",4107,0,41,108
+"AS",9,3770,"Wall St./Pier 11",4208,0,42,108
+"AS",9,3771,"Wall St./Pier 11",4109,0,41,108
+"AS",9,3772,"Wall St./Pier 11",4210,0,42,108
+"AS",9,3773,"Wall St./Pier 11",4111,0,41,108
+"AS",9,3774,"Wall St./Pier 11",4212,0,42,108
+"SB",3,3775,"Governors Island",3201,0,32,154
+"SB",3,3776,"Governors Island",3102,0,31,154
+"SB",3,3777,"Governors Island",3203,0,32,154
+"SB",3,3778,"Governors Island",3104,0,31,154
+"SB",3,3779,"Governors Island",3205,0,32,154
+"SB",3,3780,"Governors Island",3106,0,31,154
+"SB",3,3781,"Governors Island",3207,0,32,154
+"SB",3,3782,"Governors Island",3108,0,31,154
+"SB",3,3783,"Governors Island",3209,0,32,154
+"SB",3,3784,"Governors Island",3110,0,31,154
+"SB",3,3785,"Governors Island",3211,0,32,154
+"SB",3,3786,"Governors Island",3112,0,31,154
+"SB",3,3787,"Governors Island",3213,0,32,154
+"SB",3,3788,"Red Hook/Atlantic Basin",3114,0,31,142
+"SB",3,3789,"Red Hook/Atlantic Basin",3215,0,32,142
+"SB",3,3790,"Red Hook/Atlantic Basin",3116,0,31,142
+"SB",3,3791,"Red Hook/Atlantic Basin",3217,0,32,142
+"SB",3,3792,"Red Hook/Atlantic Basin",3118,0,31,142
+"SB",3,3793,"Red Hook/Atlantic Basin",3219,0,32,142
+"SB",3,3794,"East 34th Street",3101,1,31,143
+"SB",3,3795,"East 34th Street",3202,1,32,155
+"SB",3,3796,"East 34th Street",3103,1,31,155
+"SB",3,3797,"East 34th Street",3204,1,32,155
+"SB",3,3798,"East 34th Street",3105,1,31,155
+"SB",3,3799,"East 34th Street",3206,1,32,155
+"SB",3,3800,"East 34th Street",3107,1,31,155
+"SB",3,3801,"East 34th Street",3208,1,32,155
+"SB",3,3802,"East 34th Street",3109,1,31,155
+"SB",3,3803,"East 34th Street",3210,1,32,155
+"SB",3,3804,"East 34th Street",3111,1,31,155
+"SB",3,3805,"East 34th Street",3212,1,32,155
+"SB",3,3806,"East 34th Street",3113,1,31,155
+"SB",3,3807,"East 34th Street",3214,1,32,155
+"SB",3,3808,"East 34th Street",3115,1,31,143
+"SB",3,3809,"East 34th Street",3216,1,32,143
+"SB",3,3810,"East 34th Street",3117,1,31,143
+"SB",3,3811,"East 34th Street",3218,1,32,143
+"SB",3,3812,"East 34th Street",3119,1,31,143
+"SB",9,3813,"Governors Island",3201,0,32,154
+"SB",9,3814,"Governors Island",3102,0,31,154
+"SB",9,3815,"Governors Island",3203,0,32,154
+"SB",9,3816,"Governors Island",3104,0,31,154
+"SB",9,3817,"Governors Island",3205,0,32,154
+"SB",9,3818,"Governors Island",3106,0,31,154
+"SB",9,3819,"Governors Island",3207,0,32,154
+"SB",9,3820,"Governors Island",3108,0,31,154
+"SB",9,3821,"Governors Island",3209,0,32,154
+"SB",9,3822,"Governors Island",3110,0,31,154
+"SB",9,3823,"Red Hook/Atlantic Basin",3211,0,32,142
+"SB",9,3824,"Red Hook/Atlantic Basin",3112,0,31,142
+"SB",9,3825,"Red Hook/Atlantic Basin",3213,0,32,142
+"SB",9,3826,"Red Hook/Atlantic Basin",3114,0,31,142
+"SB",9,3827,"Red Hook/Atlantic Basin",3215,0,32,142
+"SB",9,3828,"East 34th Street",3101,1,31,155
+"SB",9,3829,"East 34th Street",3202,1,32,155
+"SB",9,3830,"East 34th Street",3103,1,31,155
+"SB",9,3831,"East 34th Street",3204,1,32,155
+"SB",9,3832,"East 34th Street",3105,1,31,155
+"SB",9,3833,"East 34th Street",3206,1,32,155
+"SB",9,3834,"East 34th Street",3107,1,31,155
+"SB",9,3835,"East 34th Street",3208,1,32,155
+"SB",9,3836,"East 34th Street",3109,1,31,155
+"SB",9,3837,"East 34th Street",3210,1,32,155
+"SB",9,3838,"East 34th Street",3111,1,31,155
+"SB",9,3839,"East 34th Street",3212,1,32,143
+"SB",9,3840,"East 34th Street",3113,1,31,143
+"SB",9,3841,"East 34th Street",3214,1,32,143
+"SB",9,3842,"East 34th Street",3115,1,31,143
+"RES",3,3843,"Rockaway",10101,0,101,44
+"RES",3,3844,"Rockaway",10201,0,102,44
+"RES",3,3845,"Rockaway",10103,0,101,44
+"RES",3,3846,"Rockaway",10203,0,102,44
+"RES",3,3847,"Rockaway",10105,0,101,44
+"RES",3,3848,"Rockaway",10205,0,102,44
+"RES",3,3849,"Rockaway",10107,0,101,44
+"RES",3,3850,"Rockaway",10109,0,101,44
+"RES",3,3851,"Rockaway",10207,0,102,44
+"RES",3,3852,"Rockaway",10111,0,101,44
+"RES",3,3853,"Rockaway",10209,0,102,44
+"RES",3,3854,"Rockaway",10113,0,101,44
+"RES",3,3855,"Rockaway",10211,0,102,44
+"RES",3,3856,"Rockaway East",10102,1,101,132
+"RES",3,3857,"Rockaway East",10202,1,102,132
+"RES",3,3858,"Rockaway East",10104,1,101,132
+"RES",3,3859,"Rockaway East",10204,1,102,132
+"RES",3,3860,"Rockaway East",10106,1,101,132
+"RES",3,3861,"Rockaway East",10206,1,102,132
+"RES",3,3862,"Rockaway East",10108,1,101,132
+"RES",3,3863,"Rockaway East",10110,1,101,132
+"RES",3,3864,"Rockaway East",10208,1,102,132
+"RES",3,3865,"Rockaway East",10112,1,101,132
+"RES",3,3866,"Rockaway East",10210,1,102,132
+"RES",3,3867,"Rockaway East",10114,1,101,132
+"RES",3,3868,"Rockaway East",10212,1,102,132
+"RWS",3,3869,"Rockaway",20101,0,201,27
+"RWS",3,3870,"Rockaway",20103,0,201,27
+"RWS",3,3871,"Rockaway",20105,0,201,27
+"RWS",3,3872,"Rockaway",20107,0,201,27
+"RWS",3,3873,"Rockaway",20109,0,201,27
+"RWS",3,3874,"Rockaway",20111,0,201,27
+"RWS",3,3875,"Rockaway",20113,0,201,27
+"RWS",3,3876,"Rockaway",20115,0,201,27
+"RWS",3,3877,"Rockaway",20117,0,201,27
+"RWS",3,3878,"Rockaway",20119,0,201,27
+"RWS",3,3879,"Rockaway",20121,0,201,27
+"RWS",3,3880,"Rockaway",20123,0,201,27
+"RWS",3,3881,"Rockaway",20125,0,201,27
+"RWS",3,3882,"Rockaway West",20102,1,201,35
+"RWS",3,3883,"Rockaway West",20104,1,201,35
+"RWS",3,3884,"Rockaway West",20106,1,201,35
+"RWS",3,3885,"Rockaway West",20108,1,201,35
+"RWS",3,3886,"Rockaway West",20110,1,201,35
+"RWS",3,3887,"Rockaway West",20112,1,201,35
+"RWS",3,3888,"Rockaway West",20114,1,201,35
+"RWS",3,3889,"Rockaway West",20116,1,201,35
+"RWS",3,3890,"Rockaway West",20118,1,201,35
+"RWS",3,3891,"Rockaway West",20120,1,201,35
+"RWS",3,3892,"Rockaway West",20122,1,201,35
+"RWS",3,3893,"Rockaway West",20124,1,201,35
+"RWS",3,3894,"Rockaway West",20126,1,201,35
