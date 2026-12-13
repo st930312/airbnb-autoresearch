@@ -239,3 +239,28 @@ The controller executes the reviewed manifest and records the original
 proposal and the trusted evaluator's output. The next manifest was drafted
 after the proposing agents received the measured prior results. Four
 candidates per generation were used for this tranche.
+
+## Branch 指路（每個結論去哪跑）
+
+| 分支 | 內容 | 用途 |
+|---|---|---|
+| `main` | 本 README（階段結論、參數、CSV 清單）、`data/` 全部資料檔、`docs/EXTERNAL_RAW_ROW_MAPPING.md`、`docs/AIRBNB_ALT_SOURCES.md`、原始 T0–T5 程式碼 | 看結論、拿資料、復現入口 |
+| `experiments/stage-2026-12-13`（8a0a8ef） | H1+H2 operator、`scripts/run_optuna100.py`、`scripts/h1_h2_oof.py`、`configs/optuna100_best.json`、`REPRODUCE_STAGE_2026-12-13.md`、`docs/no_sandbox_t4.patch` | **跑 Optuna 100×10、H1/H2 OOF、查最佳參數都切這個分支** |
+| `experiments/h1-bath-privacy`（abd4910） | 只加 H1 operator | 只驗 H1 時用 |
+| `experiments/merged`（080f287） | high-autonomy + exploration-first 合併版 | 跑原始配對消融、原 Optuna 80 次、E1–E3 |
+| `experiments/high-autonomy` / `experiments/exploration-first` | 合併前兩支 | 查原始出處，不要在此開發 |
+
+## data/ 資料與還原說明
+
+- `data/raw/`：`new_york_listings_2024.csv`（20,758 列）、`split_ids.csv`（train 14,531 / valid 3,111 / test 3,111 / excluded 5）。
+- `data/prepared/`：prepare 產出 train/valid_X/valid_y/test_X/test_y + manifest.json（SHA-256 指紋）。使用者已同意 test CSV 一併放上（homework），但**不要跑 test 評估**，等最終組凍結後一次開封。
+- `data/external/`：外部十族 + airbnb_alt，每族 SOURCE.md 記來源、vintage、hash；MANIFEST.md 為總清單。
+- 大檔因 connector 單批 16MiB 上限切成 `_partN`：每份重複表頭（geojson 為 features 切分），還原方式：CSV 用 `cat part1 part2 ...` 後刪重複表頭，或 pandas `pd.concat([pd.read_csv(p) for p in sorted(parts)])`；geojson 合併 features 陣列。切分原檔 hash 見各族 SOURCE.md，還原後應核對列數與 hash。
+- binary 原檔（DOF xlsx、employment csv.gz、ACS tract zip、ferry GTFS zip）connector 推不了：DOF 已轉 CSV、employment WAC 已解壓切分、ferry GTFS 已解開為 txt；ACS tract zip 與 employment ny_xwalk.csv.gz 只留 SOURCE.md + hash + 下載方式，原始檔在 Drive external-data。
+
+## Airbnb 替代來源結論
+
+- Inside Airbnb archived（2023/2024）要申請可能付費，依使用者指示**放棄**；公開版只剩近 12 個月（2025–2026），晚於目標資料屬未來資訊，不用。
+- 免費替代已下載放 `data/external/airbnb_alt/`：AB_US_2023 NYC 子集（約 2023-03，42,931 列，train id 配對率 78.2%）為首選歷史來源；AB_NYC_2019（48,895 列，配對率 27.5%）次選。詳見 `docs/AIRBNB_ALT_SOURCES.md`。
+- 警告：HF 上有與目標同快照的副本（含 valid/test 同期價格），已排除勿用，見該文件。
+- 外部資料 raw row 對應、切分與年份理由、聚合只用 train 的理由：見 `docs/EXTERNAL_RAW_ROW_MAPPING.md`。
