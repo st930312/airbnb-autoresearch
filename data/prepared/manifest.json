@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "excluded": 5,
+    "test": 3111,
+    "train": 14531,
+    "valid": 3111
+  },
+  "input": {
+    "raw": "f36152cb80f24e8ab321f7d66de56d3cee29c5879adeb340237aa0826963fafd",
+    "split": "be7967f139b97bef8db2e021ea4ab36e8c6cc5299bf3eeecb5df8fafb39bf09e"
+  },
+  "output": {
+    "test_X.csv": "f47ea90816dd16b8d5606059bb09a9e10283254f5e4d17ffe5da890e5153744e",
+    "test_y.csv": "6ac2411e346464b05ed3412d5e515a0d07cb6dcfd4194e21a7d37ba5be50e427",
+    "train.csv": "3146d11d4d09d330aa6f98457fee8b50820a393ba49e2b424fc0ea3445f3e1ca",
+    "valid_X.csv": "53f2cb3c6213ea4d54d31094b3da8759b76595c1cebcaf059a127da1fde48dbd",
+    "valid_y.csv": "f2c804edfdb16e217ff39602fcb225a7247d1c96a3f67771ad2137eab62b52ad"
+  },
+  "raw_rows": 20758
+}
