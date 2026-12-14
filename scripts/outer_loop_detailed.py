@@ -277,6 +277,16 @@ def main():
             return
         res = summarize(rows, y, fold, det_d, ids,
                         list(cand) + ["outer_retained_combo"])
+    # Supplementary check (user-approved 2026-12-14): all eight candidate
+    # batches together, incl. conditional imputation preprocessing.
+    extra_all = {}
+    for n in cand: extra_all.update(cand[n])
+    if not fit_config("outer_all_eight", extra_all, rows, y, fold, det,
+                      deadline, cond_impute=True):
+        return
+    cfgs = list(cand) + (["outer_retained_combo"] if retained else []) \
+        + ["outer_all_eight"]
+    res = summarize(rows, y, fold, det_d, ids, cfgs)
     res["_retained"] = retained
     (OUT/"outer_loop_results.json").write_text(json.dumps(res, indent=1))
     print("ALL DONE", flush=True)

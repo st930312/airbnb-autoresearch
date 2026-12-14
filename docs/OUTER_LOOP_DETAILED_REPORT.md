@@ -105,3 +105,13 @@ OUTER_LOOP_CHUNK_SECS=1080 ~/workspace/airbnb-autoresearch-venv/bin/python \
   ~/workspace/airbnb-autoresearch-prepared/external_features/scripts/outer_loop_detailed.py
 ```
 腳本 resumable、每 fit 落盤（outer_loop/*_fold{k}.npz/.json），刪除該目錄即全重跑（8 組 × 5 折）；產出 outer_loop_results.json、residual_analysis.json、manifest.json。分支：GitHub experiments/review-response-2026-12-13（docs/ 本報告、scripts/outer_loop_detailed.py）；main 未改。
+
+## 補跑：八組全加（outer_all_eight，2026-12-14 使用者批准）
+
+設定：retained 五組 detailed + 八組交互候選全加（含 conditional_impute 條件填補前處理），train grouped 5 折 OOF，fold 與參數同上，未用 price、未碰 validation/test。執行中程序被 SIGTERM 中斷一次（fold 0–2 已落盤），續跑 fold 3–4 補滿，未跳過。
+
+| 設定 | 整體 MAE | 整體 RMSE | 整體 R² | 整體 bias | 高價 MAE | 高價 RMSE | 高價 R² | 高價 bias | Δ整體 [95% CI] | Δ高價 [95% CI] | matched MAE（Δ [CI]） | unmatched MAE（Δ [CI]） | 判定 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+| outer_all_eight | 65.4934 | 866.91 | 0.0265 | -29.48 | 171.8802 | 218.02 | -0.7965 | -138.93 | +0.0512 [-0.208, +0.303] | -0.2519 [-2.183, +1.495] | 55.3577（+0.1368 [-0.192, +0.449]） | 83.0163（-0.0967 [-0.506, +0.263]） | 不保留 |
+
+判定：八組全加整體仍差於 retained_combo 基準 65.4422（Δ +0.0512，區間跨 0），高價略好 -0.2519 但區間跨 0，未證明互補增益。逐組淘汰與全加淘汰結論一致，保留組合維持 retained_combo，不進 validation。
