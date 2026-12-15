@@ -1,4 +1,4 @@
-"""Stage-report test evaluation, user-authorized 2026-12-15 10:02 CST.
+"""Stage-report test evaluation, user-authorized 2026-12-15 10:02 CST; rerun 2026-12-15 11:52 CST after OOF final selection, replacing the earlier five-model test table with OOF top5 (final trial 17).
 Refits frozen genomes/params on full train (deterministic seeds), predicts test once.
 No test-based selection/tuning. Test is opened for stage report only;
 after this it cannot serve as untouched final evaluation for these models.
@@ -16,7 +16,7 @@ from core.benchmark import read_csv
 from core.exploration_worker import matrices
 import ga_high_autonomy as ga
 
-OUT = ROOT / "external_features" / "ga" / "test_stage_2026-12-15"
+OUT = ROOT / "external_features" / "ga" / "test_stage_2026-12-15_final"
 OUT.mkdir(parents=True, exist_ok=True)
 
 def genome_by_name(name):
@@ -63,21 +63,20 @@ def main():
     D.base_pred_va = base_pred_te
     print("test n", len(ty), "matched", int(D.matched_va.sum()), flush=True)
 
-    trial38 = json.loads((ga.OUT / "inner" / "trial38.json").read_text())
+    # OOF top5 on the frozen g8_i12 genome; final selection by train OOF (trial 17),
+    # test is reported only and must not be used to re-pick the model.
+    ga_res = json.loads((ga.OUT / "ga_results.json").read_text())
+    g8, _ = genome_by_name("g8_i12")
     jobs = []
-    g8, g8_val = genome_by_name("g8_i12")
-    jobs.append(("inner_trial38", g8, trial38["params"], trial38["metrics"]))
-    jobs.append(("ga_g8_i12", g8, ga.T22, g8_val))
-    for name, label in (("baseline_retained", "detailed_retained_combo"),
-                        ("g2_i11", "ga_g2_i11"), ("g4_i3", "ga_g4_i3")):
-        g, val = genome_by_name(name)
-        jobs.append((label, g, ga.T22, val))
-
-    results = {"authorized": "2026-12-15 10:02 CST user: test run for stage report",
-               "note": "test opened for these models; not untouched final eval afterwards; no test-based selection/tuning",
+    for ent in ga_res["top5_oof"]:
+        jobs.append((f"inner_trial{ent['trial']}", g8, ent["params"],
+                      ent["valid_metrics"], ent["oof_metrics"]))
+    results = {"authorized": "2026-12-15 11:52 CST user: after OOF, rerun test replacing earlier five-model results; final by OOF",
+               "note": "test opened; stage report only; not untouched final eval afterwards; no test-based selection/tuning; final_trial selected by train OOF before this test run",
+               "final_trial": ga_res["final_trial"],
                "base_t22_test_check": ga.eval_all(ty, base_pred_te, D.matched_va),
                "models": {}}
-    for label, genome, params, val in jobs:
+    for label, genome, params, val, oof in jobs:
         ck = OUT / f"{label}.json"
         if ck.exists():
             results["models"][label] = json.loads(ck.read_text())
@@ -86,7 +85,7 @@ def main():
         pred, names = ga.fit_predict(D, genome, params,
                                      np.arange(len(D.y)), None, "valid")
         tm = ga.eval_all(ty, pred, D.matched_va)
-        ent = {"genome": genome, "params": params, "validation": val,
+        ent = {"genome": genome, "params": params, "validation": val, "oof": oof,
                "test": tm, "n_cols": len(names),
                "seconds": round(time.time() - ts, 1)}
         np.savez(OUT / f"{label}.npz", ids=np.array(tids), y=ty, pred=pred,
@@ -98,6 +97,7 @@ def main():
               round(tm["all"]["r2"], 4), ent["seconds"], "s", flush=True)
     results["seconds"] = round(time.time() - t0, 1)
     (OUT / "results.json").write_text(json.dumps(results, indent=1))
+    (ROOT / "test_stage_2026-12-15_results.json").write_text(json.dumps(results, indent=1))
     print("ALL DONE", results["seconds"], flush=True)
 
 if __name__ == "__main__":
