@@ -119,3 +119,51 @@ with multi-objective TPE and four startup draws. It minimizes overall MAE and
 P90–P99 MAE, both in USD. SQLite studies and model artifacts remain in the
 run directory; the source, inputs, and manifest are fingerprinted. The
 worker has no test or validation-label mount.
+
+## 正式模型 Trial17 與推論入口（2026-12-15，experiments/review-response-2026-12-13 分支）
+
+正式模型為 GA 外圈 genome `g8_i12` + 內圈 Optuna trial 17，以 train OOF
+選定（整體 MAE 64.6193 / P90–P99 高價 MAE 165.0626），選定後才開 test
+做階段報告（52.0192 / 157.4091 / RMSE 130.59 / R² 0.5548，test 未用於
+選模）；validation 50.7885 / 158.0209 / RMSE 131.78 / R² 0.5459。
+不使用同一房源歷史價格。main 分支凍結不改，本段與 `inference/` 只在
+experiments 分支。
+
+推論入口在 `inference/`（相依：Python ≥3.10、numpy、catboost==1.2.10）：
+
+```bash
+cd inference
+python predict.py --input example_input.csv
+python predict.py --input listings.csv --output predictions.csv
+python predict.py --model-dir /path/to/model --input listings.csv
+```
+
+模型目錄預設為 `inference/model/`，可用 `--model-dir` 覆寫，路徑可攜、
+不依賴原 VM。輸入每列一間房源：原始房源欄必填，detailed 欄可整組省略
+（新房源走 unmatched 路徑：`detailed_matched=0`、條件中位數填補、
+blend 權重 a=0.30；matched 時 a=0.10，`pred = 1.01×((1−a)×main + a×base)`）。
+完整輸入規格、blend 成分與注意事項見 `inference/MODEL_CARD.md`；
+genome/params、特徵清單、類別映射與前處理狀態見
+`inference/model/metadata.json`。
+
+二進位模型檔（`main_model.cbm` 33MB、`base_model.cbm` 14MB、
+`preprocessing_state.npz`）不進 git，備份在 Google Drive
+「Airbnb AutoResearch」資料夾（`trial17_main_model.cbm`、
+`trial17_base_model.cbm`、`trial17_preprocessing_state.npz`，
+SHA-256 見 `inference/BACKUP_MANIFEST_2026-12-15.md`）；下載後放入
+`inference/model/` 即可推論。特徵 CSV、最新 Optuna study、fold manifest
+與 OOF 預測亦備份於同一 Drive 資料夾，清單同上。
+
+重現訓練（凍結 genome/params 全 train refit + 前處理狀態序列化 +
+validation 驗證）：
+
+```bash
+python inference/train_final_model.py
+python inference/verify_portable.py
+```
+
+2026-12-15 refit 驗證：validation 精確重現
+MAE 50.78852005883141 / 高價 158.02093651455382 / RMSE 131.78108057792338 /
+R² 0.5459017531630157，可攜 `predict.py` 在乾淨目錄新 process 對
+validation 全集推論與 refit 預測最大差 0.0；範例輸出見
+`inference/validation_verification.json`。
