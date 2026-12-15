@@ -13,13 +13,13 @@
   unmatched a=0.30、`pred = 1.01×((1−a)×main + a×base)`），
   `inference/validation_verification.json` 記錄乾淨目錄新 process 對
   validation 全集（3,111 列）精確重現 MAE 50.78852005883141。
-- Drive 備份：Airbnb AutoResearch 資料夾 31 檔
+- Drive 備份：Airbnb AutoResearch 資料夾 33 檔
   （`inference/BACKUP_MANIFEST_2026-12-15.md`，含模型、特徵 CSV、
   fold manifest、OOF 預測、Optuna study）。
   https://drive.google.com/drive/folders/194Zf0az5YiEWX0vK6aBZ43zSH6yWQZJF
 - GitHub：`st930312/airbnb-autoresearch` 分支
   `experiments/review-response-2026-12-13`，交接修正 commit
-  `0737ce89381405b6041ce79db721400d883564b1`（本文件 commit 為其後
+  `41819a89eb5dfbc1182f30dc8c9f7b3d9eaa434c`（本文件 commit 為其後
   分支最新 commit，見分支頁）；main 未動。
 
 ## 本次修正結果（Reviewer 最後修正三項）
@@ -47,20 +47,47 @@
    `inference/model/` 即可推論（Python ≥3.10、numpy、
    catboost==1.2.10）。
 
+## Reviewer 三項程式問題修正（2026-12-15 晚）
+
+1. **路徑傳遞統一**：`train_final_model.py` 解析
+   `--prepared-root`/`--copy-root` 後以 `AIRBNB_DATA_ROOT`/
+   `AIRBNB_REPO_ROOT` 傳給 `ga_high_autonomy.py` 並 assert 兩邊一致；
+   `ga_high_autonomy.py` 本身也認同名參數，優先序統一為
+   參數 > 環境變數 > 相對預設。輕量驗證：參數壓過錯誤環境變數，
+   ga ROOT/COPY 與參數一致。
+2. **備份還原**：Drive 補上 `validation_routing_preds.npz`
+   （340,571 bytes，SHA-256 見 BACKUP_MANIFEST）；新增
+   `inference/restore_backup_artifacts.py`，把合併格式
+   `base_oof_pred.npz`（idx/pred/fold）還原為
+   `external_features/oof/base_fold{0..4}.npz` 並放置 routing 檔至
+   `external_features/detailed_oof/`。`ga_high_autonomy.Data()`
+   亦可直接讀合併格式，缺檔時報錯並指引還原方式。驗證：還原後
+   fold0 與原始逐折檔逐值相等、五折共 14,531 列、routing 3,111 列。
+3. **rating_confidence 缺值**：`predict.py` 在 rating 為數字但
+   `number_of_reviews` 缺失/缺欄時視為缺值（NaN，與 No rating/New
+   相同），不再失敗；驗證案例（缺值、缺欄、reviews=10、New、
+   非法 rating 報錯）皆通過，example_input 輸出不變。
+
+未重跑搜尋或重新訓練，僅輕量驗證。Drive 同步更新
+`trial17_predict.py`、`trial17_train_final_model.py`、
+`trial17_MODEL_CARD.md`、`BACKUP_MANIFEST_2026-12-15.md`，新增
+`validation_routing_preds.npz`、`trial17_restore_backup_artifacts.py`。
+
 ## 復現方式
 
 ```bash
 # 推論（模型檔依 MODEL_CARD 對照表放入 inference/model/）
 cd inference && python predict.py --input example_input.csv
-# 重訓（資料根佈局見 MODEL_CARD；或設 AIRBNB_DATA_ROOT/AIRBNB_REPO_ROOT）
-python inference/train_final_model.py
+# 重訓（先還原 Drive 合併備份，再以參數指定路徑；佈局見 MODEL_CARD）
+python inference/restore_backup_artifacts.py --backup-dir <Drive下載目錄> --prepared-root airbnb-data
+python inference/train_final_model.py --prepared-root airbnb-data --copy-root .
 python inference/verify_portable.py
 ```
 
 ## 相關連結
 
 - GitHub 分支：https://github.com/st930312/airbnb-autoresearch/tree/experiments/review-response-2026-12-13
-- 交接修正 commit：https://github.com/st930312/airbnb-autoresearch/commit/0737ce89381405b6041ce79db721400d883564b1
+- 交接修正 commit：https://github.com/st930312/airbnb-autoresearch/commit/41819a89eb5dfbc1182f30dc8c9f7b3d9eaa434c
 - Drive：https://drive.google.com/drive/folders/194Zf0az5YiEWX0vK6aBZ43zSH6yWQZJF
 - 模型卡/輸入規格/對照表：`inference/MODEL_CARD.md`
 - 階段報告：`docs/STAGE_REPORT_2026-12-15.md`
