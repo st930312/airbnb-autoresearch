@@ -142,7 +142,7 @@ new1,Loft in Brooklyn,Brooklyn,Williamsburg,40.7081,-73.9571,Entire home/apt,2,0
 | `BACKUP_MANIFEST_2026-12-15.md` | `inference/BACKUP_MANIFEST_2026-12-15.md` | 備份清單與 SHA-256 |
 | `detailed_features_{train,valid,test}.csv`、`external_features_{train,valid,test}.csv`、`external_columns.json` | （不進 git） | 特徵表，重訓/復現用 |
 | `ga_inner_study.sqlite`、`ga_inner_trial17.json`、`ga_state.json`、`fold_manifest.json` | `docs/ga_results.json`（摘要） | 搜尋紀錄/OOF fold |
-| `ga_oof_trial{0,17,21,22,38}_pred.npz`、`base_oof_pred.npz` | （不進 git） | OOF 逐筆預測 |
+| `ga_oof_trial{0,17,21,22,38}_pred.npz`、`base_oof_pred.npz`、`validation_routing_preds.npz` | （不進 git） | OOF/validation 逐筆預測；重訓前以 `inference/restore_backup_artifacts.py` 還原逐折佈局 |
 | `STAGE_REPORT_2026-12-15.md`、`GA_HIGH_AUTONOMY_REPORT.md`、`test_stage_2026-12-15_results.json` | `docs/` 同名檔 | 階段報告 |
 | `REVIEW_REQUEST_FINAL.md` | `docs/REVIEW_REQUEST_FINAL.md` | 交接驗收請求 |
 
@@ -163,6 +163,21 @@ airbnb-data/
 ```
 
 ```bash
-python inference/train_final_model.py            # 或加 --prepared-root/--copy-root
+# 先從 Drive 合併備份還原逐折檔（base_oof_pred.npz -> oof/base_fold{0..4}.npz、
+# validation_routing_preds.npz -> detailed_oof/）；ga_high_autonomy.Data()
+# 也可直接讀合併格式 base_oof_pred.npz，routing 檔則必須還原放置。
+python inference/restore_backup_artifacts.py --backup-dir <Drive下載目錄> \
+    --prepared-root airbnb-data
+python inference/train_final_model.py --prepared-root airbnb-data --copy-root .
 python inference/verify_portable.py
 ```
+
+路徑優先序統一：`--prepared-root`/`--copy-root` 參數 >
+`AIRBNB_DATA_ROOT`/`AIRBNB_REPO_ROOT` 環境變數 > 相對預設；
+`train_final_model.py` 會把解析後的路徑以環境變數傳給
+`ga_high_autonomy.py`（其本身也認同名參數），兩邊保證一致，
+不一致時直接 assert 報錯。
+
+輸入缺值：`rating` 為數字但 `number_of_reviews` 缺失時，
+`rating_confidence` 視為缺值（NaN，與 `No rating`/`New` 相同），
+不會失敗；其餘缺值處理同上表。

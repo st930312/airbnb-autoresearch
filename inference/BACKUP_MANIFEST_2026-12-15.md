@@ -5,6 +5,7 @@ OOF 逐 fold 預測合併為每 trial 一檔（idx/pred/fold，14,531 列全覆�
 
 | Drive 檔名 | bytes | SHA-256 | 本地來源 |
 |---|---:|---|---|
+| validation_routing_preds.npz | 340571 | `f7e10cc09884f763e743e2650974cac59ff51f0b6b1afdf97fc6158c67861248` | external_features/detailed_oof/validation_routing_preds.npz（ga Data() 重訓必需；以 inference/restore_backup_artifacts.py 還原放置） |
 | base_oof_pred.npz | 349484 | `1dfa79a40764714d2e6433e3e5c2c64d7a67d1707143dd151112e51e389762c0` | external_features/oof/base_fold0-4.npz 合併 |
 | detailed_features_test.csv | 1794077 | `78c7ecbcbc6dc732419d16dfe91d99cd2f0ece1abc061fda784498fc5509e8cf` | external_features/detailed_features_test.csv |
 | detailed_features_train.csv | 8271983 | `944117c12ff5daa36b9c186b859cf1bd36aecb9d39ff8098771e14ab6c4045ca` | external_features/detailed_features_train.csv |

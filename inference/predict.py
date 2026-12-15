@@ -289,14 +289,20 @@ class Trial17Predictor:
         for op in self.meta["base_ops"]:
             if op == "numeric_bedrooms":
                 v = str(row.get("bedrooms", "")).strip()
+                bv = _num(v)
                 out.append(0.0 if v == "Studio" else
-                           math.nan if v in ("", "Not specified") else float(v))
+                           math.nan if bv is None or bv < 0 else bv)
             elif op == "rating_confidence":
                 rating = str(row.get("rating", "")).strip()
-                if rating in ("", "No rating", "New"):
+                rev = _num(row.get("number_of_reviews"))
+                if rating in ("", "No rating", "New") or rev is None or rev < 0:
+                    # Numeric rating without a review count cannot form the
+                    # confidence shrinkage; treat as missing (NaN), exactly
+                    # like "No rating"/"New" in training. validate_rows
+                    # allows number_of_reviews to be empty, so this must
+                    # not raise.
                     out.append(math.nan)
                 else:
-                    rev = float(row["number_of_reviews"])
                     out.append((rev * float(rating) + 10 * 4.5) / (rev + 10))
             elif op == "agent_borough_stay_share_residual_v1":
                 out.append(self._borough_stay_residual(row))

@@ -70,10 +70,17 @@ def main():
     root, copy = Path(args.prepared_root), Path(args.copy_root)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    # Propagate resolved roots to ga_high_autonomy (it reads these env vars
+    # at import time); CLI flags therefore win over any pre-set env vars.
+    os.environ["AIRBNB_DATA_ROOT"] = str(root)
+    os.environ["AIRBNB_REPO_ROOT"] = str(copy)
     sys.path.insert(0, str(copy))
     sys.path.insert(0, str(copy / "scripts"))
     sys.path.insert(0, str(root / "external_features" / "scripts"))
     import ga_high_autonomy as ga
+    assert Path(ga.ROOT) == root and Path(ga.COPY) == copy, (
+        f"path mismatch: ga ROOT={ga.ROOT} COPY={ga.COPY} vs "
+        f"--prepared-root={root} --copy-root={copy}")
     from core.agent_context import local_stay_share
     from core.agent_features import number, point
     from core.baseline import fit_schema

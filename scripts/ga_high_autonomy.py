@@ -21,8 +21,28 @@ from catboost import CatBoostRegressor, __version__ as cbver
 # (contains core/) via AIRBNB_REPO_ROOT; defaults are relative to this file
 # (scripts/ in the repo -> repo root is parent, data in ../airbnb-data).
 _HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("AIRBNB_DATA_ROOT", _HERE.parent / "airbnb-data"))
-COPY = Path(os.environ.get("AIRBNB_REPO_ROOT", _HERE.parent))
+
+
+def _flag_value(name):
+    """--name VALUE / --name=VALUE from argv (shared with train_final_model)."""
+    argv = sys.argv[1:]
+    for i, a in enumerate(argv):
+        if a == name and i + 1 < len(argv):
+            return argv[i + 1]
+        if a.startswith(name + "="):
+            return a.split("=", 1)[1]
+    return None
+
+
+# Priority: --prepared-root/--copy-root flag > env var > relative default.
+# train_final_model.py also exports the env vars before importing this
+# module, so both entry points resolve identical roots.
+ROOT = Path(_flag_value("--prepared-root")
+            or os.environ.get("AIRBNB_DATA_ROOT")
+            or _HERE.parent / "airbnb-data")
+COPY = Path(_flag_value("--copy-root")
+            or os.environ.get("AIRBNB_REPO_ROOT")
+            or _HERE.parent)
 sys.path.insert(0, str(COPY))
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(ROOT / "external_features" / "scripts"))
@@ -128,13 +148,39 @@ class Data:
         self.area_va = {c: num_col(ava, c) for c in AREA_COLS}
         self.matched_tr = self.det_num_tr["detailed_matched"] > 0.5
         self.matched_va = self.det_num_va["detailed_matched"] > 0.5
-        d = np.load(ROOT / "external_features" / "detailed_oof" /
-                    "validation_routing_preds.npz")
-        self.base_pred_va = d["base"]
+        routing = (ROOT / "external_features" / "detailed_oof" /
+                   "validation_routing_preds.npz")
+        if not routing.exists():
+            raise FileNotFoundError(
+                f"{routing} missing. Download validation_routing_preds.npz "
+                "from the Drive 'Airbnb AutoResearch' backup and run "
+                "inference/restore_backup_artifacts.py --backup-dir <dir> "
+                "--prepared-root <data root> to place it (see MODEL_CARD).")
+        self.base_pred_va = np.load(routing)["base"]
         bp = np.full(len(self.y), np.nan)
-        for k in range(5):
-            dd = np.load(ROOT / "external_features" / "oof" / f"base_fold{k}.npz")
+        fold_files = [ROOT / "external_features" / "oof" / f"base_fold{k}.npz"
+                      for k in range(5)]
+        if all(p.exists() for p in fold_files):
+            for p in fold_files:
+                dd = np.load(p)
+                bp[dd["idx"]] = dd["pred"]
+        else:
+            # Drive backup stores the merged format (idx/pred/fold); accept
+            # it directly, or restore per-fold files with
+            # inference/restore_backup_artifacts.py.
+            merged = ROOT / "external_features" / "oof" / "base_oof_pred.npz"
+            if not merged.exists():
+                merged = ROOT / "base_oof_pred.npz"
+            if not merged.exists():
+                raise FileNotFoundError(
+                    "base OOF predictions missing: neither "
+                    "external_features/oof/base_fold{0..4}.npz nor merged "
+                    "base_oof_pred.npz found under the data root. Download "
+                    "base_oof_pred.npz from Drive and run "
+                    "inference/restore_backup_artifacts.py (see MODEL_CARD).")
+            dd = np.load(merged)
             bp[dd["idx"]] = dd["pred"]
+        assert np.isfinite(bp).all(), "base OOF predictions incomplete"
         self.base_pred_oof = bp
         cache.write_bytes(pickle.dumps(self.__dict__))
 
@@ -1028,7 +1074,7 @@ def write_report(s):
           "與存續偏誤提醒不變。微地點價格面為 train 內 LOO 編碼，"
           "不用同一房源歷史價格。\n",
           "## 復現\n\n```\ncd <repo> && "
-          python "
+          "python "
           "scripts/"
           "ga_high_autonomy.py\n```\n"]
     (ROOT / "GA_HIGH_AUTONOMY_REPORT.md").write_text("\n".join(L))
