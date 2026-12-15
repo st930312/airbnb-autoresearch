@@ -1,0 +1,532 @@
+{
+ "authorized": "2026-12-15 10:02 CST user: test run for stage report",
+ "note": "test opened for these models; not untouched final eval afterwards; no test-based selection/tuning",
+ "base_t22_test_check": {
+  "all": {
+   "n": 3111,
+   "mae": 55.48940301263095,
+   "rmse": 137.17632754421425,
+   "r2": 0.5087984403232464,
+   "bias": -14.86117619143708
+  },
+  "p90_p99": {
+   "n": 295,
+   "mae": 176.05249037187758,
+   "rmse": 229.39656220409063,
+   "r2": -1.011916474175322,
+   "bias": -119.37630308684501
+  },
+  "matched": {
+   "n": 2008,
+   "mae": 53.570865882856,
+   "rmse": 136.01287242954976,
+   "r2": 0.5027549330661,
+   "bias": -12.555766175306207
+  },
+  "unmatched": {
+   "n": 1103,
+   "mae": 58.98207985450595,
+   "rmse": 139.26943449062344,
+   "r2": 0.5169789836029985,
+   "bias": -19.058151089343518
+  }
+ },
+ "models": {
+  "inner_trial38": {
+   "genome": {
+    "name": "g8_i12",
+    "idea": "crossover/mutation of g6_i4+g7_i10: extra=['coord'] target=log1p weight=log prune=None area=None blend=0.3",
+    "families": [
+     "physical",
+     "amenities",
+     "host",
+     "booking",
+     "text"
+    ],
+    "area": null,
+    "extra": [
+     "coord"
+    ],
+    "prune": null,
+    "target": "log1p",
+    "weight": "log",
+    "impute": "cond",
+    "blend_base": 0.3,
+    "blend_scope": "unmatched",
+    "calib": 1.01,
+    "seed": 2024,
+    "depth_delta": 0,
+    "iter_scale": 1.0
+   },
+   "params": {
+    "iterations": 2900,
+    "depth": 8,
+    "learning_rate": 0.019329719152652677,
+    "l2_leaf_reg": 2.6991376379291543,
+    "random_strength": 0.3423673240063252,
+    "bootstrap_type": "Bernoulli",
+    "grow_policy": "Depthwise",
+    "subsample": 0.8586396741565427,
+    "boosting_type": "Plain"
+   },
+   "validation": {
+    "all": {
+     "n": 3111,
+     "mae": 50.56828284561375,
+     "rmse": 131.35426668335387,
+     "r2": 0.5488384656971198,
+     "bias": -15.197069628631237
+    },
+    "p90_p99": {
+     "n": 286,
+     "mae": 154.85720582616642,
+     "rmse": 200.2566712171586,
+     "r2": -0.4146836552461415,
+     "bias": -123.27446317806951
+    },
+    "matched": {
+     "n": 1953,
+     "mae": 50.882160996866055,
+     "rmse": 144.9489314589059,
+     "r2": 0.5310641163653516,
+     "bias": -16.522686851584268
+    },
+    "unmatched": {
+     "n": 1158,
+     "mae": 50.0389183988126,
+     "rmse": 104.49364475925825,
+     "r2": 0.5981328650993456,
+     "bias": -12.961378405464332
+    }
+   },
+   "test": {
+    "all": {
+     "n": 3111,
+     "mae": 52.17053200384882,
+     "rmse": 129.5637718722464,
+     "r2": 0.5618038485801428,
+     "bias": -12.66212012782201
+    },
+    "p90_p99": {
+     "n": 295,
+     "mae": 158.34930149647408,
+     "rmse": 204.55943284391032,
+     "r2": -0.5998348693642273,
+     "bias": -109.84477619326962
+    },
+    "matched": {
+     "n": 2008,
+     "mae": 48.49784080794105,
+     "rmse": 124.0455342676983,
+     "r2": 0.5864074319458903,
+     "bias": -9.989771130442731
+    },
+    "unmatched": {
+     "n": 1103,
+     "mae": 58.85662803411428,
+     "rmse": 139.04856416044507,
+     "r2": 0.5185098351464263,
+     "bias": -17.527103615344764
+    }
+   },
+   "n_cols": 166,
+   "seconds": 828.8
+  },
+  "ga_g8_i12": {
+   "genome": {
+    "name": "g8_i12",
+    "idea": "crossover/mutation of g6_i4+g7_i10: extra=['coord'] target=log1p weight=log prune=None area=None blend=0.3",
+    "families": [
+     "physical",
+     "amenities",
+     "host",
+     "booking",
+     "text"
+    ],
+    "area": null,
+    "extra": [
+     "coord"
+    ],
+    "prune": null,
+    "target": "log1p",
+    "weight": "log",
+    "impute": "cond",
+    "blend_base": 0.3,
+    "blend_scope": "unmatched",
+    "calib": 1.01,
+    "seed": 2024,
+    "depth_delta": 0,
+    "iter_scale": 1.0
+   },
+   "params": {
+    "iterations": 1600,
+    "depth": 8,
+    "learning_rate": 0.025595482283338317,
+    "l2_leaf_reg": 5.238904685362265,
+    "random_strength": 0.25529189149723,
+    "subsample": 0.9083945832507992,
+    "bootstrap_type": "Bernoulli",
+    "grow_policy": "Depthwise",
+    "boosting_type": "Plain"
+   },
+   "validation": {
+    "all": {
+     "n": 3111,
+     "mae": 50.73028869606999,
+     "rmse": 131.44096124718425,
+     "r2": 0.5482427308054258,
+     "bias": -15.426179531783127
+    },
+    "p90_p99": {
+     "n": 286,
+     "mae": 152.78339641900513,
+     "rmse": 200.32116565655073,
+     "r2": -0.4155950248490585,
+     "bias": -125.4297957101881
+    },
+    "matched": {
+     "n": 1953,
+     "mae": 50.92701934499372,
+     "rmse": 145.00347689599786,
+     "r2": 0.5307111213464185,
+     "bias": -16.87713335119721
+    },
+    "unmatched": {
+     "n": 1158,
+     "mae": 50.39849685034626,
+     "rmse": 104.65875656065109,
+     "r2": 0.5968618704976694,
+     "bias": -12.979104566916378
+    }
+   },
+   "test": {
+    "all": {
+     "n": 3111,
+     "mae": 52.408999169892326,
+     "rmse": 129.5588041771698,
+     "r2": 0.5618374503053931,
+     "bias": -12.55737799385854
+    },
+    "p90_p99": {
+     "n": 295,
+     "mae": 158.97694806997018,
+     "rmse": 207.21256732322942,
+     "r2": -0.6416036899144708,
+     "bias": -107.77915263332997
+    },
+    "matched": {
+     "n": 2008,
+     "mae": 48.59711527706051,
+     "rmse": 122.9087022454228,
+     "r2": 0.593953543785042,
+     "bias": -9.698341717238012
+    },
+    "unmatched": {
+     "n": 1103,
+     "mae": 59.34849405366953,
+     "rmse": 140.8615162822154,
+     "r2": 0.505872390183175,
+     "bias": -17.762223726817762
+    }
+   },
+   "n_cols": 166,
+   "seconds": 457.3
+  },
+  "detailed_retained_combo": {
+   "genome": {
+    "name": "baseline_retained",
+    "idea": "retained five families, t22 params (reference)",
+    "families": [
+     "physical",
+     "amenities",
+     "host",
+     "booking",
+     "text"
+    ],
+    "area": null,
+    "extra": [],
+    "prune": null,
+    "target": "log1p",
+    "weight": "none",
+    "impute": "median",
+    "blend_base": 0,
+    "blend_scope": "all",
+    "calib": 1.0,
+    "seed": 42,
+    "depth_delta": 0,
+    "iter_scale": 1.0
+   },
+   "params": {
+    "iterations": 1600,
+    "depth": 8,
+    "learning_rate": 0.025595482283338317,
+    "l2_leaf_reg": 5.238904685362265,
+    "random_strength": 0.25529189149723,
+    "subsample": 0.9083945832507992,
+    "bootstrap_type": "Bernoulli",
+    "grow_policy": "Depthwise",
+    "boosting_type": "Plain"
+   },
+   "validation": {
+    "all": {
+     "n": 3111,
+     "mae": 51.13147920662106,
+     "rmse": 132.37138865853225,
+     "r2": 0.5418244115512718,
+     "bias": -17.402801904381185
+    },
+    "p90_p99": {
+     "n": 286,
+     "mae": 157.39228822002386,
+     "rmse": 204.64713183997978,
+     "r2": -0.47739517023084477,
+     "bias": -129.5034618717838
+    },
+    "matched": {
+     "n": 1953,
+     "mae": 51.11625393813549,
+     "rmse": 145.64415702507168,
+     "r2": 0.5265549688252942,
+     "bias": -18.409106857042968
+    },
+    "unmatched": {
+     "n": 1158,
+     "mae": 51.1571570558027,
+     "rmse": 106.29597248179853,
+     "r2": 0.5841503365973484,
+     "bias": -15.705639924632944
+    }
+   },
+   "test": {
+    "all": {
+     "n": 3111,
+     "mae": 52.5796052070072,
+     "rmse": 130.16324408971732,
+     "r2": 0.5577395315232563,
+     "bias": -15.07391451619776
+    },
+    "p90_p99": {
+     "n": 295,
+     "mae": 160.7213636440448,
+     "rmse": 207.19688822350366,
+     "r2": -0.641355269709956,
+     "bias": -116.30155838738868
+    },
+    "matched": {
+     "n": 2008,
+     "mae": 48.36239290517576,
+     "rmse": 121.5481754997278,
+     "r2": 0.6028931791016933,
+     "bias": -11.962142150231593
+    },
+    "unmatched": {
+     "n": 1103,
+     "mae": 60.25699623336943,
+     "rmse": 144.53450121563225,
+     "r2": 0.47976752476260165,
+     "bias": -20.738863664756295
+    }
+   },
+   "n_cols": 150,
+   "seconds": 298.0
+  },
+  "ga_g2_i11": {
+   "genome": {
+    "name": "g2_i11",
+    "idea": "crossover/mutation of coord_kmeans+weight_high2: extra=[] target=log1p weight=log prune=None area=None blend=0",
+    "families": [
+     "physical",
+     "amenities",
+     "host",
+     "booking",
+     "text"
+    ],
+    "area": null,
+    "extra": [],
+    "prune": null,
+    "target": "log1p",
+    "weight": "log",
+    "impute": "median",
+    "blend_base": 0,
+    "blend_scope": "all",
+    "calib": 1.02,
+    "seed": 42,
+    "depth_delta": 0,
+    "iter_scale": 1.0
+   },
+   "params": {
+    "iterations": 1600,
+    "depth": 8,
+    "learning_rate": 0.025595482283338317,
+    "l2_leaf_reg": 5.238904685362265,
+    "random_strength": 0.25529189149723,
+    "subsample": 0.9083945832507992,
+    "bootstrap_type": "Bernoulli",
+    "grow_policy": "Depthwise",
+    "boosting_type": "Plain"
+   },
+   "validation": {
+    "all": {
+     "n": 3111,
+     "mae": 51.18283539289141,
+     "rmse": 129.5653548276703,
+     "r2": 0.5610435105184188,
+     "bias": -13.06816361730773
+    },
+    "p90_p99": {
+     "n": 286,
+     "mae": 153.25543222603693,
+     "rmse": 201.7040637258316,
+     "r2": -0.43520733844903847,
+     "bias": -119.48317757561033
+    },
+    "matched": {
+     "n": 1953,
+     "mae": 51.06354700222992,
+     "rmse": 142.17769140010444,
+     "r2": 0.5488236289229557,
+     "bias": -14.356832303130437
+    },
+    "unmatched": {
+     "n": 1158,
+     "mae": 51.38401866315212,
+     "rmse": 104.9138558955789,
+     "r2": 0.5948942262117125,
+     "bias": -10.89478715494871
+    }
+   },
+   "test": {
+    "all": {
+     "n": 3111,
+     "mae": 52.743710572096965,
+     "rmse": 127.89188511695251,
+     "r2": 0.5730398216500969,
+     "bias": -10.294219152983425
+    },
+    "p90_p99": {
+     "n": 295,
+     "mae": 157.9830053950254,
+     "rmse": 208.03923146001057,
+     "r2": -0.6547280082511864,
+     "bias": -105.20750058341137
+    },
+    "matched": {
+     "n": 2008,
+     "mae": 48.80956801412627,
+     "rmse": 120.13633402024705,
+     "r2": 0.6120647813308977,
+     "bias": -7.663814206377634
+    },
+    "unmatched": {
+     "n": 1103,
+     "mae": 59.90577608107715,
+     "rmse": 140.91919627910363,
+     "r2": 0.5054676364207106,
+     "bias": -15.082843933386352
+    }
+   },
+   "n_cols": 150,
+   "seconds": 323.7
+  },
+  "ga_g4_i3": {
+   "genome": {
+    "name": "g4_i3",
+    "idea": "crossover/mutation of g1_i1+weight_log: extra=[] target=log1p weight=log prune=None area=None blend=0",
+    "families": [
+     "physical",
+     "amenities",
+     "host",
+     "booking",
+     "text",
+     "review_scores"
+    ],
+    "area": null,
+    "extra": [],
+    "prune": null,
+    "target": "log1p",
+    "weight": "log",
+    "impute": "cond",
+    "blend_base": 0,
+    "blend_scope": "all",
+    "calib": 1.0,
+    "seed": 2024,
+    "depth_delta": -1,
+    "iter_scale": 1.25
+   },
+   "params": {
+    "iterations": 1600,
+    "depth": 8,
+    "learning_rate": 0.025595482283338317,
+    "l2_leaf_reg": 5.238904685362265,
+    "random_strength": 0.25529189149723,
+    "subsample": 0.9083945832507992,
+    "bootstrap_type": "Bernoulli",
+    "grow_policy": "Depthwise",
+    "boosting_type": "Plain"
+   },
+   "validation": {
+    "all": {
+     "n": 3111,
+     "mae": 51.10404271900496,
+     "rmse": 129.14194670216722,
+     "r2": 0.5639077647983773,
+     "bias": -16.54895446831782
+    },
+    "p90_p99": {
+     "n": 286,
+     "mae": 156.25922896784195,
+     "rmse": 202.63567823076852,
+     "r2": -0.44849559553087737,
+     "bias": -128.65475393934227
+    },
+    "matched": {
+     "n": 1953,
+     "mae": 51.18862915018088,
+     "rmse": 141.06038277166695,
+     "r2": 0.5558869380878755,
+     "bias": -17.552033301404915
+    },
+    "unmatched": {
+     "n": 1158,
+     "mae": 50.961385292332636,
+     "rmse": 106.04887673572257,
+     "r2": 0.5860814587011807,
+     "bias": -14.85723343116835
+    }
+   },
+   "test": {
+    "all": {
+     "n": 3111,
+     "mae": 52.85983747257644,
+     "rmse": 130.22020341107708,
+     "r2": 0.5573523812478747,
+     "bias": -13.147882016455352
+    },
+    "p90_p99": {
+     "n": 295,
+     "mae": 163.88533642447783,
+     "rmse": 216.77231658268528,
+     "r2": -0.7965684724241342,
+     "bias": -105.66276717588529
+    },
+    "matched": {
+     "n": 2008,
+     "mae": 48.56789893107676,
+     "rmse": 122.73995489848038,
+     "r2": 0.5950677403269242,
+     "bias": -9.883321041172296
+    },
+    "unmatched": {
+     "n": 1103,
+     "mae": 60.67326683915065,
+     "rmse": 142.83571182922847,
+     "r2": 0.4919247844077438,
+     "bias": -19.090981235284342
+    }
+   },
+   "n_cols": 159,
+   "seconds": 288.9
+  }
+ },
+ "seconds": 2353.9
+}
