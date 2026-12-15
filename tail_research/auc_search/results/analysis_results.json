@@ -1,0 +1,1446 @@
+{
+ "stop_reason": "success_auc_gt_0.75_parsimonious_after_gen3",
+ "eval_count": 92,
+ "gen": 3,
+ "restarts": 0,
+ "gen_best_history": [
+  0.8100325688073394,
+  0.8100325688073394,
+  0.8323606014271152,
+  0.8323606014271152
+ ],
+ "pareto": [
+  {
+   "auc": 0.730526885830785,
+   "fitness": 0.7279268858307849,
+   "fold_aucs": [
+    0.7279541446208113,
+    0.7941006362058993,
+    0.6837593011970237,
+    0.7400109469074986,
+    0.7414343182133444
+   ],
+   "nfeat": 13,
+   "features": [
+    "license",
+    "numeric_bedrooms",
+    "agent_recent_established_v1",
+    "amenities_count",
+    "amenities_luxury_count",
+    "availability_90",
+    "number_of_reviews_l30d",
+    "maximum_nights_avg_ntm",
+    "description_len",
+    "desc_kw_historic",
+    "dist_fidi",
+    "kmeans32",
+    "eng_inv_dist_fidi_x_luxury"
+   ],
+   "params": {
+    "iterations": 500,
+    "depth": 5,
+    "lr": 0.05,
+    "l2": 3.0,
+    "balanced": true
+   },
+   "origin": "random_seed",
+   "gen": 0
+  },
+  {
+   "auc": 0.794756625891947,
+   "fitness": 0.788756625891947,
+   "fold_aucs": [
+    0.7802028218694885,
+    0.8482745324850588,
+    0.7462525611991804,
+    0.7739463601532567,
+    0.8526841448189763
+   ],
+   "nfeat": 30,
+   "features": [
+    "neighbourhood",
+    "latitude",
+    "number_of_reviews",
+    "bedrooms",
+    "agent_review_age_cap_v1",
+    "guests_included",
+    "amen_doorman",
+    "amen_hot_tub",
+    "amen_washer",
+    "amen_keypad",
+    "amen_crib",
+    "amen_sauna",
+    "amen_dining_table",
+    "availability_60",
+    "desc_kw_luxury",
+    "desc_kw_loft",
+    "desc_kw_quiet",
+    "desc_kw_garden",
+    "desc_kw_gym",
+    "desc_kw_private_entrance",
+    "desc_kw_pet",
+    "desc_kw_furnished",
+    "lon2",
+    "dist_harlem",
+    "kmeans_dist",
+    "eng_amen_per_accomm",
+    "eng_bath_x_bedrooms",
+    "eng_inv_dist_fidi",
+    "eng_private_bath_x_accomm",
+    "eng_amen_count_x_bath"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 5,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": false
+   },
+   "origin": "ga_child",
+   "gen": 1
+  },
+  {
+   "auc": 0.7929791029561671,
+   "fitness": 0.7871791029561671,
+   "fold_aucs": [
+    0.7865961199294532,
+    0.8342008868324657,
+    0.7264100075487976,
+    0.7823389892355409,
+    0.8802885282286032
+   ],
+   "nfeat": 29,
+   "features": [
+    "number_of_reviews",
+    "calculated_host_listings_count",
+    "numeric_bedrooms",
+    "agent_density_20_v1",
+    "amenities_count",
+    "amen_elevator",
+    "amen_lockbox",
+    "amen_keypad",
+    "amen_crib",
+    "amen_wine_glasses",
+    "hosts_time_as_host_years",
+    "host_verifications_count",
+    "estimated_occupancy_l365d",
+    "desc_kw_quiet",
+    "desc_kw_garden",
+    "desc_kw_doorman",
+    "desc_kw_gym",
+    "desc_kw_charming",
+    "desc_kw_pet",
+    "lat",
+    "lon",
+    "dist_times_sq",
+    "eng_amen_per_accomm",
+    "eng_accomm_x_bath",
+    "eng_beds_x_bath",
+    "eng_kw_luxury_x_amen",
+    "eng_rating_x_reviews",
+    "eng_inv_dist_williamsburg",
+    "eng_luxury_count_sq"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": false
+   },
+   "origin": "ga_child",
+   "gen": 1
+  },
+  {
+   "auc": 0.794756625891947,
+   "fitness": 0.788756625891947,
+   "fold_aucs": [
+    0.7802028218694885,
+    0.8482745324850588,
+    0.7462525611991804,
+    0.7739463601532567,
+    0.8526841448189763
+   ],
+   "nfeat": 30,
+   "features": [
+    "neighbourhood",
+    "latitude",
+    "number_of_reviews",
+    "bedrooms",
+    "agent_review_age_cap_v1",
+    "guests_included",
+    "amen_doorman",
+    "amen_hot_tub",
+    "amen_washer",
+    "amen_keypad",
+    "amen_crib",
+    "amen_sauna",
+    "amen_dining_table",
+    "availability_60",
+    "desc_kw_luxury",
+    "desc_kw_loft",
+    "desc_kw_quiet",
+    "desc_kw_garden",
+    "desc_kw_gym",
+    "desc_kw_private_entrance",
+    "desc_kw_pet",
+    "desc_kw_furnished",
+    "lon2",
+    "dist_harlem",
+    "kmeans_dist",
+    "eng_amen_per_accomm",
+    "eng_bath_x_bedrooms",
+    "eng_inv_dist_fidi",
+    "eng_private_bath_x_accomm",
+    "eng_amen_count_x_bath"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 5,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": false
+   },
+   "origin": "elite",
+   "gen": 2
+  },
+  {
+   "auc": 0.8403606014271152,
+   "fitness": 0.8323606014271152,
+   "fold_aucs": [
+    0.8302469135802469,
+    0.879313668787353,
+    0.7903591070850857,
+    0.8474730888523992,
+    0.8826466916354557
+   ],
+   "nfeat": 40,
+   "features": [
+    "neighbourhood",
+    "room_type",
+    "calculated_host_listings_count",
+    "license",
+    "baths",
+    "agent_property_from_title_v1",
+    "agent_review_age_cap_v1",
+    "agent_recent_established_v1",
+    "accommodates",
+    "detailed_bedrooms",
+    "guests_included",
+    "amen_doorman",
+    "amen_pool",
+    "amen_lockbox",
+    "amen_keypad",
+    "amen_smoke_alarm",
+    "amen_luggage_dropoff",
+    "amen_shampoo",
+    "amen_ethernet",
+    "amen_dining_table",
+    "maximum_nights_capped",
+    "availability_30",
+    "number_of_reviews_l30d",
+    "name_len",
+    "desc_kw_balcony",
+    "desc_kw_doorman",
+    "desc_kw_gym",
+    "desc_kw_pet",
+    "desc_kw_washer",
+    "lon2",
+    "dist_times_sq",
+    "kmeans_dist",
+    "kmeans_margin",
+    "eng_luxury_amen_x_accomm",
+    "eng_desc_len_x_kw",
+    "eng_superhost_x_listings",
+    "eng_inv_dist_williamsburg_x_luxury",
+    "eng_private_bath_x_accomm",
+    "eng_amen_count_x_bath",
+    "eng_verif_x_super"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": true
+   },
+   "origin": "ga_child",
+   "gen": 2
+  },
+  {
+   "auc": 0.7619266055045871,
+   "fitness": 0.7579266055045871,
+   "fold_aucs": [
+    0.7766754850088183,
+    0.8220551378446115,
+    0.6924404184190661,
+    0.7422003284072249,
+    0.8395061728395061
+   ],
+   "nfeat": 20,
+   "features": [
+    "latitude",
+    "agent_review_age_cap_v1",
+    "amen_keypad",
+    "amen_crib",
+    "amen_dining_table",
+    "hosts_time_as_host_years",
+    "desc_kw_quiet",
+    "desc_kw_garden",
+    "desc_kw_gym",
+    "desc_kw_pet",
+    "desc_kw_furnished",
+    "lon2",
+    "dist_harlem",
+    "kmeans_dist",
+    "eng_amen_per_accomm",
+    "eng_beds_x_bath",
+    "eng_rating_x_reviews",
+    "eng_inv_dist_fidi",
+    "eng_private_bath_x_accomm",
+    "eng_amen_count_x_bath"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": false
+   },
+   "origin": "ga_child",
+   "gen": 2
+  },
+  {
+   "auc": 0.7906664118246687,
+   "fitness": 0.7858664118246687,
+   "fold_aucs": [
+    0.8236331569664903,
+    0.8368999421631,
+    0.731694165857867,
+    0.7547892720306514,
+    0.8488001109723956
+   ],
+   "nfeat": 24,
+   "features": [
+    "neighbourhood",
+    "calculated_host_listings_count",
+    "agent_review_age_cap_v1",
+    "amen_elevator",
+    "amen_hot_tub",
+    "amen_washer",
+    "amen_keypad",
+    "amen_crib",
+    "amen_wine_glasses",
+    "availability_60",
+    "estimated_occupancy_l365d",
+    "desc_kw_quiet",
+    "desc_kw_garden",
+    "desc_kw_doorman",
+    "desc_kw_gym",
+    "desc_kw_pet",
+    "lon",
+    "lon2",
+    "dist_times_sq",
+    "dist_harlem",
+    "eng_amen_per_accomm",
+    "eng_accomm_x_bath",
+    "eng_inv_dist_fidi",
+    "eng_private_bath_x_accomm"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": false
+   },
+   "origin": "ga_child",
+   "gen": 2
+  },
+  {
+   "auc": 0.8403606014271152,
+   "fitness": 0.8323606014271152,
+   "fold_aucs": [
+    0.8302469135802469,
+    0.879313668787353,
+    0.7903591070850857,
+    0.8474730888523992,
+    0.8826466916354557
+   ],
+   "nfeat": 40,
+   "features": [
+    "neighbourhood",
+    "room_type",
+    "calculated_host_listings_count",
+    "license",
+    "baths",
+    "agent_property_from_title_v1",
+    "agent_review_age_cap_v1",
+    "agent_recent_established_v1",
+    "accommodates",
+    "detailed_bedrooms",
+    "guests_included",
+    "amen_doorman",
+    "amen_pool",
+    "amen_lockbox",
+    "amen_keypad",
+    "amen_smoke_alarm",
+    "amen_luggage_dropoff",
+    "amen_shampoo",
+    "amen_ethernet",
+    "amen_dining_table",
+    "maximum_nights_capped",
+    "availability_30",
+    "number_of_reviews_l30d",
+    "name_len",
+    "desc_kw_balcony",
+    "desc_kw_doorman",
+    "desc_kw_gym",
+    "desc_kw_pet",
+    "desc_kw_washer",
+    "lon2",
+    "dist_times_sq",
+    "kmeans_dist",
+    "kmeans_margin",
+    "eng_luxury_amen_x_accomm",
+    "eng_desc_len_x_kw",
+    "eng_superhost_x_listings",
+    "eng_inv_dist_williamsburg_x_luxury",
+    "eng_private_bath_x_accomm",
+    "eng_amen_count_x_bath",
+    "eng_verif_x_super"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": true
+   },
+   "origin": "elite",
+   "gen": 3
+  },
+  {
+   "auc": 0.7909849643221203,
+   "fitness": 0.7853849643221202,
+   "fold_aucs": [
+    0.7821869488536155,
+    0.8301523038365144,
+    0.7505661598188289,
+    0.7786900200693304,
+    0.8428353447080039
+   ],
+   "nfeat": 28,
+   "features": [
+    "number_of_reviews",
+    "calculated_host_listings_count",
+    "beds",
+    "agent_density_20_v1",
+    "agent_review_age_cap_v1",
+    "amenities_luxury_count",
+    "amen_hot_tub",
+    "amen_self_checkin",
+    "amen_keypad",
+    "amen_pets_allowed",
+    "amen_crib",
+    "hosts_time_as_host_years",
+    "host_listings_count",
+    "availability_60",
+    "number_of_reviews_l30d",
+    "name_len",
+    "desc_kw_brownstone",
+    "desc_kw_garden",
+    "desc_kw_gym",
+    "lon2",
+    "dist_times_sq",
+    "kmeans_dist",
+    "eng_amen_per_accomm",
+    "eng_superhost_x_listings",
+    "eng_rating_x_reviews",
+    "eng_inv_dist_fidi",
+    "eng_inv_dist_williamsburg",
+    "eng_luxury_count_sq"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 5,
+    "lr": 0.05,
+    "l2": 3.0,
+    "balanced": true
+   },
+   "origin": "ga_child",
+   "gen": 3
+  },
+  {
+   "auc": 0.8382995667686035,
+   "fitness": 0.8320995667686035,
+   "fold_aucs": [
+    0.8231922398589065,
+    0.8862540967804126,
+    0.815755418958266,
+    0.819740923189199,
+    0.8701622971285893
+   ],
+   "nfeat": 31,
+   "features": [
+    "neighbourhood",
+    "room_type",
+    "calculated_host_listings_count",
+    "baths",
+    "agent_property_from_title_v1",
+    "agent_review_age_cap_v1",
+    "agent_recent_established_v1",
+    "accommodates",
+    "detailed_bedrooms",
+    "amen_elevator",
+    "amen_washer",
+    "amen_keypad",
+    "amen_smoke_alarm",
+    "amen_ethernet",
+    "amen_wine_glasses",
+    "amen_dining_table",
+    "maximum_nights_capped",
+    "availability_60",
+    "name_len",
+    "desc_kw_balcony",
+    "desc_kw_doorman",
+    "desc_kw_gym",
+    "desc_kw_pet",
+    "lon2",
+    "dist_times_sq",
+    "dist_harlem",
+    "eng_desc_len_x_kw",
+    "eng_superhost_x_listings",
+    "eng_latlon_x_accomm",
+    "eng_private_bath_x_accomm",
+    "eng_verif_x_super"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": false
+   },
+   "origin": "ga_child",
+   "gen": 3
+  }
+ ],
+ "picks": {
+  "best_parsimonious": {
+   "key": "f8601d6ea85d2d60",
+   "auc": 0.8403606014271152,
+   "fitness": 0.8323606014271152,
+   "fold_aucs": [
+    0.8302469135802469,
+    0.879313668787353,
+    0.7903591070850857,
+    0.8474730888523992,
+    0.8826466916354557
+   ],
+   "nfeat": 40,
+   "features": [
+    "neighbourhood",
+    "room_type",
+    "calculated_host_listings_count",
+    "license",
+    "baths",
+    "agent_property_from_title_v1",
+    "agent_review_age_cap_v1",
+    "agent_recent_established_v1",
+    "accommodates",
+    "detailed_bedrooms",
+    "guests_included",
+    "amen_doorman",
+    "amen_pool",
+    "amen_lockbox",
+    "amen_keypad",
+    "amen_smoke_alarm",
+    "amen_luggage_dropoff",
+    "amen_shampoo",
+    "amen_ethernet",
+    "amen_dining_table",
+    "maximum_nights_capped",
+    "availability_30",
+    "number_of_reviews_l30d",
+    "name_len",
+    "desc_kw_balcony",
+    "desc_kw_doorman",
+    "desc_kw_gym",
+    "desc_kw_pet",
+    "desc_kw_washer",
+    "lon2",
+    "dist_times_sq",
+    "kmeans_dist",
+    "kmeans_margin",
+    "eng_luxury_amen_x_accomm",
+    "eng_desc_len_x_kw",
+    "eng_superhost_x_listings",
+    "eng_inv_dist_williamsburg_x_luxury",
+    "eng_private_bath_x_accomm",
+    "eng_amen_count_x_bath",
+    "eng_verif_x_super"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": true
+   },
+   "origin": "ga_child",
+   "gen": 2,
+   "targets": {
+    "primary_999_2500_vs_306_999": {
+     "n_pos": 120,
+     "n_neg": 1308,
+     "auc": 0.8403606014271152,
+     "ci95": [
+      0.8044213493883792,
+      0.8726390481651376
+     ]
+    },
+    "gt999_vs_rest": {
+     "n_pos": 141,
+     "n_neg": 14390,
+     "auc": 0.9275373461673049,
+     "ci95": [
+      0.9037216176521323,
+      0.9477405137531482
+     ]
+    },
+    "lux_vs_le999_excl_gt2500": {
+     "n_pos": 120,
+     "n_neg": 14390,
+     "auc": 0.9257962705582581,
+     "ci95": [
+      0.8988491718786193,
+      0.9479037091730368
+     ]
+    },
+    "gt306_vs_rest": {
+     "n_pos": 1449,
+     "n_neg": 13082,
+     "auc": 0.6979711980775507,
+     "ci95": [
+      0.6819343314543324,
+      0.7132899751411413
+     ]
+    },
+    "gt500_vs_306_500": {
+     "n_pos": 506,
+     "n_neg": 943,
+     "auc": 0.7301397021531651,
+     "ci95": [
+      0.7022173996873152,
+      0.7562736032928296
+     ]
+    }
+   },
+   "precision_recall_primary": {
+    "0.3": {
+     "tp": 94,
+     "fp": 327,
+     "fn": 26,
+     "precision": 0.22327790973871733,
+     "recall": 0.7833333333333333
+    },
+    "0.5": {
+     "tp": 62,
+     "fp": 135,
+     "fn": 58,
+     "precision": 0.3147208121827411,
+     "recall": 0.5166666666666667
+    },
+    "0.7": {
+     "tp": 34,
+     "fp": 36,
+     "fn": 86,
+     "precision": 0.4857142857142857,
+     "recall": 0.2833333333333333
+    },
+    "0.9": {
+     "tp": 8,
+     "fp": 1,
+     "fn": 112,
+     "precision": 0.8888888888888888,
+     "recall": 0.06666666666666667
+    }
+   },
+   "prob_gt2500_median": 0.5258914200199214,
+   "prob_gt2500_mean": 0.5111321413191773
+  },
+  "best_auc": {
+   "key": "f8601d6ea85d2d60",
+   "auc": 0.8403606014271152,
+   "fitness": 0.8323606014271152,
+   "fold_aucs": [
+    0.8302469135802469,
+    0.879313668787353,
+    0.7903591070850857,
+    0.8474730888523992,
+    0.8826466916354557
+   ],
+   "nfeat": 40,
+   "features": [
+    "neighbourhood",
+    "room_type",
+    "calculated_host_listings_count",
+    "license",
+    "baths",
+    "agent_property_from_title_v1",
+    "agent_review_age_cap_v1",
+    "agent_recent_established_v1",
+    "accommodates",
+    "detailed_bedrooms",
+    "guests_included",
+    "amen_doorman",
+    "amen_pool",
+    "amen_lockbox",
+    "amen_keypad",
+    "amen_smoke_alarm",
+    "amen_luggage_dropoff",
+    "amen_shampoo",
+    "amen_ethernet",
+    "amen_dining_table",
+    "maximum_nights_capped",
+    "availability_30",
+    "number_of_reviews_l30d",
+    "name_len",
+    "desc_kw_balcony",
+    "desc_kw_doorman",
+    "desc_kw_gym",
+    "desc_kw_pet",
+    "desc_kw_washer",
+    "lon2",
+    "dist_times_sq",
+    "kmeans_dist",
+    "kmeans_margin",
+    "eng_luxury_amen_x_accomm",
+    "eng_desc_len_x_kw",
+    "eng_superhost_x_listings",
+    "eng_inv_dist_williamsburg_x_luxury",
+    "eng_private_bath_x_accomm",
+    "eng_amen_count_x_bath",
+    "eng_verif_x_super"
+   ],
+   "params": {
+    "iterations": 300,
+    "depth": 6,
+    "lr": 0.03,
+    "l2": 10.0,
+    "balanced": true
+   },
+   "origin": "ga_child",
+   "gen": 2,
+   "targets": {
+    "primary_999_2500_vs_306_999": {
+     "n_pos": 120,
+     "n_neg": 1308,
+     "auc": 0.8403606014271152,
+     "ci95": [
+      0.8036821483180427,
+      0.8735934314475025
+     ]
+    },
+    "gt999_vs_rest": {
+     "n_pos": 141,
+     "n_neg": 14390,
+     "auc": 0.9275373461673049,
+     "ci95": [
+      0.9049947757258537,
+      0.9473755908111918
+     ]
+    },
+    "lux_vs_le999_excl_gt2500": {
+     "n_pos": 120,
+     "n_neg": 14390,
+     "auc": 0.9257962705582581,
+     "ci95": [
+      0.9001141707204077,
+      0.9492659833217512
+     ]
+    },
+    "gt306_vs_rest": {
+     "n_pos": 1449,
+     "n_neg": 13082,
+     "auc": 0.6979711980775507,
+     "ci95": [
+      0.6830521439380774,
+      0.7128857654678896
+     ]
+    },
+    "gt500_vs_306_500": {
+     "n_pos": 506,
+     "n_neg": 943,
+     "auc": 0.7301397021531651,
+     "ci95": [
+      0.7035266096345445,
+      0.756191031063086
+     ]
+    }
+   },
+   "precision_recall_primary": {
+    "0.3": {
+     "tp": 94,
+     "fp": 327,
+     "fn": 26,
+     "precision": 0.22327790973871733,
+     "recall": 0.7833333333333333
+    },
+    "0.5": {
+     "tp": 62,
+     "fp": 135,
+     "fn": 58,
+     "precision": 0.3147208121827411,
+     "recall": 0.5166666666666667
+    },
+    "0.7": {
+     "tp": 34,
+     "fp": 36,
+     "fn": 86,
+     "precision": 0.4857142857142857,
+     "recall": 0.2833333333333333
+    },
+    "0.9": {
+     "tp": 8,
+     "fp": 1,
+     "fn": 112,
+     "precision": 0.8888888888888888,
+     "recall": 0.06666666666666667
+    }
+   },
+   "prob_gt2500_median": 0.5258914200199214,
+   "prob_gt2500_mean": 0.5111321413191773
+  },
+  "full194": {
+   "key": "ffe892e04b4c1beb",
+   "auc": 0.8324350152905199,
+   "fitness": 0.7936350152905198,
+   "fold_aucs": [
+    0.8564814814814815,
+    0.8970503181029497,
+    0.8075056615981883,
+    0.7978471081919358,
+    0.8453322236093772
+   ],
+   "nfeat": 194,
+   "features": [
+    "neighbourhood_group",
+    "neighbourhood",
+    "latitude",
+    "longitude",
+    "room_type",
+    "number_of_reviews",
+    "last_review",
+    "reviews_per_month",
+    "calculated_host_listings_count",
+    "availability_365",
+    "number_of_reviews_ltm",
+    "license",
+    "rating",
+    "bedrooms",
+    "beds",
+    "baths",
+    "numeric_bedrooms",
+    "rating_confidence",
+    "agent_borough_stay_share_residual_v1",
+    "agent_density_20_v1",
+    "agent_extra_beds_v1",
+    "agent_property_from_title_v1",
+    "agent_review_age_cap_v1",
+    "agent_stay_tier_v1",
+    "agent_recent_established_v1",
+    "agent_reviews_capacity_v1",
+    "agent_cell_license_mix_v1",
+    "agent_bath_privacy_v1",
+    "accommodates",
+    "bathrooms_num",
+    "bath_shared",
+    "bath_private",
+    "detailed_bedrooms",
+    "detailed_beds",
+    "guests_included",
+    "accommodates_per_bedroom",
+    "beds_per_accommodates",
+    "amenities_count",
+    "amenities_luxury_count",
+    "amen_doorman",
+    "amen_elevator",
+    "amen_gym",
+    "amen_pool",
+    "amen_hot_tub",
+    "amen_rooftop",
+    "amen_washer",
+    "amen_dryer",
+    "amen_dishwasher",
+    "amen_air_conditioning",
+    "amen_heating",
+    "amen_dedicated_workspace",
+    "amen_free_parking",
+    "amen_paid_parking",
+    "amen_bathtub",
+    "amen_fireplace",
+    "amen_kitchen",
+    "amen_wifi",
+    "amen_tv",
+    "amen_self_checkin",
+    "amen_lockbox",
+    "amen_smart_lock",
+    "amen_keypad",
+    "amen_private_entrance",
+    "amen_patio_balcony",
+    "amen_backyard",
+    "amen_garden",
+    "amen_bbq",
+    "amen_coffee_maker",
+    "amen_microwave",
+    "amen_refrigerator",
+    "amen_oven",
+    "amen_stove",
+    "amen_hair_dryer",
+    "amen_iron",
+    "amen_hangers",
+    "amen_essentials",
+    "amen_smoke_alarm",
+    "amen_carbon_monoxide",
+    "amen_first_aid",
+    "amen_fire_extinguisher",
+    "amen_long_term_stays",
+    "amen_luggage_dropoff",
+    "amen_pets_allowed",
+    "amen_crib",
+    "amen_high_chair",
+    "amen_sound_system",
+    "amen_piano",
+    "amen_sauna",
+    "amen_building_staff",
+    "amen_window_ac",
+    "amen_central_ac",
+    "amen_ceiling_fan",
+    "amen_portable_fan",
+    "amen_cleaning_products",
+    "amen_shampoo",
+    "amen_body_soap",
+    "amen_hot_water",
+    "amen_bed_linens",
+    "amen_extra_pillows_blankets",
+    "amen_room_darkening_shades",
+    "amen_ethernet",
+    "amen_pocket_wifi",
+    "amen_breakfast",
+    "amen_wine_glasses",
+    "amen_dining_table",
+    "amen_desk",
+    "host_since_year",
+    "hosts_time_as_host_years",
+    "host_is_superhost",
+    "host_listings_count",
+    "host_total_listings_count",
+    "host_identity_verified",
+    "host_has_profile_pic",
+    "host_verifications_count",
+    "detailed_calculated_host_listings_count",
+    "maximum_nights_capped",
+    "availability_30",
+    "availability_60",
+    "availability_90",
+    "availability_eoy",
+    "number_of_reviews_l30d",
+    "number_of_reviews_ly",
+    "estimated_occupancy_l365d",
+    "instant_bookable",
+    "minimum_nights_avg_ntm",
+    "maximum_nights_avg_ntm",
+    "description_len",
+    "description_words",
+    "name_len",
+    "desc_kw_luxury",
+    "desc_kw_penthouse",
+    "desc_kw_brownstone",
+    "desc_kw_loft",
+    "desc_kw_sunny",
+    "desc_kw_spacious",
+    "desc_kw_renovated",
+    "desc_kw_modern",
+    "desc_kw_cozy",
+    "desc_kw_quiet",
+    "desc_kw_rooftop",
+    "desc_kw_terrace",
+    "desc_kw_balcony",
+    "desc_kw_garden",
+    "desc_kw_fireplace",
+    "desc_kw_doorman",
+    "desc_kw_elevator",
+    "desc_kw_gym",
+    "desc_kw_pool",
+    "desc_kw_view",
+    "desc_kw_skyline",
+    "desc_kw_historic",
+    "desc_kw_charming",
+    "desc_kw_bright",
+    "desc_kw_private_entrance",
+    "desc_kw_self_check",
+    "desc_kw_pet",
+    "desc_kw_family",
+    "desc_kw_romantic",
+    "desc_kw_stylish",
+    "desc_kw_elegant",
+    "desc_kw_stunning",
+    "desc_kw_beautiful",
+    "desc_kw_newly",
+    "desc_kw_designer",
+    "desc_kw_townhouse",
+    "desc_kw_duplex",
+    "desc_kw_triplex",
+    "desc_kw_basement",
+    "desc_kw_attic",
+    "desc_kw_furnished",
+    "desc_kw_utilities_included",
+    "desc_kw_all_utilities",
+    "desc_kw_washer",
+    "desc_kw_laundry",
+    "desc_kw_dishwasher",
+    "desc_kw_workspace",
+    "desc_kw_desk",
+    "detailed_matched",
+    "lat",
+    "lon",
+    "latlon",
+    "lat2",
+    "lon2",
+    "dist_times_sq",
+    "dist_central_park",
+    "dist_williamsburg",
+    "dist_astoria",
+    "dist_harlem",
+    "dist_prospect",
+    "dist_fidi",
+    "dist_ues",
+    "kmeans32",
+    "kmeans_dist",
+    "kmeans_margin"
+   ],
+   "params": {
+    "iterations": 500,
+    "depth": 6,
+    "lr": 0.05,
+    "l2": 3.0,
+    "balanced": true
+   },
+   "origin": "full194",
+   "gen": 0,
+   "targets": {
+    "primary_999_2500_vs_306_999": {
+     "n_pos": 120,
+     "n_neg": 1308,
+     "auc": 0.8324350152905199,
+     "ci95": [
+      0.7906810652395515,
+      0.871073999745158
+     ]
+    },
+    "gt999_vs_rest": {
+     "n_pos": 141,
+     "n_neg": 14390,
+     "auc": 0.9039763626237685,
+     "ci95": [
+      0.8750092164081638,
+      0.92820409415522
+     ]
+    },
+    "lux_vs_le999_excl_gt2500": {
+     "n_pos": 120,
+     "n_neg": 14390,
+     "auc": 0.9119342135742414,
+     "ci95": [
+      0.8815414929349085,
+      0.9385594162612925
+     ]
+    },
+    "gt306_vs_rest": {
+     "n_pos": 1449,
+     "n_neg": 13082,
+     "auc": 0.6955258802337098,
+     "ci95": [
+      0.6804510559765873,
+      0.7095311239008519
+     ]
+    },
+    "gt500_vs_306_500": {
+     "n_pos": 506,
+     "n_neg": 943,
+     "auc": 0.6977562987521952,
+     "ci95": [
+      0.668973170312559,
+      0.7276155382493849
+     ]
+    }
+   },
+   "precision_recall_primary": {
+    "0.3": {
+     "tp": 54,
+     "fp": 75,
+     "fn": 66,
+     "precision": 0.4186046511627907,
+     "recall": 0.45
+    },
+    "0.5": {
+     "tp": 42,
+     "fp": 32,
+     "fn": 78,
+     "precision": 0.5675675675675675,
+     "recall": 0.35
+    },
+    "0.7": {
+     "tp": 24,
+     "fp": 12,
+     "fn": 96,
+     "precision": 0.6666666666666666,
+     "recall": 0.2
+    },
+    "0.9": {
+     "tp": 15,
+     "fp": 2,
+     "fn": 105,
+     "precision": 0.8823529411764706,
+     "recall": 0.125
+    }
+   },
+   "prob_gt2500_median": 0.06701538129967259,
+   "prob_gt2500_mean": 0.17866803245193622
+  }
+ },
+ "routing_oof": {
+  "chosen": {
+   "0": [
+    "calib_mult",
+    [
+     0.1
+    ]
+   ],
+   "1": [
+    "calib_mult",
+    [
+     0.1
+    ]
+   ],
+   "2": [
+    "calib_mult",
+    [
+     0.05
+    ]
+   ],
+   "3": [
+    "calib_mult",
+    [
+     0.05
+    ]
+   ],
+   "4": [
+    "calib_mult",
+    [
+     0.05
+    ]
+   ]
+  },
+  "chosen_full194": {
+   "0": [
+    "calib_mult",
+    [
+     0.2
+    ]
+   ],
+   "1": [
+    "calib_mult",
+    [
+     0.2
+    ]
+   ],
+   "2": [
+    "calib_mult",
+    [
+     0.2
+    ]
+   ],
+   "3": [
+    "calib_mult",
+    [
+     0.2
+    ]
+   ],
+   "4": [
+    "calib_mult",
+    [
+     0.2
+    ]
+   ]
+  },
+  "trial17": {
+   "overall": {
+    "n": 14531,
+    "mae": 64.61929666966564,
+    "bias": -27.672828872688314,
+    "rmse": 866.6099450970449,
+    "r2": 0.027174872868845124
+   },
+   "P0-P50": {
+    "n": 7319,
+    "mae": 23.05341185587148,
+    "bias": 15.62226054008696
+   },
+   "P50-P90": {
+    "n": 5763,
+    "mae": 44.17599024508045,
+    "bias": -7.597285482641246
+   },
+   "P0-P90": {
+    "n": 13082,
+    "mae": 32.3585195807615,
+    "bias": 5.393377821161517
+   },
+   "P90-P99": {
+    "n": 1308,
+    "mae": 166.70069025068443,
+    "bias": -134.13316273551365
+   },
+   "P99+": {
+    "n": 141,
+    "mae": 2110.8109496701722,
+    "bias": -2107.970696080972
+   },
+   "999-2500": {
+    "n": 120,
+    "mae": 752.4165154963268,
+    "bias": -749.0792175290168
+   },
+   ">2500": {
+    "n": 21,
+    "mae": 9873.064859235003,
+    "bias": -9873.064859235003
+   }
+  },
+  "routed_parsimonious": {
+   "overall": {
+    "n": 14531,
+    "mae": 64.62647745390477,
+    "bias": -25.866888668784906,
+    "rmse": 866.3496477011086,
+    "r2": 0.027759186075065223
+   },
+   "P0-P50": {
+    "n": 7319,
+    "mae": 23.475573952082723,
+    "bias": 16.354855293855326
+   },
+   "P50-P90": {
+    "n": 5763,
+    "mae": 44.529729741447674,
+    "bias": -6.007279849090661
+   },
+   "P0-P90": {
+    "n": 13082,
+    "mae": 32.750539539463105,
+    "bias": 6.503686907614864
+   },
+   "P90-P99": {
+    "n": 1308,
+    "mae": 165.11586756881158,
+    "bias": -128.21521602141664
+   },
+   "P99+": {
+    "n": 141,
+    "mae": 2089.8810698399175,
+    "bias": -2079.7694242235334
+   },
+   "999-2500": {
+    "n": 120,
+    "mae": 732.2786403643154,
+    "bias": -720.3974567650638
+   },
+   ">2500": {
+    "n": 21,
+    "mae": 9847.609238271929,
+    "bias": -9847.609238271929
+   }
+  },
+  "routed_full194": {
+   "overall": {
+    "n": 14531,
+    "mae": 64.44048979335541,
+    "bias": -26.035729760408383,
+    "rmse": 866.2540605264958,
+    "r2": 0.027973715222393336
+   },
+   "P0-P50": {
+    "n": 7319,
+    "mae": 23.268031346014368,
+    "bias": 15.950156303056195
+   },
+   "P50-P90": {
+    "n": 5763,
+    "mae": 44.53396698961378,
+    "bias": -6.697036667495823
+   },
+   "P0-P90": {
+    "n": 13082,
+    "mae": 32.636292094681494,
+    "bias": 5.973411685314926
+   },
+   "P90-P99": {
+    "n": 1308,
+    "mae": 166.4725343252641,
+    "bias": -128.56419934968307
+   },
+   "P99+": {
+    "n": 141,
+    "mae": 2068.7284333842463,
+    "bias": -2044.7332486978626
+   },
+   "999-2500": {
+    "n": 120,
+    "mae": 710.222316421752,
+    "bias": -682.0279744152508
+   },
+   ">2500": {
+    "n": 21,
+    "mae": 9831.620530312786,
+    "bias": -9831.620530312786
+   }
+  },
+  "moe_prev": {
+   "overall": {
+    "n": 14531,
+    "mae": 64.58215884495743,
+    "bias": -26.897852563658716,
+    "rmse": 866.460714154824,
+    "r2": 0.02750988658863851
+   },
+   "P0-P50": {
+    "n": 7319,
+    "mae": 23.101758235323505,
+    "bias": 15.672755811834925
+   },
+   "P50-P90": {
+    "n": 5763,
+    "mae": 44.653625610383955,
+    "bias": -6.9240205171717895
+   },
+   "P0-P90": {
+    "n": 13082,
+    "mae": 32.59598019545753,
+    "bias": 5.718221185320196
+   },
+   "P90-P99": {
+    "n": 1308,
+    "mae": 164.47359062476002,
+    "bias": -129.13933383614633
+   },
+   "P99+": {
+    "n": 141,
+    "mae": 2105.6119200135813,
+    "bias": -2104.5689112851355
+   },
+   "999-2500": {
+    "n": 120,
+    "mae": 744.0759681181621,
+    "bias": -742.8504328622386
+   },
+   ">2500": {
+    "n": 21,
+    "mae": 9885.81735941598,
+    "bias": -9885.81735941598
+   }
+  },
+  "paired_vs_trial17": {
+   "overall": {
+    "delta_mae": 0.007180784239130786,
+    "ci95": [
+     -0.08872619992338146,
+     0.10123489036269268
+    ],
+    "n": 14531
+   },
+   "P0-P90": {
+    "delta_mae": 0.3920199587016033,
+    "ci95": [
+     0.3532730367269216,
+     0.4297907258875793
+    ],
+    "n": 13082
+   },
+   "P90-P99": {
+    "delta_mae": -1.584822681872841,
+    "ci95": [
+     -2.1517083488933135,
+     -1.0054282796809109
+    ],
+    "n": 1308
+   },
+   "P99+": {
+    "delta_mae": -20.929879830254528,
+    "ci95": [
+     -27.129976282824963,
+     -14.265560208318037
+    ],
+    "n": 141
+   }
+  },
+  "paired_full_vs_trial17": {
+   "overall": {
+    "delta_mae": -0.17880687631023223,
+    "ci95": [
+     -0.382499171536137,
+     0.012636556750308277
+    ],
+    "n": 14531
+   },
+   "P0-P90": {
+    "delta_mae": 0.2777725139199936,
+    "ci95": [
+     0.23652061839505825,
+     0.3227434759070085
+    ],
+    "n": 13082
+   },
+   "P90-P99": {
+    "delta_mae": -0.22815592542033244,
+    "ci95": [
+     -1.0593899662641113,
+     0.632450306370717
+    ],
+    "n": 1308
+   },
+   "P99+": {
+    "delta_mae": -42.082516285925855,
+    "ci95": [
+     -59.09958032054888,
+     -23.297508954941378
+    ],
+    "n": 141
+   }
+  }
+ },
+ "validation_auc_once": {
+  "best_parsimonious": {
+   "n_pos": 22,
+   "n_neg": 288,
+   "auc_primary": 0.7428977272727273,
+   "ci95": [
+    0.6270517676767676,
+    0.853219696969697
+   ],
+   "auc_gt999_vs_rest": 0.8740375891121193
+  },
+  "full194": {
+   "n_pos": 22,
+   "n_neg": 288,
+   "auc_primary": 0.7946654040404041,
+   "ci95": [
+    0.6938131313131313,
+    0.8897056502525251
+   ],
+   "auc_gt999_vs_rest": 0.901296176279974
+  }
+ }
+}
