@@ -3,7 +3,9 @@
 
 Dependencies: Python 3.10+, numpy, catboost==1.2.10 (training version).
 No dependence on the original VM paths: the model directory defaults to
-``<this file's directory>/model`` and can be overridden with --model-dir.
+``<this file's directory>/model``, overridable with --model-dir or the
+TRIAL17_MODEL_DIR environment variable. Model files downloaded from Drive
+(trial17_main_model.cbm etc.) must be renamed: see MODEL_FILES / MODEL_CARD.
 
 Input CSV: one row per listing with the raw listing columns (see
 RAW_COLUMNS / metadata.json) and, when available, the detailed-feature
@@ -32,6 +34,7 @@ As a library:
 """
 import argparse
 import csv
+import os
 import json
 import math
 import re
@@ -47,6 +50,75 @@ RAW_COLUMNS = ["id", "name", "neighbourhood_group", "neighbourhood",
                "calculated_host_listings_count", "availability_365",
                "number_of_reviews_ltm", "license", "rating", "bedrooms",
                "beds", "baths"]
+MODEL_FILES = {"main_model.cbm": "trial17_main_model.cbm",
+               "base_model.cbm": "trial17_base_model.cbm",
+               "preprocessing_state.npz": "trial17_preprocessing_state.npz",
+               "metadata.json": "trial17_metadata.json"}
+ROOM_TYPES = ["Entire home/apt", "Hotel room", "Private room", "Shared room"]
+BOROUGHS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"]
+# field -> (min, max) for numeric raw fields when present (empty = missing, allowed)
+NUMERIC_RANGES = {"latitude": (-90, 90), "longitude": (-180, 180),
+                  "minimum_nights": (1, 3650), "number_of_reviews": (0, None),
+                  "reviews_per_month": (0, None),
+                  "calculated_host_listings_count": (0, None),
+                  "availability_365": (0, 365),
+                  "number_of_reviews_ltm": (0, None), "beds": (0, None)}
+
+
+def validate_rows(rows, detailed_columns=()):
+    """Basic input validation; raises ValueError listing every problem.
+
+    Required per row: latitude, longitude, room_type (model cannot place a
+    listing without them). Other raw fields may be empty (missing, handled
+    as in training) but if present must parse and be in range. Detailed
+    columns are optional as a group (new listing = unmatched); if present
+    they must be numeric or empty. Unknown extra columns are ignored.
+    """
+    errors = []
+    for i, row in enumerate(rows):
+        tag = f"row {i + 1}" + (f" (id={row.get('id')})" if row.get("id") else "")
+        for f in ("latitude", "longitude", "room_type"):
+            if row.get(f) in (None, ""):
+                errors.append(f"{tag}: missing required field {f!r}")
+        if row.get("room_type") and row["room_type"] not in ROOM_TYPES:
+            errors.append(f"{tag}: room_type {row['room_type']!r} not in {ROOM_TYPES}")
+        if row.get("neighbourhood_group") and row["neighbourhood_group"] not in BOROUGHS:
+            errors.append(f"{tag}: neighbourhood_group {row['neighbourhood_group']!r} "
+                          f"not in {BOROUGHS}")
+        for f, (lo, hi) in NUMERIC_RANGES.items():
+            v = row.get(f)
+            if v in (None, ""):
+                continue
+            x = _num(v)
+            if x is None:
+                errors.append(f"{tag}: {f}={v!r} is not a number")
+            elif x < lo or (hi is not None and x > hi):
+                errors.append(f"{tag}: {f}={x} outside [{lo}, {hi}]")
+        rating = str(row.get("rating", "")).strip()
+        if rating and rating not in ("No rating", "New"):
+            x = _num(rating)
+            if x is None or not (0 < x <= 5):
+                errors.append(f"{tag}: rating={rating!r} must be 0-5, 'No rating' or 'New'")
+        bedrooms = str(row.get("bedrooms", "")).strip()
+        if bedrooms and bedrooms not in ("Studio", "Not specified"):
+            x = _num(bedrooms)
+            if x is None or x < 0:
+                errors.append(f"{tag}: bedrooms={bedrooms!r} must be >=0, 'Studio' or 'Not specified'")
+        lr = str(row.get("last_review", "")).strip()
+        if lr:
+            try:
+                date.fromisoformat(lr)
+            except ValueError:
+                errors.append(f"{tag}: last_review={lr!r} must be YYYY-MM-DD or empty")
+        for c in detailed_columns:
+            v = row.get(c)
+            if v not in (None, "") and _num(v) is None:
+                errors.append(f"{tag}: detailed column {c}={v!r} is not a number")
+    if errors:
+        raise ValueError("input validation failed:\n" + "\n".join(errors[:50]) +
+                         (f"\n... and {len(errors) - 50} more" if len(errors) > 50 else ""))
+
+
 CENTERS = {"times_sq": (40.7580, -73.9855), "central_park": (40.7829, -73.9654),
            "williamsburg": (40.7081, -73.9571), "astoria": (40.7720, -73.9301),
            "harlem": (40.8116, -73.9465), "prospect": (40.6602, -73.9690),
@@ -80,7 +152,15 @@ class Trial17Predictor:
     def __init__(self, model_dir=None):
         from catboost import CatBoostRegressor
         here = Path(__file__).resolve().parent
-        self.dir = Path(model_dir) if model_dir else here / "model"
+        self.dir = Path(model_dir or os.environ.get("TRIAL17_MODEL_DIR")
+                        or here / "model")
+        missing = [f for f in MODEL_FILES if not (self.dir / f).exists()]
+        if missing:
+            raise FileNotFoundError(
+                f"model files missing in {self.dir}: {missing}. Download from "
+                "Google Drive folder 'Airbnb AutoResearch' and rename: " +
+                ", ".join(f"{MODEL_FILES[f]} -> {f}" for f in missing) +
+                " (see MODEL_CARD.md)")
         self.meta = json.loads((self.dir / "metadata.json").read_text())
         st = np.load(self.dir / "preprocessing_state.npz")
         self.train_xyz = st["train_xyz"]            # (n_train, 3) unit sphere
@@ -295,6 +375,9 @@ class Trial17Predictor:
     def predict_rows(self, rows):
         rows = [{k: ("" if v is None else str(v)) for k, v in r.items()}
                 for r in rows]
+        if not rows:
+            raise ValueError("no input rows")
+        validate_rows(rows, self.meta["detailed_columns"])
         base_x = np.array([self.base_vector(r) for r in rows], dtype=object)
         det = [self.detailed_vector(r) for r in rows]
         main_x = np.hstack([base_x,
@@ -320,7 +403,11 @@ def main(argv=None):
     if not rows:
         print("no input rows", file=sys.stderr)
         return 1
-    prices = Trial17Predictor(args.model_dir).predict_rows(rows)
+    try:
+        prices = Trial17Predictor(args.model_dir).predict_rows(rows)
+    except (ValueError, FileNotFoundError) as e:
+        print(str(e), file=sys.stderr)
+        return 2
     out = sys.stdout
     if args.output:
         out = open(args.output, "w", newline="", encoding="utf-8")

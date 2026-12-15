@@ -73,7 +73,7 @@ prices = p.predict_rows(list_of_dicts)     # list[float]，USD/晚
 ## 重現訓練
 
 ```bash
-~/workspace/airbnb-autoresearch-venv/bin/python train_final_model.py
+python train_final_model.py
 ```
 
 以凍結 genome/params 在全 train 重 fit 主+base 模型、重建前處理狀態，
@@ -88,3 +88,81 @@ prices = p.predict_rows(list_of_dicts)     # list[float]，USD/晚
 見 `validation_verification.json`：refit 後以可攜 `predict.py` 在乾淨
 目錄/新 process 對 validation 全集（3,111 列）推論的指標與已知值對照，
 以及 `example_input.csv` 範例輸出。
+
+## 模型下載與檔名配置（組員接手步驟）
+
+二進位模型檔不進 git，在 Google Drive「Airbnb AutoResearch」資料夾
+（https://drive.google.com/drive/folders/194Zf0az5YiEWX0vK6aBZ43zSH6yWQZJF）。
+下載後**改名**放入 `inference/model/`（`predict.py` 同目錄的 `model/`，
+或以 `--model-dir` / 環境變數 `TRIAL17_MODEL_DIR` 指定其他位置）：
+
+| Drive 檔名 | 放入位置（改名後） | 用途 |
+|---|---|---|
+| `trial17_main_model.cbm` | `inference/model/main_model.cbm` | 主模型 |
+| `trial17_base_model.cbm` | `inference/model/base_model.cbm` | Base 模型（blend） |
+| `trial17_preprocessing_state.npz` | `inference/model/preprocessing_state.npz` | 前處理/kNN 狀態 |
+| `trial17_metadata.json` | `inference/model/metadata.json` | 特徵清單/填補/blend 參數（git 內已有同版，可覆寫確認一致） |
+
+缺檔時 `predict.py` 會直接報錯並列出上述對應，不會默默用錯模型。
+SHA-256 見 `BACKUP_MANIFEST_2026-12-15.md`，下載後建議核對。
+
+## 新房源輸入規格
+
+必填（缺了直接報錯）：`latitude`（-90–90）、`longitude`（-180–180）、
+`room_type`（`Entire home/apt` / `Hotel room` / `Private room` /
+`Shared room` 之一）。
+
+其餘原始欄可留空（缺值處理與訓練一致），填了須符合型別/範圍，
+`predict.py` 會逐列驗證並一次列出所有問題（exit code 2）：
+`id`（任意字串，僅回填輸出）、`name`（標題，含房型/bath 資訊者佳）、
+`neighbourhood_group`（Bronx/Brooklyn/Manhattan/Queens/Staten Island）、
+`neighbourhood`（自由文字）、`minimum_nights`（≥1 整數）、
+`number_of_reviews` / `number_of_reviews_ltm`（≥0）、
+`last_review`（YYYY-MM-DD 或空）、`reviews_per_month`（≥0）、
+`calculated_host_listings_count`（≥0）、`availability_365`（0–365）、
+`license`（自由文字，如 `No License`/`Exempt`）、
+`rating`（0–5，或 `No rating`/`New`）、
+`bedrooms`（≥0，或 `Studio`/`Not specified`）、`beds`（≥0）、
+`baths`（自由文字/數字）。Detailed 欄整組可省略（新房源 unmatched
+路徑）；若提供須為數字或空。未知多餘欄位忽略。
+最小新房源範例（僅原始欄、無 detailed）：
+
+```csv
+id,name,neighbourhood_group,neighbourhood,latitude,longitude,room_type,minimum_nights,number_of_reviews,last_review,reviews_per_month,calculated_host_listings_count,availability_365,number_of_reviews_ltm,license,rating,bedrooms,beds,baths
+new1,Loft in Brooklyn,Brooklyn,Williamsburg,40.7081,-73.9571,Entire home/apt,2,0,,0,1,300,0,No License,New,1,1,1
+```
+
+## Drive 產物 ↔ GitHub 對應
+
+| Drive（Airbnb AutoResearch） | GitHub（experiments/review-response-2026-12-13） | 用途 |
+|---|---|---|
+| `trial17_main_model.cbm` 等 4 檔 | `inference/model/`（改名，見上表；metadata.json 已在 git） | 正式模型推論 |
+| `trial17_predict.py` / `trial17_train_final_model.py` / `trial17_verify_portable.py` | `inference/predict.py` 等 | 推論/重訓/驗證程式（git 版為準） |
+| `trial17_MODEL_CARD.md` / `trial17_example_input.csv` / `trial17_validation_verification.json` | `inference/MODEL_CARD.md` 等 | 文件/範例/驗證紀錄 |
+| `BACKUP_MANIFEST_2026-12-15.md` | `inference/BACKUP_MANIFEST_2026-12-15.md` | 備份清單與 SHA-256 |
+| `detailed_features_{train,valid,test}.csv`、`external_features_{train,valid,test}.csv`、`external_columns.json` | （不進 git） | 特徵表，重訓/復現用 |
+| `ga_inner_study.sqlite`、`ga_inner_trial17.json`、`ga_state.json`、`fold_manifest.json` | `docs/ga_results.json`（摘要） | 搜尋紀錄/OOF fold |
+| `ga_oof_trial{0,17,21,22,38}_pred.npz`、`base_oof_pred.npz` | （不進 git） | OOF 逐筆預測 |
+| `STAGE_REPORT_2026-12-15.md`、`GA_HIGH_AUTONOMY_REPORT.md`、`test_stage_2026-12-15_results.json` | `docs/` 同名檔 | 階段報告 |
+| `REVIEW_REQUEST_FINAL.md` | `docs/REVIEW_REQUEST_FINAL.md` | 交接驗收請求 |
+
+## 重訓資料配置（不依賴原 VM）
+
+`train_final_model.py` / `verify_portable.py` 路徑皆可攜：
+`--prepared-root` / `--copy-root` 參數，或 `AIRBNB_DATA_ROOT` /
+`AIRBNB_REPO_ROOT` 環境變數；預設資料根為 repo 旁的 `airbnb-data/`、
+repo 根為 `inference/` 的上層（含 `core/`、`scripts/`）。資料根佈局：
+
+```
+airbnb-data/
+  prepared/train.csv, valid_X.csv, valid_y.csv   # Drive/公開復現包取得
+  external_features/detailed_features_{train,valid}.csv
+  external_features/external_features_{train,valid}.csv
+  external_features/ga/ga_results.json           # 或 git docs/ga_results.json 複製至此
+  external_features/detailed_oof/, oof/          # OOF 預測（復現 GA 矩陣用）
+```
+
+```bash
+python inference/train_final_model.py            # 或加 --prepared-root/--copy-root
+python inference/verify_portable.py
+```

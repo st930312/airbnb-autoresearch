@@ -16,9 +16,15 @@ from pathlib import Path
 import numpy as np
 from catboost import CatBoostRegressor, __version__ as cbver
 
-ROOT = Path.home() / "workspace/airbnb-autoresearch-prepared"
-COPY = Path.home() / "workspace/airbnb-autoresearch-copy"
+# Portable roots (no original-VM paths): data root via AIRBNB_DATA_ROOT
+# (layout: prepared/, external_features/ as in Drive backup), repo root
+# (contains core/) via AIRBNB_REPO_ROOT; defaults are relative to this file
+# (scripts/ in the repo -> repo root is parent, data in ../airbnb-data).
+_HERE = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get("AIRBNB_DATA_ROOT", _HERE.parent / "airbnb-data"))
+COPY = Path(os.environ.get("AIRBNB_REPO_ROOT", _HERE.parent))
 sys.path.insert(0, str(COPY))
+sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(ROOT / "external_features" / "scripts"))
 from core.benchmark import read_csv
 from core.exploration_worker import matrices, partition
@@ -1021,9 +1027,9 @@ def write_report(s):
           "test 未碰。Detailed 欄位 vintage 混雜（2026 優先、2019 補缺）"
           "與存續偏誤提醒不變。微地點價格面為 train 內 LOO 編碼，"
           "不用同一房源歷史價格。\n",
-          "## 復現\n\n```\ncd ~/workspace/airbnb-autoresearch-copy && "
-          "~/workspace/airbnb-autoresearch-venv/bin/python "
-          "~/workspace/airbnb-autoresearch-prepared/external_features/scripts/"
+          "## 復現\n\n```\ncd <repo> && "
+          python "
+          "scripts/"
           "ga_high_autonomy.py\n```\n"]
     (ROOT / "GA_HIGH_AUTONOMY_REPORT.md").write_text("\n".join(L))
 

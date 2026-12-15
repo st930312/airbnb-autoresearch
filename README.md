@@ -167,3 +167,20 @@ MAE 50.78852005883141 / 高價 158.02093651455382 / RMSE 131.78108057792338 /
 R² 0.5459017531630157，可攜 `predict.py` 在乾淨目錄新 process 對
 validation 全集推論與 refit 預測最大差 0.0；範例輸出見
 `inference/validation_verification.json`。
+
+### 交接修正（2026-12-15，Reviewer 最終驗收）
+
+- 路徑可攜：`inference/train_final_model.py`、`verify_portable.py`、
+  `scripts/ga_high_autonomy.py` 不再依賴原 VM 固定路徑，改用參數
+  （`--prepared-root`/`--copy-root`/`--model-dir`）、環境變數
+  （`AIRBNB_DATA_ROOT`/`AIRBNB_REPO_ROOT`/`TRIAL17_MODEL_DIR`）與相對
+  預設（repo 旁 `airbnb-data/`、`inference/model/`）。
+- 模型下載檔名配置、新房源輸入規格（必填/型別/範圍/缺值）與
+  Drive↔GitHub 對應表：見 `inference/MODEL_CARD.md`。
+  Drive 下載的 `trial17_*.cbm/npz/json` 須改名放入 `inference/model/`
+  （`main_model.cbm`、`base_model.cbm`、`preprocessing_state.npz`、
+  `metadata.json`）；缺檔時 `predict.py` 直接報錯並提示對應。
+- `predict.py` 新增基本輸入驗證：必填欄、room_type/borough 枚舉、
+  數值範圍、rating/bedrooms/last_review 格式，逐列一次列出所有問題。
+- 交接範圍截至正式 Trial17（test MAE 52.0192）；驗收文件見
+  `docs/REVIEW_REQUEST_FINAL.md`。

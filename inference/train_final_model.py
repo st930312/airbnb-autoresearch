@@ -20,13 +20,15 @@ used here. This script reads train + validation only (validation solely to
 verify the refit reproduces 50.7885/158.0209/RMSE131.78/R2 0.5459).
 No historical price feature is used.
 
-Run with the project venv:
-    ~/workspace/airbnb-autoresearch-venv/bin/python train_final_model.py
-Optional: --prepared-root / --copy-root / --out-dir for other checkouts
-(note ga_high_autonomy.py itself still resolves its data root from
-~/workspace/airbnb-autoresearch-prepared, as in the original runs).
+Run (Python >=3.10, numpy, catboost==1.2.10):
+    python train_final_model.py
+Data/repo roots are portable: --prepared-root/--copy-root flags, or
+AIRBNB_DATA_ROOT/AIRBNB_REPO_ROOT env vars; defaults are ../airbnb-data
+(data layout: prepared/, external_features/ -- see MODEL_CARD.md) and the
+repo root (parent of inference/, contains core/ and scripts/).
 """
 import argparse
+import os
 import csv
 import hashlib
 import json
@@ -60,15 +62,16 @@ def median_table(groups):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prepared-root",
-                    default=str(Path.home() / "workspace/airbnb-autoresearch-prepared"))
+                    default=os.environ.get("AIRBNB_DATA_ROOT", str(HERE.parent / "airbnb-data")))
     ap.add_argument("--copy-root",
-                    default=str(Path.home() / "workspace/airbnb-autoresearch-copy"))
+                    default=os.environ.get("AIRBNB_REPO_ROOT", str(HERE.parent)))
     ap.add_argument("--out-dir", default=str(HERE / "model"))
     args = ap.parse_args()
     root, copy = Path(args.prepared_root), Path(args.copy_root)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(copy))
+    sys.path.insert(0, str(copy / "scripts"))
     sys.path.insert(0, str(root / "external_features" / "scripts"))
     import ga_high_autonomy as ga
     from core.agent_context import local_stay_share

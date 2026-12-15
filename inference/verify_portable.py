@@ -8,6 +8,7 @@ and the refit predictions, and writes validation_verification.json.
 Validation labels are used only to score, as in the original evaluation.
 """
 import argparse
+import os
 import csv
 import json
 from pathlib import Path
@@ -29,8 +30,8 @@ def metrics(y, p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prepared-root",
-                    default=str(Path.home() / "workspace/airbnb-autoresearch-prepared"))
-    ap.add_argument("--model-dir", default=str(HERE / "model"))
+                    default=os.environ.get("AIRBNB_DATA_ROOT", str(HERE.parent / "airbnb-data")))
+    ap.add_argument("--model-dir", default=os.environ.get("TRIAL17_MODEL_DIR"))
     args = ap.parse_args()
     root = Path(args.prepared_root)
     import sys
